@@ -88,13 +88,13 @@ No Forge LLM is used; Rovo does all the language work.
 
 ## What is live and what is designed
 
-**Live on the development site, checked 18 Dec 2026 (version 5.25.0):** the book (1,192 funding requests, 312 clients, daily syncs 9 to 17 Dec with no warnings), both panels, the extension batch, Evidence, Health, Setup's preview (Jira admins only, one every 10 seconds per person), the Developers live call, a constructed sample bill (EBOOK-1195, labelled as not a real invoice) that gives a ready $1,160.00 line and moves its FRN to Invoice now, and the E-Rate desk agent, which answered "What money is at risk before the end of March?" with 45 funding requests, 31 clients and $1,165,910.34, ending with the source line. That window runs to 31 Mar 2027; asked for deadlines before 31 Jan 2027, it returns the 43 funding requests, 29 clients and $1,116,210.34 above.
+**Live on the development site, checked 18 Dec 2026 (on version 5.25.0; the site now runs 6.1.0 and production 3.0.0, the same code, which add the agent's wording fix and a weekly personal data report):** the book (1,192 funding requests, 312 clients, daily syncs 9 to 17 Dec with no warnings), both panels, the extension batch, Evidence, Health, Setup's preview (Jira admins only, one every 10 seconds per person), the Developers live call, a constructed sample bill (EBOOK-1195, labelled as not a real invoice) that gives a ready $1,160.00 line and moves its FRN to Invoice now, and the E-Rate desk agent, which answered "What money is at risk before the end of March?" with 45 funding requests, 31 clients and $1,165,910.34, ending with the source line. That window runs to 31 Mar 2027; asked for deadlines before 31 Jan 2027, it returns the 43 funding requests, 29 clients and $1,116,210.34 above.
 
 **Unit-tested, not clicked on the demo site:** "Mark prepared", override with a note, "Mark filed", assigning to another person. Reminders ran against fixed dates on two items (each step posted once, a second pass posted nothing) and are off on the demo book.
 
 **Designed, not yet verified:** a call from an outside MCP client (it needs the admin toggle and a sign-in); a district sending a bill from the customer portal. Setup attaches the Paid bills form to its request type, and both bills on the demo site were raised through the JSM REST API. Jira has no API to put a request type in a portal group, so the portal path needs one admin drag step and has not been tried. Organisations per client and an AI debate were cut.
 
-The app has 93 unit tests over real USAC rows, including a copy check on every screen string and race tests for the sync lock and the preview limit.
+The app has 102 unit tests over real USAC rows, including a copy check on every screen string, race tests for the sync lock and the preview limit, and tests that a closed account is erased from every stored record.
 
 ## Screenshots
 
