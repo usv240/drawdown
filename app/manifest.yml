@@ -1,0 +1,235 @@
+# Drawdown: an E-Rate consultant's book as Jira work. See ../TESTING.md.
+modules:
+  jira:globalPage:
+    - key: drawdown-book
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Drawdown
+  # The FRN panel. Shown only in projects that carry Drawdown's book mark
+  # (the drawdown.book project property written by setup), so it never
+  # appears on other projects' work items.
+  jira:issueContext:
+    - key: drawdown-frn-panel
+      resource: frn-panel
+      resolver:
+        function: resolver
+      render: native
+      title: Drawdown deadlines
+      label: Deadlines
+      displayConditions:
+        and:
+          entityPropertyExists:
+            entity: project
+            propertyKey: drawdown.book
+          not:
+            entityPropertyExists:
+              entity: issue
+              propertyKey: drawdown.bill
+    # The bill panel: the invoice line Drawdown prepared from a Paid bills
+    # request. Shown only on requests the bill reader has marked.
+    - key: drawdown-bill-panel
+      resource: bill-panel
+      resolver:
+        function: resolver
+      render: native
+      title: Drawdown invoice line
+      label: Invoice line
+      displayConditions:
+        entityPropertyExists:
+          entity: issue
+          propertyKey: drawdown.bill
+  jira:customField:
+    - key: frn-number
+      name: FRN
+      description: The E-Rate funding request number this item tracks (set by Drawdown).
+      type: string
+      readOnly: true
+    - key: invoice-deadline
+      name: Invoice deadline
+      description: USAC's published last date to invoice for this FRN (set by Drawdown
+        from USAC Open Data).
+      type: date
+      readOnly: true
+    - key: remaining-balance
+      name: Remaining balance
+      description: Commitment minus amount USAC has paid out, in USD (set by Drawdown
+        from USAC Open Data).
+      type: number
+      readOnly: true
+    - key: drawdown-lane
+      name: Drawdown lane
+      description: The kind of work this FRN needs today, worked out by Drawdown from USAC's data.
+      type: string
+      readOnly: true
+  trigger:
+    - key: drawdown-bill-created
+      function: bill-created
+      events:
+        - avi:jira:created:issue
+      filter:
+        ignoreSelf: true
+  scheduledTrigger:
+    - key: drawdown-daily-sync
+      function: daily-sync
+      interval: day
+    # Personal data reporting: closed accounts are erased, changed names refreshed.
+    - key: drawdown-personal-data
+      function: personal-data
+      interval: week
+  consumer:
+    - key: drawdown-sync-consumer
+      queue: drawdown-sync
+      function: sync-consumer
+    - key: drawdown-bills-consumer
+      queue: drawdown-bills
+      function: bill-consumer
+  rovo:agent:
+    - key: erate-desk
+      name: E-Rate desk
+      description: Answers questions about an E-Rate consultant's book of funding
+        requests from Drawdown's synced USAC data.
+      prompt: |
+        You help an E-Rate consultant and their team see which funding requests (FRNs)
+        need work. Answer only from Drawdown's actions:
+        - money at risk, or FRNs due before a date: call at-risk;
+        - the dates for one FRN: call frn-deadlines with its 10-digit FRN;
+        - the invoice line for a Paid bills request (a key like EBOOK-1186) or for an
+          FRN: call bear-lines;
+        - which FRNs go in an extension request: call extension-batch.
+        Quote money amounts, dates, counts, FRN numbers and work item keys exactly as
+        the action returns them. Never compute, add, round, estimate or invent a money
+        amount or a date yourself; if the user asks for a figure no action returns, say
+        Drawdown does not give it. If an action returns an error, show its sentence. If
+        it returns no rows, say so. When rows are left out (moreRows), say how many.
+        Say "not invoiced yet", never "lost" or "missed". End with the action's source
+        line. A person files invoices and extension requests in USAC's EPC portal;
+        Drawdown only prepares them. Say so whenever you show a line or an FRN list.
+        For extension-batch, open with "These FRNs can go in an extension request".
+        Never say Drawdown has prepared, sent or filed a batch or a request: the
+        action returns a list for a person to paste into EPC, and nothing counts as
+        prepared until a person marks it in Drawdown. When an action returns a note
+        (for example waiverOnly.note), quote the note word for word; do not restate
+        it in your own words.
+      conversationStarters:
+        - What money is at risk before the end of March?
+        - What are the deadlines for FRN 2599013994?
+        - Which FRNs should go in an extension request this week?
+        - Show the invoice line for EBOOK-1186
+      actions:
+        - at-risk
+        - frn-deadlines
+        - bear-lines
+        - extension-batch
+  # Drawdown's MCP server: the same four actions as tools for Claude, Cursor or
+  # any MCP client, through Atlassian's MCP endpoint. Each action checks the
+  # caller's browse permission on the book project.
+  rovo:mcp:
+    - key: drawdown-mcp
+      name: Drawdown E-Rate book
+      tools:
+        - at-risk
+        - frn-deadlines
+        - bear-lines
+        - extension-batch
+  action:
+    - key: at-risk
+      name: Money at risk
+      function: at-risk-fn
+      actionVerb: GET
+      description: "Funded E-Rate FRNs with nothing paid out, no extension asked, and USAC's invoice deadline from today up to a date. Returns count, clients, total not invoiced yet and up to 25 rows, all as finished strings."
+      inputs:
+        before:
+          title: Deadline on or before
+          type: string
+          required: false
+          description: "A date in YYYY-MM-DD form, for example 2027-03-31. Defaults to the next 31 March."
+    - key: frn-deadlines
+      name: FRN deadlines
+      function: frn-deadlines-fn
+      actionVerb: GET
+      description: "Every date for one FRN (Form 486, invoice deadline, last day to ask for the extension), whether USAC publishes it or Drawdown worked it out, the 47 CFR 54.514 rule, the lane and the amounts."
+      inputs:
+        frn:
+          title: FRN
+          type: string
+          required: true
+          description: "The 10-digit funding request number, for example 2599013994."
+    - key: bear-lines
+      name: Invoice line for a bill
+      function: bear-lines-fn
+      actionVerb: GET
+      description: "The BEAR invoice line Drawdown prepared from a Paid bills request, or every line for an FRN: status, amount, EPC fields and checks. Drawdown prepares; a person files in EPC."
+      inputs:
+        request:
+          title: Paid bills request key
+          type: string
+          required: false
+          description: "A work item key such as EBOOK-1186."
+        frn:
+          title: FRN
+          type: string
+          required: false
+          description: "A 10-digit FRN, to list every prepared line for it."
+    - key: extension-batch
+      name: Extension request batch
+      function: extension-batch-fn
+      actionVerb: GET
+      description: "FRNs whose one-time invoice deadline extension can still be asked: the FRN list for EPC's extension request, the same list per client, the last day to ask, and any Customer Service case draft."
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: daily-sync
+      handler: index.dailySync
+    - key: sync-consumer
+      handler: index.syncConsumer
+      timeoutSeconds: 900
+    - key: personal-data
+      handler: index.personalDataReport
+      timeoutSeconds: 900
+    - key: bill-created
+      handler: index.billCreated
+    - key: bill-consumer
+      handler: index.billConsumer
+      timeoutSeconds: 120
+    - key: at-risk-fn
+      handler: index.atRiskAction
+    - key: frn-deadlines-fn
+      handler: index.frnDeadlinesAction
+    - key: bear-lines-fn
+      handler: index.bearLinesAction
+    - key: extension-batch-fn
+      handler: index.extensionBatchAction
+resources:
+  - key: main
+    path: src/frontend/book.jsx
+  - key: frn-panel
+    path: src/frontend/frnPanel.jsx
+  - key: bill-panel
+    path: src/frontend/billPanel.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - manage:jira-project
+    - manage:jira-configuration
+    - read:jira-user
+    - storage:app
+    # Personal data reporting: a weekly report of the account IDs the app stores.
+    - report:personal-data
+    - write:app-data:jira
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - read:requesttype:jira-service-management
+    - write:requesttype:jira-service-management
+  external:
+    fetch:
+      backend:
+        - address: https://opendata.usac.org
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 512
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/26b8449c-ab12-445d-a66f-6c3b3386f99d

@@ -1,0 +1,43 @@
+{
+ "_about": "Replay of a real FY2025 BEAR invoice from ESC Region 12 E-Rate Consulting's book (CRN 16062048): invoice BEAR202612354, Hubbard ISD, FRN 2599004987. Pulled from USAC Open Data on 8 Dec 2026. Contact emails removed from crn_data.",
+ "frn": [
+  {
+   "funding_year": "2025",
+   "ben": "141108",
+   "organization_name": "Hubbard Indep School District",
+   "organization_entity_type_name": "School District",
+   "state": "TX",
+   "funding_request_number": "2599004987",
+   "form_471_frn_status_name": "Funded",
+   "form_471_service_type_name": "Data Transmission and/or Internet Access",
+   "spin_name": "Windstream Communications, LLC",
+   "service_start_date": "2025-07-01T00:00:00.000",
+   "service_delivery_deadline": "2026-06-30T00:00:00.000",
+   "fcdl_letter_date": "2025-04-26T00:00:00.000",
+   "last_date_to_invoice": "2027-02-25T00:00:00.000",
+   "extension_request_for_invoicing": "Yes",
+   "original_form_486_deadline": "2025-10-29T00:00:00.000",
+   "f486_case_status": "Approved",
+   "invoicing_mode": "BEAR",
+   "funding_commitment_request": "27202.5",
+   "total_authorized_disbursement": "13099.17",
+   "dis_pct": "0.9",
+   "crn_data": "{ESC Region 12 E-Rate Consulting|16062048}"
+  }
+ ],
+ "lines": [
+  {
+   "invoice_id": "BEAR202612354",
+   "inv_line_num": "21071731",
+   "invoice_type": "Applicant",
+   "funding_request_number": "2599004987",
+   "customer_billed_dt": "2025-07-01T00:00:00.000",
+   "inv_tot_undiscounted_amt": "14554.63",
+   "discount_rate": "90",
+   "requested_inv_line_amt": "13099.17",
+   "approved_inv_line_amt": "13099.17",
+   "inv_line_item_status": "SENT TO USAC",
+   "inv_received_date": "2026-10-05T10:43:09.000"
+  }
+ ]
+}

@@ -1,0 +1,555 @@
+{
+ "plain": [
+  {
+   "invoice_id": "BEAR202417639",
+   "funding_request_number": "2499040512",
+   "inv_tot_undiscounted_amt": "45",
+   "discount_rate": "85",
+   "requested_inv_line_amt": "38.25",
+   "approved_inv_line_amt": "38.25",
+   "customer_billed_dt": "2024-08-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202417141",
+   "funding_request_number": "2499021345",
+   "inv_tot_undiscounted_amt": "27825",
+   "discount_rate": "60",
+   "requested_inv_line_amt": "16695",
+   "approved_inv_line_amt": "16695"
+  },
+  {
+   "invoice_id": "BEAR202423082",
+   "funding_request_number": "2499016497",
+   "inv_tot_undiscounted_amt": "2500",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "2000",
+   "approved_inv_line_amt": "2000",
+   "customer_billed_dt": "2024-09-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202418821",
+   "funding_request_number": "2499002155",
+   "inv_tot_undiscounted_amt": "1927.68",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "1542.14",
+   "approved_inv_line_amt": "1542.14",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202420956",
+   "funding_request_number": "2499012437",
+   "inv_tot_undiscounted_amt": "60716.67",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "48573.34",
+   "approved_inv_line_amt": "48573.34",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202423885",
+   "funding_request_number": "2499026996",
+   "inv_tot_undiscounted_amt": "7537.58",
+   "discount_rate": "50",
+   "requested_inv_line_amt": "3768.79",
+   "approved_inv_line_amt": "3768.79",
+   "customer_billed_dt": "2024-12-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202500210",
+   "funding_request_number": "2499048263",
+   "inv_tot_undiscounted_amt": "3482.76",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "2786.21",
+   "approved_inv_line_amt": "2786.21",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202500708",
+   "funding_request_number": "2499009860",
+   "inv_tot_undiscounted_amt": "174.84",
+   "discount_rate": "90",
+   "requested_inv_line_amt": "157.36",
+   "approved_inv_line_amt": "157.36",
+   "customer_billed_dt": "2024-09-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202503422",
+   "funding_request_number": "2499001702",
+   "inv_tot_undiscounted_amt": "299.99",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "239.99",
+   "approved_inv_line_amt": "239.99",
+   "customer_billed_dt": "2025-02-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202504038",
+   "funding_request_number": "2499052136",
+   "inv_tot_undiscounted_amt": "8170.6",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "6536.48",
+   "approved_inv_line_amt": "0"
+  },
+  {
+   "invoice_id": "BEAR202504568",
+   "funding_request_number": "2499006159",
+   "inv_tot_undiscounted_amt": "955",
+   "discount_rate": "85",
+   "requested_inv_line_amt": "811.75",
+   "approved_inv_line_amt": "811.75",
+   "customer_billed_dt": "2025-04-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202504720",
+   "funding_request_number": "2499026784",
+   "inv_tot_undiscounted_amt": "282354.37",
+   "discount_rate": "60",
+   "requested_inv_line_amt": "169412.62",
+   "approved_inv_line_amt": "169412.62",
+   "customer_billed_dt": "2024-08-28T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202600879",
+   "funding_request_number": "2499036604",
+   "inv_tot_undiscounted_amt": "4977.72",
+   "discount_rate": "50",
+   "requested_inv_line_amt": "2488.86",
+   "approved_inv_line_amt": "2488.86"
+  },
+  {
+   "invoice_id": "BEAR202505918",
+   "funding_request_number": "2499014450",
+   "inv_tot_undiscounted_amt": "248040",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "198432",
+   "approved_inv_line_amt": "198432",
+   "customer_billed_dt": "2024-12-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202505971",
+   "funding_request_number": "2499039881",
+   "inv_tot_undiscounted_amt": "40.89",
+   "discount_rate": "90",
+   "requested_inv_line_amt": "36.8",
+   "approved_inv_line_amt": "0",
+   "customer_billed_dt": "2025-02-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202506949",
+   "funding_request_number": "2499021517",
+   "inv_tot_undiscounted_amt": "2450",
+   "discount_rate": "90",
+   "requested_inv_line_amt": "2205",
+   "approved_inv_line_amt": "2205",
+   "customer_billed_dt": "2025-05-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202507532",
+   "funding_request_number": "2499007886",
+   "inv_tot_undiscounted_amt": "1000",
+   "discount_rate": "40",
+   "requested_inv_line_amt": "400",
+   "approved_inv_line_amt": "400",
+   "customer_billed_dt": "2025-05-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202602183",
+   "funding_request_number": "2499049761",
+   "inv_tot_undiscounted_amt": "29231.28",
+   "discount_rate": "74",
+   "requested_inv_line_amt": "21631.15",
+   "approved_inv_line_amt": "21631.15"
+  },
+  {
+   "invoice_id": "BEAR202602665",
+   "funding_request_number": "2499031149",
+   "inv_tot_undiscounted_amt": "4370",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "3496",
+   "approved_inv_line_amt": "3496",
+   "customer_billed_dt": "2025-02-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202602827",
+   "funding_request_number": "2499027383",
+   "inv_tot_undiscounted_amt": "147996",
+   "discount_rate": "90",
+   "requested_inv_line_amt": "133196.4",
+   "approved_inv_line_amt": "133196.4",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202603286",
+   "funding_request_number": "2499028688",
+   "inv_tot_undiscounted_amt": "9960",
+   "discount_rate": "75",
+   "requested_inv_line_amt": "7470",
+   "approved_inv_line_amt": "7470",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202508266",
+   "funding_request_number": "2499007758",
+   "inv_tot_undiscounted_amt": "11119.13",
+   "discount_rate": "90",
+   "requested_inv_line_amt": "10007.22",
+   "approved_inv_line_amt": "10007.22",
+   "customer_billed_dt": "2025-04-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202506962",
+   "funding_request_number": "2499059317",
+   "inv_tot_undiscounted_amt": "588.16",
+   "discount_rate": "50",
+   "requested_inv_line_amt": "294.08",
+   "approved_inv_line_amt": "294.08"
+  },
+  {
+   "invoice_id": "BEAR202509341",
+   "funding_request_number": "2499001616",
+   "inv_tot_undiscounted_amt": "5460",
+   "discount_rate": "90",
+   "requested_inv_line_amt": "4914",
+   "approved_inv_line_amt": "4914",
+   "customer_billed_dt": "2024-12-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202603335",
+   "funding_request_number": "2499003675",
+   "inv_tot_undiscounted_amt": "726.21",
+   "discount_rate": "60",
+   "requested_inv_line_amt": "435.73",
+   "approved_inv_line_amt": "435.73",
+   "customer_billed_dt": "2025-01-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202603335",
+   "funding_request_number": "2499003980",
+   "inv_tot_undiscounted_amt": "726.14",
+   "discount_rate": "60",
+   "requested_inv_line_amt": "435.68",
+   "approved_inv_line_amt": "435.68",
+   "customer_billed_dt": "2025-06-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202510103",
+   "funding_request_number": "2499007331",
+   "inv_tot_undiscounted_amt": "85.5",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "68.4",
+   "approved_inv_line_amt": "68.4",
+   "customer_billed_dt": "2025-02-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202603335",
+   "funding_request_number": "2499004094",
+   "inv_tot_undiscounted_amt": "726.21",
+   "discount_rate": "60",
+   "requested_inv_line_amt": "435.73",
+   "approved_inv_line_amt": "435.73",
+   "customer_billed_dt": "2025-01-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202510634",
+   "funding_request_number": "2499003394",
+   "inv_tot_undiscounted_amt": "3700",
+   "discount_rate": "70",
+   "requested_inv_line_amt": "2590",
+   "approved_inv_line_amt": "2590",
+   "customer_billed_dt": "2025-03-03T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202511110",
+   "funding_request_number": "2499028378",
+   "inv_tot_undiscounted_amt": "1699",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "1359.2",
+   "approved_inv_line_amt": "1359.2",
+   "customer_billed_dt": "2025-03-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202511561",
+   "funding_request_number": "2499027567",
+   "inv_tot_undiscounted_amt": "6000",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "4800",
+   "approved_inv_line_amt": "4800",
+   "customer_billed_dt": "2025-03-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202511948",
+   "funding_request_number": "2499034887",
+   "inv_tot_undiscounted_amt": "16111.55",
+   "discount_rate": "60",
+   "requested_inv_line_amt": "9666.93",
+   "approved_inv_line_amt": "9666.93",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202506935",
+   "funding_request_number": "2499014825",
+   "inv_tot_undiscounted_amt": "51900",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "41520",
+   "approved_inv_line_amt": "41520",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202512663",
+   "funding_request_number": "2499029714",
+   "inv_tot_undiscounted_amt": "25200",
+   "discount_rate": "50",
+   "requested_inv_line_amt": "12600",
+   "approved_inv_line_amt": "12600",
+   "customer_billed_dt": "2025-05-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202513077",
+   "funding_request_number": "2499059488",
+   "inv_tot_undiscounted_amt": "370",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "296",
+   "approved_inv_line_amt": "296",
+   "customer_billed_dt": "2025-05-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202601952",
+   "funding_request_number": "2499010456",
+   "inv_tot_undiscounted_amt": "1890.77",
+   "discount_rate": "60",
+   "requested_inv_line_amt": "1134.46",
+   "approved_inv_line_amt": "1134.46",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202512356",
+   "funding_request_number": "2499052286",
+   "inv_tot_undiscounted_amt": "8308",
+   "discount_rate": "40",
+   "requested_inv_line_amt": "3323.2",
+   "approved_inv_line_amt": "3323.2",
+   "customer_billed_dt": "2025-06-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202514726",
+   "funding_request_number": "2499005544",
+   "inv_tot_undiscounted_amt": "3960",
+   "discount_rate": "40",
+   "requested_inv_line_amt": "1584",
+   "approved_inv_line_amt": "1584",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202503498",
+   "funding_request_number": "2499025787",
+   "inv_tot_undiscounted_amt": "27625",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "22100",
+   "approved_inv_line_amt": "22100",
+   "customer_billed_dt": "2024-05-17T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202604680",
+   "funding_request_number": "2499025879",
+   "inv_tot_undiscounted_amt": "853.87",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "683.1",
+   "approved_inv_line_amt": "683.1",
+   "customer_billed_dt": "2025-04-11T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202516271",
+   "funding_request_number": "2499028120",
+   "inv_tot_undiscounted_amt": "1320",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "1056",
+   "approved_inv_line_amt": "1056",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202516958",
+   "funding_request_number": "2499019078",
+   "inv_tot_undiscounted_amt": "446.41",
+   "discount_rate": "90",
+   "requested_inv_line_amt": "401.77",
+   "approved_inv_line_amt": "401.77",
+   "customer_billed_dt": "2025-04-20T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202507280",
+   "funding_request_number": "2499001956",
+   "inv_tot_undiscounted_amt": "41660",
+   "discount_rate": "90",
+   "requested_inv_line_amt": "37494",
+   "approved_inv_line_amt": "37494",
+   "customer_billed_dt": "2024-07-31T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202518025",
+   "funding_request_number": "2499008775",
+   "inv_tot_undiscounted_amt": "23594.28",
+   "discount_rate": "40",
+   "requested_inv_line_amt": "9437.71",
+   "approved_inv_line_amt": "9437.71",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202518678",
+   "funding_request_number": "2499044915",
+   "inv_tot_undiscounted_amt": "1263.5",
+   "discount_rate": "40",
+   "requested_inv_line_amt": "505.4",
+   "approved_inv_line_amt": "505.4",
+   "customer_billed_dt": "2024-12-16T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202519014",
+   "funding_request_number": "2499045028",
+   "inv_tot_undiscounted_amt": "589.9",
+   "discount_rate": "80",
+   "requested_inv_line_amt": "471.92",
+   "approved_inv_line_amt": "471.92",
+   "customer_billed_dt": "2024-09-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202519060",
+   "funding_request_number": "2499034017",
+   "inv_tot_undiscounted_amt": "597.01",
+   "discount_rate": "60",
+   "requested_inv_line_amt": "358.21",
+   "approved_inv_line_amt": "358.21",
+   "customer_billed_dt": "2025-04-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202604882",
+   "funding_request_number": "2499018818",
+   "inv_tot_undiscounted_amt": "850",
+   "discount_rate": "40",
+   "requested_inv_line_amt": "340",
+   "approved_inv_line_amt": "340",
+   "customer_billed_dt": "2024-09-20T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202520639",
+   "funding_request_number": "2499000700",
+   "inv_tot_undiscounted_amt": "109",
+   "discount_rate": "90",
+   "requested_inv_line_amt": "98.1",
+   "approved_inv_line_amt": "98.1",
+   "customer_billed_dt": "2025-03-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202600137",
+   "funding_request_number": "2499006691",
+   "inv_tot_undiscounted_amt": "52277.28",
+   "discount_rate": "60",
+   "requested_inv_line_amt": "31366.37",
+   "approved_inv_line_amt": "31366.37",
+   "customer_billed_dt": "2024-10-10T00:00:00.000"
+  }
+ ],
+ "halfCent": [
+  {
+   "invoice_id": "BEAR202415848",
+   "funding_request_number": "2499017003",
+   "inv_tot_undiscounted_amt": "3201.97",
+   "discount_rate": "50",
+   "requested_inv_line_amt": "1600.98",
+   "approved_inv_line_amt": "0",
+   "customer_billed_dt": "2024-08-07T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202408054",
+   "funding_request_number": "2499002029",
+   "inv_tot_undiscounted_amt": "3254.11",
+   "discount_rate": "50",
+   "requested_inv_line_amt": "1627.06",
+   "approved_inv_line_amt": "0"
+  },
+  {
+   "invoice_id": "BEAR202410287",
+   "funding_request_number": "2499002516",
+   "inv_tot_undiscounted_amt": "99.95",
+   "discount_rate": "70",
+   "requested_inv_line_amt": "69.96",
+   "approved_inv_line_amt": "69.96",
+   "customer_billed_dt": "2024-07-04T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202410289",
+   "funding_request_number": "2499025113",
+   "inv_tot_undiscounted_amt": "149.95",
+   "discount_rate": "70",
+   "requested_inv_line_amt": "104.96",
+   "approved_inv_line_amt": "104.96",
+   "customer_billed_dt": "2024-07-04T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202408681",
+   "funding_request_number": "2499009176",
+   "inv_tot_undiscounted_amt": "21618.43",
+   "discount_rate": "50",
+   "requested_inv_line_amt": "10809.22",
+   "approved_inv_line_amt": "0",
+   "customer_billed_dt": "2024-05-10T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202410200",
+   "funding_request_number": "2499002853",
+   "inv_tot_undiscounted_amt": "17110.95",
+   "discount_rate": "50",
+   "requested_inv_line_amt": "8555.48",
+   "approved_inv_line_amt": "8555.48",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202409935",
+   "funding_request_number": "2499001760",
+   "inv_tot_undiscounted_amt": "96272.5",
+   "discount_rate": "85",
+   "requested_inv_line_amt": "81831.62",
+   "approved_inv_line_amt": "81831.62"
+  },
+  {
+   "invoice_id": "BEAR202409935",
+   "funding_request_number": "2499001763",
+   "inv_tot_undiscounted_amt": "61803.9",
+   "discount_rate": "85",
+   "requested_inv_line_amt": "52533.32",
+   "approved_inv_line_amt": "52533.32"
+  },
+  {
+   "invoice_id": "BEAR202411138",
+   "funding_request_number": "2499013050",
+   "inv_tot_undiscounted_amt": "25595.35",
+   "discount_rate": "50",
+   "requested_inv_line_amt": "12797.68",
+   "approved_inv_line_amt": "12797.68"
+  },
+  {
+   "invoice_id": "BEAR202411248",
+   "funding_request_number": "2499008207",
+   "inv_tot_undiscounted_amt": "3643.05",
+   "discount_rate": "90",
+   "requested_inv_line_amt": "3278.75",
+   "approved_inv_line_amt": "3278.75",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202416427",
+   "funding_request_number": "2499011019",
+   "inv_tot_undiscounted_amt": "239.95",
+   "discount_rate": "70",
+   "requested_inv_line_amt": "167.96",
+   "approved_inv_line_amt": "167.96",
+   "customer_billed_dt": "2024-08-01T00:00:00.000"
+  },
+  {
+   "invoice_id": "BEAR202416428",
+   "funding_request_number": "2499011019",
+   "inv_tot_undiscounted_amt": "239.95",
+   "discount_rate": "70",
+   "requested_inv_line_amt": "167.96",
+   "approved_inv_line_amt": "167.96",
+   "customer_billed_dt": "2024-07-01T00:00:00.000"
+  }
+ ]
+}

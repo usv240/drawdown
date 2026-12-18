@@ -1,0 +1,121 @@
+# Testing Drawdown
+
+Install link: added after the production deploy
+
+**Terms.** FRN: funding request number, one funded request. BEN: billed entity number, one school, library or consortium. CRN: consultant registration number, one consultant firm. BEAR: the form a school uses to claim its discount back after paying a bill in full. SPI: the route where the service provider invoices USAC instead. EPC: USAC's filing portal. Form 486: the form that tells USAC service has started.
+
+**Dates.** The 43 Ask for extension deadlines in the ESC Region 12 book all fall on 28 Jan 2027, during judging. If you test after that date, they stay in Ask for extension until 12 Feb 2027 (the 15-day window to ask), then move to Waiver only, and the sample bill in step 8 shows a red past-deadline check instead of a ready line. Counts below are as of 18 Dec 2026; USAC's data changes daily.
+
+Drawdown needs a Jira Cloud site with Jira Service Management. Rovo is needed only for the agent step. Setup needs a Jira admin. Everything Drawdown reads is public USAC Open Data, so you can test with any real consultant or entity number.
+
+## The 5-minute path
+
+1. Install Drawdown from the link above and open **Apps, Drawdown**.
+2. In **Consultant number (CRN)** type `16062048` (ESC Region 12 E-Rate Consulting, a public Texas service centre) and click **Preview from USAC**. In a few seconds you see how many funding requests and clients the book holds and how many fall in each lane. Nothing is created yet. Preview needs a Jira admin and runs once every 10 seconds per person.
+3. Type a project key that is free on your site (for example `EBOOK`) and click **Create the book**. The book appears as soon as USAC answers, usually within a minute; the Jira work items fill in behind it (about 10 minutes for this book of about 1,200).
+4. On the **Book** tab, read the banner: how much money has nothing invoiced yet and no extension asked, and the last day to ask. The **Ask for extension** lane is open.
+5. Click **Prepare the extension request**. You get the comma-separated FRN list that USAC's EPC extension request takes, and the same list per client. Close it with **Close** or Escape. (**Mark prepared** only records who and when in Drawdown; it sends nothing to USAC.)
+6. Open **Evidence**: Drawdown's invoice deadline against USAC's own date on every funding request in the book, the match rate, and why each difference occurs.
+7. Open **Developers** and click **Run live call**: the `at-risk` tool answers from the book and shows its JSON.
+8. Send a sample bill. Wait until the book's work items have filled in (the Health tab shows the first sync as done). Then, in the book project, click **Raise a request**, choose **Paid bills** and answer exactly:
+   - FRN: `2599040739` (Cleburne ISD, basic maintenance, FY2025, 80% discount, in Ask for extension)
+   - Customer billed date: pick **31 Mar 2026** in the date picker
+   - Service period start: **1 Mar 2026**; service period end: **31 Mar 2026**
+   - Total eligible undiscounted amount: `1450`
+   - Amount paid: `1450`
+   - Leave the attachment empty.
+
+   This is a sample bill for testing, not a real invoice. Click **Create**, wait about 10 seconds and reload the request, then expand **Drawdown invoice line**. You should see a green **Ready to file in EPC** line of **$1,160.00** with no checks, and the EPC prefill (FRN 2599040739, bill date 03/31/2026, 1450.00, 1160.00). Back on the Book tab, reload: FRN 2599040739 is now in **Invoice now**, with $3,481.73 left, and Ask for extension has one fewer. Do not click **Mark filed in EPC**; nothing is sent to USAC either way.
+
+   If you raise the bill before that FRN's work item exists, the panel shows a red **not in this book** check. Once the sync has reached it, click **Read the bill again** in the panel. On the demo site this exact bill is EBOOK-1195.
+
+Each control has an "i" next to it that explains what it does.
+
+## Numbers to try
+
+Any consultant number (CRN) or entity number (BEN) on USAC's record works. These are public:
+
+| Number | Who | What you see |
+|---|---|---|
+| CRN `16062048` | ESC Region 12 E-Rate Consulting, Texas | About 1,190 funding requests for about 310 clients; 43 in Ask for extension on 18 Dec 2026 (42 after the sample bill), all due 28 Jan 2027. Preview counts what USAC lists today; a book that already exists also keeps the FRNs it tracks, so the two can differ by a few (1,184 and 1,192 on 18 Dec) |
+| BEN `123321` | Camden City School District, New Jersey | One district's book |
+| BEN `145200` | Everett School District 2, Washington | One district's book |
+| BEN `123602` | New York Public Library | A library's book: 33 funding requests on 18 Dec 2026 |
+
+The **Try a public book** buttons on the setup screen fill in the first, second and fourth. **Preview from USAC** works for any number and creates nothing, so you can try several. One site holds one book.
+
+## Install and Setup
+
+**Install.** Use the install link above, choose your site and approve the scopes. Then open **Apps, Drawdown**.
+
+**What Create the book makes**, all through Jira's own APIs:
+
+- a company-managed Jira Service Management project with the key you chose, marked with a project property (`drawdown.book`) so Drawdown only ever changes projects it created;
+- a **Paid bills** request type with a 7-question form (FRN, billed date, service period, undiscounted amount, amount paid, bill and proof of payment);
+- Drawdown's four read-only fields (FRN, Invoice deadline, Remaining balance, Drawdown lane) placed on that project's own screens;
+- one work item per funding request with money left, filled by the first sync. Change comments are internal notes.
+
+Reminders are off until a Jira admin switches on **Post reminders on the daily sync** in the Setup tab.
+
+**Portal step.** Setup attaches the Paid bills form to its request type. Jira has no API to put a request type into a portal group, so if Setup's log says Paid bills is not in a portal group, open **Project settings, Request types** and drag **Paid bills** into a group before customers can send bills from the portal. Agents can raise Paid bills requests without this step. On the demo site both bills were raised through the JSM REST API; the portal path has not been tried yet.
+
+**How to remove it.** Uninstall Drawdown in **Apps, Manage apps**; that stops the daily sync and the panels, Forge deletes the app's stored data, and Drawdown's fields stop showing values. Then move the book project to trash in **Projects, the project's menu, Move to trash** (Jira keeps it for 60 days). Drawdown never touches any other project.
+
+**Why each scope**
+
+| Scope | Why Drawdown needs it |
+|---|---|
+| `read:jira-work` | Find FRN items again by their FRN field, read Paid bills requests and their form answers |
+| `write:jira-work` | Create the FRN work items, add change and reminder comments, link a bill to its FRN, assign owners |
+| `manage:jira-project` | Create the book project and mark it as Drawdown's |
+| `manage:jira-configuration` | Put Drawdown's fields on the book project's own screens |
+| `read:jira-user` | Show owners' names and check the signed-in person's permissions before acting |
+| `storage:app` | Keep the book index, FRN snapshots, bills and sync runs in Forge storage |
+| `write:app-data:jira` | Set the values of Drawdown's own fields |
+| `read:servicedesk-request`, `write:servicedesk-request` | Read Paid bills requests and add Drawdown's internal note to them |
+| `read:requesttype:jira-service-management`, `write:requesttype:jira-service-management` | Find or create the Paid bills request type |
+
+Egress: `https://opendata.usac.org` only, GET only. The only thing that leaves your site is the public consultant or entity number you typed. Because the app calls USAC, it is not Runs on Atlassian. No Forge LLM is used.
+
+## Replay a real invoice
+
+USAC publishes every approved invoice line, so you can re-enter a real one and compare. This needs the ESC Region 12 book (CRN `16062048`), because the FRN must be in your book.
+
+1. In the book project, raise a **Paid bills** request (from the queue's **Raise a request**, or the portal link on the Setup tab).
+2. Answer: FRN `2599004987`; customer billed date `1 Jul 2025`; total eligible undiscounted amount `14554.63`; amount paid `14554.63`. Leave the service period empty. The attachment is optional.
+3. Open the request after a few seconds and expand **Drawdown invoice line**.
+
+You should see **$13,099.17** at a 90% discount, which equals USAC's approved line 21071731 on invoice BEAR202612354 (Hubbard ISD), the EPC prefill (FRN, line item, bill date 07/01/2025, 14554.63, 13099.17), and an amber **Already on USAC record** check, because USAC already has this exact line. Drawdown does not count it as new money. Send the same bill twice and the second request is also flagged **Same bill sent twice**.
+
+To see a red check, send a billed date after 30 Jun 2026 (after this FRN's service delivery deadline) or in the future: the line is left out of the prefill until a person overrides it with a note.
+
+## Each FRN item
+
+Open any FRN work item in the book project and expand **Drawdown deadlines**. It shows the Form 486 deadline, the invoice deadline, the last day to ask for the extension and the deadline if extended. Each one says whether it is USAC's date or one Drawdown worked out, whether our calculation agrees, and the 47 CFR 54.514 rule behind it. Below are the amounts, the owner, **Assign to me**, and a link to USAC's public record.
+
+## The E-Rate desk agent in Rovo
+
+1. Click **Ask Rovo**, open the agent list, search `E-Rate` and choose **E-Rate desk**.
+2. Click a starter, for example **What money is at risk before the end of March?**
+
+The agent calls Drawdown's `at-risk` action and quotes its figures exactly, ending with the source line ("Drawdown sync of USAC FRN Status (qdmp-ygft), <date and time> UTC"). The agent is told never to compute money or dates, and every figure it quotes comes from an action. Other starters: the deadlines for FRN 2599013994, which FRNs go in an extension request, and the invoice line for a Paid bills request (use your own request's key).
+
+## MCP from your own agent
+
+1. A site or organization admin allows Drawdown's tools in **Atlassian Administration: Apps, Sites, your site, Connected apps, Drawdown**.
+2. Add `https://mcp.atlassian.com/forge/26b8449c-ab12-445d-a66f-6c3b3386f99d` to any MCP client that takes a remote server, or this block:
+
+   ```json
+   { "mcpServers": { "drawdown": { "url": "https://mcp.atlassian.com/forge/26b8449c-ab12-445d-a66f-6c3b3386f99d" } } }
+   ```
+
+3. Sign in when the client asks and choose your site. Each tool checks that you can browse the book project before it answers. (No outside MCP client has called the tools on the demo site yet; the Developers tab calls the same handler.)
+4. Ask "Which funding requests in my E-Rate book need an extension request?". The tools are `at-risk`, `frn-deadlines`, `bear-lines` and `extension-batch`; all are read-only. `skill/SKILL.md` in the repository tells an agent how to use them.
+
+If you cannot change the admin setting, the **Developers** tab runs the same handler live without it.
+
+## What you will not see
+
+- Nothing is ever filed with USAC. There is no filing API; a person files in EPC.
+- Past the 15-day window after a deadline, Drawdown drafts nothing and marks the FRN **Waiver only**.
+- The daily sync runs once a day; **Sync now** on the book runs it at once.

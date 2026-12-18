@@ -1,0 +1,19 @@
+# Public repository: only what is listed here is published.
+/*
+!/.gitignore
+!/README.md
+!/TESTING.md
+!/DEVPOST.md
+!/app/
+!/measure/
+!/skill/
+!/site/
+!/evidence/
+/evidence/*
+!/evidence/screenshots/
+!/evidence/pull.py
+!/evidence/pull25.py
+!/evidence/inv.py
+!/evidence/pitch.py
+!/evidence/zero_inv.json
+node_modules/
