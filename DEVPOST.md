@@ -73,7 +73,7 @@ Funds For Learning's E-rate Manager also alerts on Form 486 and invoice deadline
 
 ## How we used Forge and Rovo
 
-- **Forge UI Kit**: a `jira:globalPage` (Book, Evidence, Health, Developers, Setup) and two `jira:issueContext` panels, "Drawdown deadlines" on FRN items and "Drawdown invoice line" on Paid bills requests.
+- **Forge UI Kit**: a `jira:globalPage` (Book, Evidence, Health, Developers, Setup) and two `jira:issueContext` panels, "Drawdown deadlines" on FRN items and "Drawdown invoice line" on Paid bills requests; and a `jiraServiceManagement:portalRequestDetail` panel, "Your bill", that shows the district on its own portal request whether the invoice line is ready to file and why.
 - **Forge custom fields**: FRN, Invoice deadline, Remaining balance and Drawdown lane, read-only, set by the sync, so JQL like `"Invoice deadline" < "2027-02-01"` and JSM queues work natively.
 - **Scheduled trigger and Forge queues**: the daily sync runs as chained, checkpointed jobs with a lock, so a double-fired trigger never runs two syncs. The first sync of ESC Region 12 created 1,185 work items in 642 seconds; daily runs on 9 to 17 Dec took 19 to 53 seconds (the Health tab's run records, `evidence/screenshots/7-health.jpg`). The lock is an atomic create-if-absent in Forge storage, tested with racing runs.
 - **Product event trigger** (`avi:jira:created:issue`): a new Paid bills request is read through the Forms API and turned into a line within seconds.
