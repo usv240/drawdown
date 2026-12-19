@@ -279,7 +279,7 @@
       <h2 id="ask-title" class="h2">Ask the book</h2>
       <button class="info" type="button" aria-label="About the E-Rate desk agent" data-info="E-Rate desk is a Rovo agent inside Jira. It answers plain-language questions about the book by calling Drawdown's four actions, so a consultant gets a figure without building a filter, and every figure comes from code.">i</button>
     </div>
-    <p>The E-Rate desk agent in Rovo, and Claude, Cursor or any MCP client, ask the same four read-only tools: money at risk, every date for one FRN, the line for a bill, the extension batch. The tools return finished figures. The agent quotes every amount and date exactly as a tool returns it, and each tool checks that the caller can browse the book's project.</p>
+    <p>The E-Rate desk agent in Rovo, and any MCP client that takes a remote server, ask the same four read-only tools: money at risk, every date for one FRN, the line for a bill, the extension batch. The tools return finished figures. The agent quotes every amount and date exactly as a tool returns it, and each tool checks that the caller can browse the book's project.</p>
     <div class="starters">
       <p class="starters-title">Questions it starts with</p>
       <ul>
@@ -302,7 +302,7 @@
   <div class="service-grid">
     <div class="service-mcp">
       <h3 class="h3">Four MCP tools for any client</h3>
-      <p>Claude, Cursor or any client that takes a remote MCP server can call Drawdown's tools through Atlassian's MCP endpoint. A site or organization admin allows Drawdown's tools once in Atlassian Administration (Apps, Sites, your site, Connected apps, Drawdown); then you sign in when your client asks and choose your site.</p>
+      <p>Any client that takes a remote MCP server can call Drawdown's tools through Atlassian's MCP endpoint. A site or organization admin allows Drawdown's tools once in Atlassian Administration (Apps, Sites, your site, Connected apps, Drawdown); then you sign in when your client asks and choose your site.</p>
       <table class="tools">
         <caption>The tools, each a GET that returns finished strings</caption>
         <thead><tr><th scope="col">Tool</th><th scope="col">What it returns</th><th scope="col">Input</th></tr></thead>
@@ -417,7 +417,7 @@
       <div><dt>Jira</dt><dd>Each funding request is a work item with an owner, history and comments, searchable with JQL.</dd></div>
       <div><dt>Jira Service Management</dt><dd>The book is a service project. The Paid bills request type and its form, read through the Forms API, bring bills in from district business offices.</dd></div>
       <div><dt>Rovo agent</dt><dd>E-Rate desk answers plain-language questions through four actions: at-risk, frn-deadlines, bear-lines and extension-batch.</dd></div>
-      <div><dt>Rovo MCP server</dt><dd>The same four tools for Claude, Cursor or any MCP client, with an <a href="https://github.com/usv240/drawdown/blob/main/skill/SKILL.md">open SKILL.md</a>.</dd></div>
+      <div><dt>Rovo MCP server</dt><dd>The same four tools for any MCP client that takes a remote server, with an <a href="https://github.com/usv240/drawdown/blob/main/skill/SKILL.md">open SKILL.md</a>.</dd></div>
       <div><dt>Node.js runtime</dt><dd>Node.js 24 on Forge runs Drawdown's functions: the sync, the bill reader and the four actions.</dd></div>
       <div><dt>USAC Open Data on Socrata</dt><dd>The public FRN Status dataset (qdmp-ygft) and invoice lines (jpiu-tj8h), read with GET requests to opendata.usac.org.</dd></div>
       <div><dt>GitHub Pages</dt><dd>Hosts this page, next to the open source and the testing guide on GitHub.</dd></div>
@@ -485,7 +485,7 @@
     </div>
     <div>
       <dt>Removing it</dt>
-      <dd>Uninstall Drawdown from your site's Connected apps page and Atlassian deletes the app's stored data on its schedule for Forge apps. The Jira project and work items Drawdown created stay yours until you delete them.</dd>
+      <dd>Uninstall Drawdown in Jira under Apps, Manage apps, and Atlassian deletes the app's stored data on its schedule for Forge apps. The Jira project and work items Drawdown created stay yours until you delete them.</dd>
     </div>
     <div>
       <dt>This page</dt>
