@@ -20,6 +20,23 @@ export function parseConsultants(crnData) {
     .filter((c) => c.crn);
 }
 
+// The firm name USAC records for one consultant number, read from the FRN
+// rows' crn_data. The most common spelling wins, so one odd row cannot rename
+// the firm. Returns '' when the number is not on any row. Emails are ignored.
+export function consultantNameFor(rows, crn) {
+  if (!crn) return '';
+  const tally = new Map();
+  for (const row of rows || []) {
+    for (const c of parseConsultants(row.crn_data)) {
+      if (c.crn === String(crn) && c.name) tally.set(c.name, (tally.get(c.name) || 0) + 1);
+    }
+  }
+  let best = '';
+  let most = 0;
+  for (const [name, n] of tally) if (n > most) { best = name; most = n; }
+  return best;
+}
+
 export function toSnapshot(row) {
   const rateRaw = row.dis_pct;
   return {

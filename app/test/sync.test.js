@@ -2,7 +2,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fundingYearsFor, isLive, dueReminder, describeChange, fieldValues, itemSummary, frnFromSummary } from '../src/lib/sync.js';
-import { validateBookInput, validateProjectKey } from '../src/lib/setup.js';
+import { validateBookInput, validateProjectKey, PORTAL_GROUP_STEPS } from '../src/lib/setup.js';
+
+test('portal group steps name the clicks a Jira admin makes, with no em dash and no "drag"', () => {
+  for (const step of ['Space settings', 'Request types', 'Paid bills', 'Portal group', 'Save']) {
+    assert.ok(PORTAL_GROUP_STEPS.includes(step), `missing "${step}"`);
+  }
+  assert.ok(!PORTAL_GROUP_STEPS.includes('\u2014'));
+  assert.ok(!/drag/i.test(PORTAL_GROUP_STEPS));
+});
 import { bookWhere } from '../src/lib/usac.js';
 import { laneFor } from '../src/lib/lanes.js';
 

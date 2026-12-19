@@ -110,6 +110,27 @@ async function ensureBillsRequestType(projectKey, issueTypeId, log) {
   return { serviceDeskId, portalId: String(sd.id), requestTypeId: String(rt.id), inPortalGroup: groups.length > 0 };
 }
 
+// Jira creates the request type "Hidden from portal", and its public API has
+// no way to add a request type to a portal group (the create body takes only
+// name, description, helpText and issueTypeId; groupIds is read-only). So a
+// Jira admin does this one step by hand. These are the clicks that worked on
+// a fresh site on 18 Dec 2026; a new company-managed project has one group,
+// "General".
+export const PORTAL_GROUP_STEPS = 'In the book space: Space settings, Request management, Request types, the "..." menu on Paid bills, Portal group, Edit, tick General (or any group), Save.';
+
+// Read the Paid bills request type again and record whether it is now in a
+// portal group, so the book screen can drop its warning once the admin has
+// done the step above. Returns { inPortalGroup } (null when there is no book).
+export async function checkBillsPortalGroup() {
+  const config = await getConfig();
+  if (!config?.serviceDeskId || !config?.billsRequestTypeId) return { inPortalGroup: null };
+  const r = await jira(route`/rest/servicedeskapi/servicedesk/${config.serviceDeskId}/requesttype/${config.billsRequestTypeId}`);
+  if (!r.ok) return { inPortalGroup: config.billsInPortalGroup ?? null, error: `Jira did not return the Paid bills request type (HTTP ${r.status}).` };
+  const inPortalGroup = (r.json?.groupIds || []).length > 0;
+  if (inPortalGroup !== config.billsInPortalGroup) await setConfig({ ...config, billsInPortalGroup: inPortalGroup });
+  return { inPortalGroup };
+}
+
 // Step 4: the Paid bills form, published on the request type in the portal.
 async function ensureBillsForm(projectKey, requestTypeId, existingFormId, log) {
   const body = billsFormTemplate({ requestTypeIds: [Number(requestTypeId)] });
@@ -224,7 +245,7 @@ export async function runSetup(input) {
   };
   await setConfig(config);
   if (!bills.inPortalGroup) {
-    log.push(`Paid bills is not in a portal group yet. Jira has no API for this: in Project settings, Request types, drag Paid bills into a portal group so customers see it.`);
+    log.push(`Paid bills is hidden from the portal until it is in a portal group, and Jira has no API for that step. ${PORTAL_GROUP_STEPS}`);
   }
   return { config, log };
 }

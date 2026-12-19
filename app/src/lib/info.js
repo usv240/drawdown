@@ -23,7 +23,9 @@ export const INFO = {
   colDeadline: 'USAC\'s published invoice deadline. USAC\'s date always counts; the work item shows our own calculation beside it.',
   colRemaining: 'Committed amount minus what USAC has paid out, from USAC\'s record. Exact to the cent.',
   colItem: 'Opens the Jira work item for this funding request.',
-  progress: 'A first sync creates about two work items a second, in chained background jobs. The book above is complete before the items finish.',
+  portalGroup: "Clients send paid bills through the book's customer portal. Jira creates the Paid bills form hidden from that portal, and its API cannot change that, so a Jira admin ticks one box once. Check again reads Jira's setting and hides this message when it is done.",
+  firmFromUsac: "USAC's FRN Status records name the consultant firm next to its consultant number. Drawdown takes the most common spelling there and keeps no contact email. Type over it to use another name.",
+  progress:'A first sync creates about two work items a second, in chained background jobs. The book above is complete before the items finish.',
   exportCsv: "Shows these rows as CSV text to copy into a .csv file. Every field is quoted, and a cell starting with = + - or @ gets a leading apostrophe so a spreadsheet never runs it as a formula. Money is in dollars without a sign; dates are YYYY-MM-DD.",
   assignOwner: "Sets the Jira assignee on this client's funding requests, as you, so Jira's own permissions apply. The owner is the person Drawdown's reminders mention.",
   // Extension batch

@@ -83,6 +83,7 @@ function App() {
       <Stack space="space.300">
         <TitleRow data={data} onSynced={load} />
         <SyncProgress initial={data.run} onFinished={load} />
+        {data.canAdmin && data.book.billsHidden && <PortalNotice book={data.book} onFixed={load} />}
         <Tabs id="drawdown-tabs" selected={tab} onChange={setTab}>
           <TabList>
             <Tab>Book</Tab>
@@ -95,7 +96,7 @@ function App() {
             <Box xcss={xcss({ paddingBlockStart: 'space.300', width: '100%' })}>
               <Stack space="space.300">
                 {data.state === 'first-sync'
-                  ? <EmptyState header="The first sync is reading the book" description="The lanes appear here as soon as USAC answers, usually within a minute." />
+                  ? <EmptyState header="The first sync is reading the book" description="The lanes appear here as soon as USAC's records are read, usually within two minutes. Jira work items are created after that." />
                   : (
                     <>
                       <Finding finding={data.finding} laneOpen={lane === 'askExtension'} onOpen={() => setLane('askExtension')} />
@@ -182,17 +183,56 @@ function TitleRow({ data, onSynced }) {
   );
 }
 
+// Jira leaves the Paid bills request type hidden from the portal, and only a
+// Jira admin can show it (there is no API for it). Until then a client who
+// opens the form gets "Couldn't send request", so say so on the first screen
+// an admin sees, with the exact clicks, rather than only in Setup's log.
+function PortalNotice({ book, onFixed }) {
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState(null);
+  const check = async () => {
+    setBusy(true);
+    const r = await invoke('checkBillsPortal');
+    setBusy(false);
+    if (r.error) setMsg(r.error);
+    else if (r.inPortalGroup) { setMsg(null); onFixed(); }
+    else setMsg('Paid bills is still outside every portal group.');
+  };
+  return (
+    <SectionMessage
+      appearance="warning"
+      title="Clients cannot send paid bills yet"
+      actions={[
+        <SectionMessageAction key="open" href={`/jira/servicedesk/projects/${book.projectKey}/settings/request-types`}>Open request types</SectionMessageAction>,
+        <SectionMessageAction key="check" onClick={check}>{busy ? 'Checking' : 'Check again'}</SectionMessageAction>,
+      ]}
+    >
+      <Stack space="space.050">
+        <WithInfo k="portalGroup"><Text>Jira creates the Paid bills form hidden from the portal, and only a Jira admin can show it.</Text></WithInfo>
+        <Text>{book.portalGroupSteps}</Text>
+        {msg && <Text color="color.text.subtle">{msg}</Text>}
+      </Stack>
+    </SectionMessage>
+  );
+}
+
 // While a sync runs, poll its record every 4 seconds and show where it is.
+// Each time the run moves to a new phase, reload the book as well: the book
+// index is written at the end of the first phase, so on a first sync the
+// lanes appear as soon as USAC's records are read, not only when every work
+// item has been created several minutes later.
 function SyncProgress({ initial, onFinished }) {
   const [run, setRun] = useState(initial);
   useEffect(() => { setRun(initial); }, [initial?.id, initial?.state]);
   useEffect(() => {
     if (!run?.active) return undefined;
+    let lastPhase = run.phase;
     const t = setInterval(async () => {
       const r = await invoke('getRun');
       if (r.run) {
         setRun(r.run);
-        if (!r.run.active) { clearInterval(t); onFinished(); }
+        if (!r.run.active) { clearInterval(t); onFinished(); return; }
+        if (r.run.phase !== lastPhase) { lastPhase = r.run.phase; onFinished(); }
       }
     }, 4000);
     return () => clearInterval(t);
@@ -398,6 +438,14 @@ function Health() {
   const [res, setRes] = useState(null);
   const load = () => invoke('getRuns').then(setRes);
   useEffect(() => { load(); }, []);
+  // While the newest run is still going, refresh every 5 seconds so its row
+  // shows the live phase and counts; stop as soon as it ends.
+  const liveRun = res?.runs?.[0]?.active;
+  useEffect(() => {
+    if (!liveRun) return undefined;
+    const t = setInterval(load, 5000);
+    return () => clearInterval(t);
+  }, [liveRun]);
   if (res?.error) return <SectionMessage appearance="error"><Text>{res.error}</Text></SectionMessage>;
   const runs = res?.runs || [];
   const last = runs.find((r) => r.state === 'done');
@@ -516,8 +564,13 @@ function FirstRun({ canAdmin, onDone }) {
   const pv = usePreview();
   const [key, setKey] = useState('EBOOK');
   const [firm, setFirm] = useState('');
+  const [firmTyped, setFirmTyped] = useState(false);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
+  // Fill the firm's name from USAC's record after a preview, unless the
+  // person has typed one; they can still change it.
+  const usacFirm = pv.p?.consultantName || '';
+  useEffect(() => { if (usacFirm && !firmTyped) setFirm(usacFirm); }, [usacFirm]);
   const create = async () => {
     setBusy(true);
     const r = await invoke('setupBook', { ...pv.value, projectKey: key.trim().toUpperCase(), consultantName: firm.trim() });
@@ -559,12 +612,13 @@ function FirstRun({ canAdmin, onDone }) {
               <Textfield id="s-key" defaultValue={key} onChange={(e) => setKey(e.target.value)} />
             </FilterField>
             <FilterField id="s-firm" label="Your firm's name" k="consultantName" width="320px">
-              <Textfield id="s-firm" placeholder="for example ESC Region 12 E-Rate Consulting" onChange={(e) => setFirm(e.target.value)} />
+              <Textfield id="s-firm" value={firm} placeholder="for example ESC Region 12 E-Rate Consulting" onChange={(e) => { setFirm(e.target.value); setFirmTyped(true); }} />
             </FilterField>
             <WithInfo k="createBook">
               <LoadingButton appearance="primary" isLoading={busy} isDisabled={!canAdmin} onClick={create}>Create the book</LoadingButton>
             </WithInfo>
           </Inline>
+          {usacFirm && !firmTyped && <WithInfo k="firmFromUsac"><Muted>The firm's name is filled from USAC's record for this consultant number. Change it if you like.</Muted></WithInfo>}
           {result?.error && <SectionMessage appearance="error" title="The book was not created"><Text>{result.error}</Text></SectionMessage>}
         </Stack>
       )}

@@ -205,6 +205,39 @@ export function billView(b, { frnKey = null, entity = '' } = {}) {
   };
 }
 
+// What the client (the school or library's business office) sees on its own
+// Paid bills request in the customer portal. Plain words, no internal notes:
+// the state of the bill, the line amount once it is worked out, and who does
+// the next step. Red checks show by title only, so the client can spot a wrong
+// FRN or date; overrides, filers' names and USAC invoice numbers stay inside.
+// Returns { state, title, lines: [string] }; state picks the message colour.
+export function clientBillView(b) {
+  if (!b) {
+    return { state: 'reading', title: 'Your bill is being read', lines: ['Your E-Rate consultant\'s team sees the result here within a minute. Refresh the page to check.'] };
+  }
+  const frnLine = b.bill?.frn ? `FRN ${b.bill.frn}${b.bill.billedDate ? `, billed ${formatDate(b.bill.billedDate)}` : ''}.` : null;
+  if (b.status === 'unreadable') {
+    return { state: 'fix', title: 'Some answers could not be read', lines: [...(b.problems || []), 'Reply on this request with the right values, or send the bill again.'] };
+  }
+  const r = b.result || {};
+  const amount = typeof r.lineCents === 'number' ? formatCents(r.lineCents) : null;
+  const lines = [];
+  if (frnLine) lines.push(frnLine);
+  if (b.duplicateOf) lines.push(`This looks like the same bill as request ${b.duplicateOf}, so it is counted once.`);
+  if (b.status === 'filed') {
+    lines.push(`Your consultant marked the invoice line of ${amount} as filed in USAC's EPC portal${b.filed?.at ? ` on ${formatDate(b.filed.at.slice(0, 10))}` : ''}. USAC pays out once it approves the line.`);
+    return { state: 'done', title: 'Filed with USAC', lines };
+  }
+  if (b.status === 'ready' || b.status === 'overridden') {
+    lines.push(`The E-Rate share of this bill is ${amount}. Your consultant files it in USAC's EPC portal; nothing more is needed from you for this bill.`);
+    return { state: 'done', title: 'Ready for your consultant to file', lines };
+  }
+  const reds = (r.checks || []).filter((c) => c.level === 'red').map((c) => CHECK_TITLE[c.code] || c.code);
+  if (reds.length) lines.push(`To look at: ${reds.join('; ')}.`);
+  lines.push('Your consultant is checking this bill and will reply on this request if anything needs to change.');
+  return { state: 'check', title: 'Your consultant is checking this bill', lines };
+}
+
 // One line for the internal comment on the request.
 export function billCommentText(b) {
   if (b.status === 'unreadable') return `Drawdown could not read this bill: ${(b.problems || []).join(' ')} Fix the form answers, then press "Read the bill again" in the Drawdown invoice line panel.`;

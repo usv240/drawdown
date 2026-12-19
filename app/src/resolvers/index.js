@@ -12,17 +12,17 @@ import Resolver from '@forge/resolver';
 import api, { route } from '@forge/api';
 import { getConfig, setConfig, readIndex, getMany, setMany, patchIndex, KEYS } from '../lib/store.js';
 import { kvs } from '@forge/kvs';
-import { runSetup, validateBookInput, validateProjectKey } from '../lib/setup.js';
+import { runSetup, validateBookInput, validateProjectKey, checkBillsPortalGroup, PORTAL_GROUP_STEPS } from '../lib/setup.js';
 import { startSync, fundingYearsFor, isLive, frnFromSummary } from '../lib/sync.js';
 import { fetchBook } from '../lib/usac.js';
-import { toSnapshot } from '../lib/snapshot.js';
+import { toSnapshot, consultantNameFor } from '../lib/snapshot.js';
 import { laneFor, compareRows } from '../lib/lanes.js';
 import { formatCents } from '../lib/money.js';
 import { formatDate } from '../lib/dates.js';
 import { jira } from '../lib/jira.js';
 import { laneTotals, bookFinding, viewRow, filterOptions, viewRun, frnView, applyFilters, VIEW_LANES } from '../lib/bookView.js';
 import { processBill, setOverride, setFiled } from '../lib/bills.js';
-import { billView } from '../lib/billView.js';
+import { billView, clientBillView } from '../lib/billView.js';
 import { buildExtensionBatch } from '../lib/extension.js';
 import { laneCsv, batchCsv, runsCsv, csvFileName } from '../lib/csv.js';
 import { LANES } from '../lib/lanes.js';
@@ -91,6 +91,10 @@ resolver.define('getBook', async () => {
       source: meta?.source || 'USAC Open Data, FRN Status (qdmp-ygft)',
       billsRequestTypeId: config.billsRequestTypeId,
       serviceDeskId: config.serviceDeskId,
+      // false only when setup (or the last check) saw Paid bills outside every
+      // portal group; older configs without the flag count as fine.
+      billsHidden: config.billsInPortalGroup === false,
+      portalGroupSteps: PORTAL_GROUP_STEPS,
       reminders: { on: Boolean(config.reminders?.on), since: config.reminders?.since ? formatDate(config.reminders.since) : null },
     },
     lanes: laneTotals(rows),
@@ -109,6 +113,13 @@ resolver.define('getLane', async ({ payload }) => {
   const { rows } = await readIndex();
   const mine = rows.filter((r) => r.lane === lane).sort(compareRows);
   return { lane, rows: mine.map(viewRow), filters: filterOptions(mine) };
+});
+
+// Re-read whether Paid bills is in a portal group (after the admin's manual
+// step), so the book screen can drop its warning. Admins only, like setup.
+resolver.define('checkBillsPortal', async () => {
+  if (!(await isJiraAdmin())) return refuse('Only a Jira admin can check setup.');
+  return checkBillsPortalGroup();
 });
 
 // The latest sync run, for the progress bar (polled while a sync runs).
@@ -178,6 +189,9 @@ resolver.define('previewBook', async ({ payload, context }) => {
     finding: bookFinding(rows, { windowDays, today: day }),
     remaining: formatCents(rows.reduce((s, r) => s + (r.remainingCents || 0), 0)),
     minutes: Math.max(1, Math.round(rows.length / 2.3 / 60)),
+    // The firm's name as USAC records it, so Setup can fill "Your firm's
+    // name" without typing (consultant books only).
+    consultantName: consultantNameFor(fetched.rows, book.crn),
   };
 });
 
@@ -418,6 +432,24 @@ async function billContext(context, { act = false } = {}) {
   if (act && !canAct) return { error: 'You need permission to edit this request to change its line.' };
   return { issueId, issueKey, canAct };
 }
+
+// The client's view of its own Paid bills request, in the customer portal.
+// The request key comes from Forge's signed context (the portal page the
+// person is on), never from the payload, so a customer only ever sees the
+// request Jira already shows them. Nothing here changes data.
+resolver.define('getPortalBill', async ({ context }) => {
+  const key = String(context?.extension?.request?.key || '');
+  const config = await getConfig();
+  if (!config?.projectKey || !key.startsWith(`${config.projectKey}-`)) return { show: false };
+  const b = await kvs.get(KEYS.bill(key));
+  if (!b) {
+    // Only Paid bills requests get the panel; other request types show nothing.
+    const req = await jira(route`/rest/servicedeskapi/request/${key}`);
+    const isBill = req.ok && String(req.json?.requestTypeId) === String(config.billsRequestTypeId);
+    return isBill ? { show: true, ...clientBillView(null) } : { show: false };
+  }
+  return { show: true, ...clientBillView(b) };
+});
 
 async function billPanel(issueKey, canAct) {
   const b = await kvs.get(KEYS.bill(issueKey));

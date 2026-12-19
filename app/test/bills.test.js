@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { toSnapshot } from '../src/lib/snapshot.js';
 import { computeBearLine, sameAsPublished } from '../src/lib/bear.js';
-import { parseFormAnswers, publishedFromRows, countsAsPrepared, frnBillTotals, findDuplicate, billView, billCommentText, epcDate } from '../src/lib/billView.js';
+import { parseFormAnswers, publishedFromRows, countsAsPrepared, frnBillTotals, findDuplicate, billView, billCommentText, epcDate, clientBillView } from '../src/lib/billView.js';
 import { BILL_QUESTIONS } from '../src/lib/billsForm.js';
 import { toCents, applyRate, toBasisPoints } from '../src/lib/money.js';
 
@@ -198,4 +198,34 @@ test('comment text is plain and says a person files', () => {
   assert.equal(text, 'Drawdown prepared this invoice line. FRN 2599004987, billed 1 Jul 2025: $14,554.63 undiscounted at 90% gives a line of $13,099.17. USAC already has this bill on invoice BEAR202612354 (same date and amount), so it is not counted again. Check EPC before filing it a second time. A person files it in EPC.');
   assert.ok(!text.includes('—'));
   assert.match(billCommentText({ status: 'unreadable', problems: ['Customer billed date is empty.'] }), /could not read this bill/);
+});
+
+test('portal view: the client sees its state and amount, never internal notes', () => {
+  const snap = toSnapshot(REPLAY.frn[0]);
+  const bill = { frn: snap.frn, billedDate: '2026-01-01', undiscountedCents: 100000, paidCents: 100000 };
+  const ready = computeBearLine({ frn: snap, bill, today: TODAY });
+  const v = clientBillView({ status: 'ready', bill, result: ready });
+  assert.equal(v.state, 'done');
+  assert.equal(v.title, 'Ready for your consultant to file');
+  assert.ok(v.lines.some((l) => l.includes('$900.00')), 'the 90% share of $1,000.00');
+  assert.ok(v.lines[0].startsWith(`FRN ${snap.frn}, billed 1 Jan 2026`));
+
+  const filed = clientBillView({ status: 'filed', bill, result: ready, filed: { byName: 'A. Person', at: '2026-12-09T15:00:00Z' } });
+  assert.equal(filed.title, 'Filed with USAC');
+  assert.ok(filed.lines.join(' ').includes('on 9 Dec 2026'));
+  assert.ok(!JSON.stringify(filed).includes('A. Person'), 'the filer stays inside');
+
+  const override = { note: 'Internal reason the client should not read', byName: 'A. Person', at: '2026-12-08T12:00:00Z' };
+  const spi = computeBearLine({ frn: { ...snap, mode: 'SPI' }, bill, today: TODAY, override });
+  const o = clientBillView({ status: 'overridden', bill, result: spi, override });
+  assert.ok(!JSON.stringify(o).includes('Internal reason'));
+
+  const blocked = computeBearLine({ frn: null, bill, today: TODAY });
+  const b = clientBillView({ status: 'blocked', bill, result: blocked });
+  assert.equal(b.state, 'check');
+  assert.ok(b.lines.some((l) => l.includes('FRN not in this book')));
+
+  assert.equal(clientBillView({ status: 'unreadable', problems: ['Amount paid is empty.'] }).lines[0], 'Amount paid is empty.');
+  assert.equal(clientBillView(null).state, 'reading');
+  for (const view of [v, filed, o, b]) assert.ok(!JSON.stringify(view).includes('\u2014'));
 });

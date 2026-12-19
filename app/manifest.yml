@@ -40,6 +40,19 @@ modules:
         entityPropertyExists:
           entity: issue
           propertyKey: drawdown.bill
+  # The client's side of a Paid bills request: on its own request in the JSM
+  # customer portal, the school or library sees whether the bill was read,
+  # the E-Rate share it became, and whether the consultant filed it. Portal
+  # customers are not licensed Jira users, hence unlicensedAccess.
+  jiraServiceManagement:portalRequestDetail:
+    - key: drawdown-portal-bill
+      resource: portal-bill
+      resolver:
+        function: resolver
+      render: native
+      title: Your bill
+      unlicensedAccess:
+        - customer
   jira:customField:
     - key: frn-number
       name: FRN
@@ -112,6 +125,13 @@ modules:
         prepared until a person marks it in Drawdown. When an action returns a note
         (for example waiverOnly.note), quote the note word for word; do not restate
         it in your own words.
+        When the user weighs two choices (for example "ask for the extension now or
+        wait for the bills?"), answer in three short parts. "The case for <first
+        choice>": only facts the actions returned. "The case for <second choice>":
+        only facts the actions returned. "Where the data points": which choice the
+        returned dates and amounts support, and why, in one or two sentences, ending
+        with "A person decides." Call the actions first; if they return nothing for
+        one side, say the data gives no reason for it.
       conversationStarters:
         - What money is at risk before the end of March?
         - What are the deadlines for FRN 2599013994?
@@ -208,6 +228,8 @@ resources:
     path: src/frontend/frnPanel.jsx
   - key: bill-panel
     path: src/frontend/billPanel.jsx
+  - key: portal-bill
+    path: src/frontend/portalBill.jsx
 permissions:
   scopes:
     - read:jira-work

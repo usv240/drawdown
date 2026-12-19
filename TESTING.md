@@ -6,20 +6,24 @@ Privacy: https://usv240.github.io/drawdown/#privacy. Source and questions: https
 
 **Terms.** FRN: funding request number, one funded request. BEN: billed entity number, one school, library or consortium. CRN: consultant registration number, one consultant firm. BEAR: the form a school uses to claim its discount back after paying a bill in full. SPI: the route where the service provider invoices USAC instead. EPC: USAC's filing portal. Form 486: the form that tells USAC service has started.
 
-**Dates.** The 43 Ask for extension deadlines in the ESC Region 12 book all fall on 28 Jan 2027, during judging. If you test after that date, they stay in Ask for extension until 12 Feb 2027 (the 15-day window to ask), then move to Waiver only, and the sample bill in step 8 shows a red past-deadline check instead of a ready line. Counts below are as of 18 Dec 2026; USAC's data changes daily.
+**Dates.** The 43 Ask for extension deadlines in the ESC Region 12 book all fall on 28 Jan 2027, during judging. If you test after that date, they stay in Ask for extension until 12 Feb 2027 (the 15-day window to ask), then move to Waiver only, and the sample bill in step 9 shows a red past-deadline check instead of a ready line. From 28 Jan to 25 Feb 2027, use the second sample FRN given in step 9 instead. Counts below are as of 18 Dec 2026; USAC's data changes daily.
 
 Drawdown needs a Jira Cloud site with Jira Service Management. Rovo is needed only for the agent step. Setup needs a Jira admin. Everything Drawdown reads is public USAC Open Data, so you can test with any real consultant or entity number.
 
-## The 5-minute path
+## The quick path (about 20 minutes, most of it waiting for the first sync)
 
 1. Install Drawdown from the link above and open **Apps, Drawdown**.
 2. In **Consultant number (CRN)** type `16062048` (ESC Region 12 E-Rate Consulting, a public Texas service centre) and click **Preview from USAC**. In a few seconds you see how many funding requests and clients the book holds and how many fall in each lane. Nothing is created yet. Preview needs a Jira admin and runs once every 10 seconds per person.
-3. Type a project key that is free on your site (for example `EBOOK`) and click **Create the book**. The book appears as soon as USAC answers, usually within a minute; the Jira work items fill in behind it (about 10 minutes for this book of about 1,200).
+3. Type a project key that is free on your site (for example `EBOOK`) and click **Create the book**. The book appears as soon as USAC answers, usually within two minutes; the Jira work items fill in behind it (about 10 minutes for this book of about 1,200). If the screen still says it is reading the book after two or three minutes, reload the page; the Health tab shows the run's figures once it ends.
 4. On the **Book** tab, read the banner: how much money has nothing invoiced yet and no extension asked, and the last day to ask. The **Ask for extension** lane is open.
 5. Click **Prepare the extension request**. You get the comma-separated FRN list that USAC's EPC extension request takes, and the same list per client. Close it with **Close** or Escape. (**Mark prepared** only records who and when in Drawdown; it sends nothing to USAC.)
 6. Open **Evidence**: Drawdown's invoice deadline against USAC's own date on every funding request in the book, the match rate, and why each difference occurs.
 7. Open **Developers** and click **Run live call**: the `at-risk` tool answers from the book and shows its JSON.
-8. Send a sample bill. Wait until the book's work items have filled in (the Health tab shows the first sync as done). Then, in the book project, click **Raise a request**, choose **Paid bills** and answer exactly:
+8. Show the Paid bills form in the portal (one time, about 30 seconds). Jira has no API for this, so a Jira admin does it once: in the book project open **Space settings, Request management, Request types**, open the **...** menu on the **Paid bills** row, choose **Portal group, Edit**, tick **General** and save. Until then Jira marks Paid bills "Hidden from portal".
+9. Send a sample bill. Wait until the book's work items have filled in (the Health tab shows the first sync as done). Which FRN to use: until 27 Jan 2027, `2599040739` below; from 28 Jan to 25 Feb 2027, `2599018125` (given after the answers).
+
+   In the book project, click **Raise a request**, choose **Paid bills** and answer exactly:
+   - Summary: any short text, for example `Sample bill for testing`
    - FRN: `2599040739` (Cleburne ISD, basic maintenance, FY2025, 80% discount, in Ask for extension)
    - Customer billed date: pick **31 Mar 2026** in the date picker
    - Service period start: **1 Mar 2026**; service period end: **31 Mar 2026**
@@ -28,6 +32,8 @@ Drawdown needs a Jira Cloud site with Jira Service Management. Rovo is needed on
    - Leave the attachment empty.
 
    This is a sample bill for testing, not a real invoice. Click **Create**, wait about 10 seconds and reload the request, then expand **Drawdown invoice line**. You should see a green **Ready to file in EPC** line of **$1,160.00** with no checks, and the EPC prefill (FRN 2599040739, bill date 03/31/2026, 1450.00, 1160.00). Back on the Book tab, reload: FRN 2599040739 is now in **Invoice now**, with $3,481.73 left, and Ask for extension has one fewer. Do not click **Mark filed in EPC**; nothing is sent to USAC either way.
+
+   **Testing after 28 Jan 2027?** Give the same answers with FRN `2599018125` instead (Coupland ISD, internet access, FY2025, 80% discount; USAC's invoice deadline is 25 Feb 2027, and $17,973.86 is left). The line should again be a green **$1,160.00**, until 25 Feb 2027, and the FRN moves to **Invoice now**. USAC's one existing invoice line on that FRN was billed on 8 Jun 2026, so the 31 Mar 2026 bill is not flagged as already on record.
 
    If you raise the bill before that FRN's work item exists, the panel shows a red **not in this book** check. Once the sync has reached it, click **Read the bill again** in the panel. On the demo site this exact bill is EBOOK-1195.
 
@@ -59,7 +65,7 @@ The **Try a public book** buttons on the setup screen fill in the first, second 
 
 Reminders are off until a Jira admin switches on **Post reminders on the daily sync** in the Setup tab.
 
-**Portal step.** Setup attaches the Paid bills form to its request type. Jira has no API to put a request type into a portal group, so if Setup's log says Paid bills is not in a portal group, open **Project settings, Request types** and drag **Paid bills** into a group before customers can send bills from the portal. Agents can raise Paid bills requests without this step. On the demo site both bills were raised through the JSM REST API; the portal path has not been tried yet.
+**Portal step.** Setup attaches the Paid bills form to its request type. Jira has no API to put a request type into a portal group, so a new book starts with Paid bills "Hidden from portal". An admin shows it once: **Space settings, Request management, Request types**, the **...** menu on the **Paid bills** row, **Portal group, Edit**, tick **General**, save. On a clean second site (18 Dec 2026) the sample bill in step 9 went through the portal after this step and not before it. On the demo site both bills were raised through the JSM REST API, which does not need the step.
 
 **How to remove it.** Uninstall Drawdown in **Apps, Manage apps**; that stops the daily sync and the panels, Forge deletes the app's stored data, and Drawdown's fields stop showing values. Then move the book project to trash in **Projects, the project's menu, Move to trash** (Jira keeps it for 60 days). Drawdown never touches any other project.
 
@@ -73,11 +79,12 @@ Reminders are off until a Jira admin switches on **Post reminders on the daily s
 | `manage:jira-configuration` | Put Drawdown's fields on the book project's own screens |
 | `read:jira-user` | Show owners' names and check the signed-in person's permissions before acting |
 | `storage:app` | Keep the book index, FRN snapshots, bills and sync runs in Forge storage |
+| `report:personal-data` | Send Atlassian a weekly list of the account IDs Drawdown stores, so it can erase closed accounts |
 | `write:app-data:jira` | Set the values of Drawdown's own fields |
 | `read:servicedesk-request`, `write:servicedesk-request` | Read Paid bills requests and add Drawdown's internal note to them |
 | `read:requesttype:jira-service-management`, `write:requesttype:jira-service-management` | Find or create the Paid bills request type |
 
-Egress: `https://opendata.usac.org` only, GET only. The only thing that leaves your site is the public consultant or entity number you typed. Because the app calls USAC, it is not Runs on Atlassian. No Forge LLM is used.
+Egress: `https://opendata.usac.org` only, GET only. The only thing that leaves your site is the public consultant or entity number you typed. Rovo does all the language work, and every amount and date comes from code.
 
 ## Replay a real invoice
 

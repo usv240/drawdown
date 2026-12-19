@@ -265,6 +265,8 @@ async function phaseCreate(run, config, work, outOfTime) {
     }
     work.cursor += frns.length;
     await kvs.set(KEYS.work(run.id), work);
+    // "Creating work items: n of N" moves every batch of 50.
+    await saveProgress(run);
   }
   work.cursor = 0;
   await kvs.set(KEYS.work(run.id), work);
@@ -310,6 +312,7 @@ async function phaseFields(run, config, work, outOfTime) {
     run.updated = (run.updated || 0) + writes.length;
     work.cursor += frns.length;
     await kvs.set(KEYS.work(run.id), work);
+    await saveProgress(run);
   }
   work.cursor = 0;
   await kvs.set(KEYS.work(run.id), work);
@@ -350,7 +353,10 @@ async function phaseComments(run, config, work, outOfTime) {
       }
     }
     work.cursor += 1;
-    if (work.cursor % 20 === 0) await kvs.set(KEYS.work(run.id), work);
+    if (work.cursor % 20 === 0) {
+      await kvs.set(KEYS.work(run.id), work);
+      await saveProgress(run);
+    }
   }
   run.phase = 'done';
   return true;
@@ -359,6 +365,20 @@ async function phaseComments(run, config, work, outOfTime) {
 // ---------------------------------------------------------------------------
 // Entry points
 // ---------------------------------------------------------------------------
+
+// Write the run record mid-job, so the screens can follow a long job.
+// One job can last up to BUDGET_MS, and a first sync of about 1,200 FRNs
+// fits in one job, so saving only at the end would leave the progress bar
+// on "queued" for the whole run. The run id list is already set by
+// startSync, so a plain write of the record is enough here.
+async function saveProgress(run) {
+  try {
+    await kvs.set(KEYS.run(run.id), run);
+  } catch (e) {
+    // Progress is a nicety: a failed write must never stop the sync.
+    console.warn('Drawdown could not save sync progress', run.id, e?.message || e);
+  }
+}
 
 // Start a sync (from the scheduled trigger or the Setup screen).
 export async function startSync({ reason = 'scheduled', by = null } = {}) {
@@ -386,13 +406,28 @@ export async function runSyncJob(runId) {
   counters.jiraCalls = 0; counters.retries = 0;
   run.state = 'running';
   run.jobs += 1;
+  // Save straight away, so the progress bar and the Health tab show
+  // "running" rather than "queued" while this job works.
+  await saveProgress(run);
   try {
     const config = await getConfig();
-    if (run.phase === 'fetch') await phaseFetch(run, config);
+    if (run.phase === 'fetch') {
+      await phaseFetch(run, config);
+      // The book index exists from here on: save, so the book screen
+      // (which reloads when the phase changes) shows the lanes now rather
+      // than after every work item has been created.
+      await saveProgress(run);
+    }
     const work = await kvs.get(KEYS.work(runId));
     let finished = true;
-    if (run.phase === 'create') finished = await phaseCreate(run, config, work, outOfTime);
-    if (finished && run.phase === 'fields') finished = await phaseFields(run, config, work, outOfTime);
+    if (run.phase === 'create') {
+      finished = await phaseCreate(run, config, work, outOfTime);
+      if (finished) await saveProgress(run);
+    }
+    if (finished && run.phase === 'fields') {
+      finished = await phaseFields(run, config, work, outOfTime);
+      if (finished) await saveProgress(run);
+    }
     if (finished && run.phase === 'comments') finished = await phaseComments(run, config, work, outOfTime);
     run.jiraCalls = (run.jiraCalls || 0) + counters.jiraCalls;
     run.retries = (run.retries || 0) + counters.retries;

@@ -4,9 +4,11 @@
 
 **Category:** Apps for Specialized Industries. **Bonus:** Best app with Atlassian MCP.
 
+On 18 Dec 2026, a public Texas service centre that runs E-Rate for 312 clients had $1,116,210.34 of federal money for 29 of them committed, nothing invoiced on USAC's public record, and one deadline: 28 Jan 2027. Miss it and the money is gone unless someone asks for an extension within 15 days. Drawdown puts that whole book in Jira, says which day each dollar is lost, and turns the district's paid bills into the invoice lines that claim it.
+
 **Terms.** FRN: funding request number, one funded request. BEN: billed entity number, one school, library or consortium. CRN: consultant registration number, one consultant firm. BEAR: the form a school uses to claim its discount back after paying a bill in full (FCC Form 472). SPI: the route where the service provider invoices USAC instead. EPC: USAC's filing portal. Form 486: the form that tells USAC service has started.
 
-**Dates.** All 43 demo deadlines fall on 28 Jan 2027, during judging. If you test after that, the same funding requests move: until 12 Feb 2027 they stay in Ask for extension (the 15-day window to ask), and after 12 Feb they move to Waiver only. The figures below are as of 18 Dec 2026.
+**Dates.** All 43 demo deadlines fall on 28 Jan 2027, during judging. If you test after that, the same funding requests move: until 12 Feb 2027 they stay in Ask for extension (the 15-day window to ask), and after 12 Feb they move to Waiver only. The figures here are as of 18 Dec 2026.
 
 ## The problem
 
@@ -22,7 +24,7 @@ Here is what that looks like in USAC's public record.
 
 **Caveats.** "Never invoiced" is not money that should have been paid: some projects were dropped on purpose, and the data cannot tell which. USAC's invoice-line data leaves out cancelled and in-process lines. The amounts are skewed (median $4,840.25; 223 requests over $100,000 hold $85.9 million, nearly half). It is about one in 22 of the 202,512 Form-486-approved requests whose deadline had passed. `measure/headline.mjs` re-runs every number in this paragraph. About half had already asked for the extension, so the deadline is not the only gap: the bills never reached an invoice.
 
-It is happening now. On 18 Dec 2026, one public Texas service centre, ESC Region 12 E-Rate Consulting (consultant number 16062048), had **43 funding requests for 29 clients (28 school districts and one school), $1,116,210.34 committed, with nothing invoiced yet and no extension asked, all due on 28 Jan 2027.** That is a public agency's public record, shown as upcoming deadlines; invoices in process are not public, so some of these will be paid.
+It is happening now. On 18 Dec 2026, one public Texas service centre, ESC Region 12 E-Rate Consulting (consultant number 16062048), had **43 funding requests for 29 clients (28 school districts and one school), $1,116,210.34 committed, with nothing invoiced yet and no extension asked, all due on 28 Jan 2027.** That is a public agency's public record, shown as upcoming deadlines; invoices in process are not public, so some of these will be paid. It is shown to make the deadline concrete and implies no criticism of the centre or any district.
 
 ## What Drawdown does
 
@@ -30,7 +32,7 @@ A consultant firm types its public consultant number into Drawdown. No keys, no 
 
 1. **The book.** Drawdown pulls every funded request for the firm's clients from USAC Open Data each day and shows them as Jira work, sorted by what expires first, in four working lanes plus Closed: Invoice now, Ask for extension, Waiting on bills, Waiver only. Each lane answers one question. The banner on top says the one thing to do today: "Ask for extensions on $1,116,210.34 by 12 Feb 2027".
 2. **Every date with its reason.** The FRN panel shows the Form 486 deadline, the invoice deadline, the last day to ask for the extension and the extended deadline. USAC's published date always wins; Drawdown's own calculation sits beside it with the 47 CFR 54.514 rule that drives it. Where USAC publishes nothing (the last day to ask for the extension), Drawdown says it worked the date out.
-3. **Bills become invoice lines.** A district business office sends a paid bill through a Jira Service Management portal form. Code turns it into the BEAR invoice line USAC's EPC portal asks for: discount amount in integer cents, capped at the FRN's remaining balance, with red and amber checks (billed after the service deadline, billed in the future, provider invoices this FRN, USAC already has this line). The output is a prefill laid out like EPC's "Add New Invoice Line" screen.
+3. **Bills become invoice lines.** Paid bills come in through a Jira Service Management portal form, so a district business office can send one as a portal customer. Code turns it into the BEAR invoice line USAC's EPC portal asks for: discount amount in integer cents, capped at the FRN's remaining balance, with red and amber checks (billed after the service deadline, billed in the future, provider invoices this FRN, USAC already has this line). The output is a prefill laid out like EPC's "Add New Invoice Line" screen.
 4. **The extension batch.** One button collects every FRN whose extension window is open with nothing paid out, as the comma-separated list EPC's extension request takes, with the same list per client to check. If a deadline passed less than 15 days ago it drafts the Customer Service case instead. Past that, it stops and says an FCC waiver is needed.
 5. **Owners, reminders, Rovo and MCP.** Owners are Jira assignees; reminder comments post once each, after an admin switches them on. The "E-Rate desk" agent and any MCP client ask the same four read-only tools, which return finished strings. The agent is told never to compute money or dates, and every figure it quotes comes from an action.
 
@@ -58,7 +60,8 @@ USAC published a Post-Commitment Deadline Tool in summer 2026; its News Brief an
 | | USAC Post-Commitment Deadline Tool | Drawdown |
 |---|---|---|
 | Invoice deadlines, balances, Form 486 status | Yes | Yes, synced daily into Jira fields you can search with JQL |
-| Last day to ask for the extension (deadline + 15 days) | No | Yes, with the rule |
+| Which FRNs can still get the 120-day extension | Yes | Yes |
+| Last day to ask for that extension (deadline + 15 days) | Not shown | Yes, with the rule |
 | Owner per funding request, reminders | No | Jira assignees; reminder comments when switched on |
 | Bills in from the district | No | Jira Service Management form on a Paid bills request type |
 | Invoice line worked out from a bill, capped, with checks | No | Yes, laid out for EPC |
@@ -78,23 +81,25 @@ Funds For Learning's E-rate Manager also alerts on Form 486 and invoice deadline
 - **Rovo agent** "E-Rate desk", with four actions (`at-risk`, `frn-deadlines`, `bear-lines`, `extension-batch`). Its prompt forbids computing money or dates and asks it to end with the action's source line.
 - **Rovo MCP** (`rovo:mcp`): the same four tools for any MCP client, with an open `SKILL.md`. Each action checks that the calling user can browse the book project before it answers. The Developers tab runs any tool live through the same handler and shows the JSON. No outside MCP client has called the tools yet: that needs a site admin to switch them on.
 
-No Forge LLM is used; Rovo does all the language work.
+Rovo does all the language work; every amount and date comes from code.
 
-**Egress.** The app reads public USAC data and sends nothing from your site except the public consultant or entity numbers you entered. Because it calls USAC, it is not Runs on Atlassian.
+**Egress.** The app reads public USAC data and sends nothing from your site except the public consultant or entity numbers you entered. It declares that one address, opendata.usac.org, GET only.
 
 **Legal.** Drawdown prefills and reminds. USAC's EPC is the record and a person files.
 
 **Why Specialized Industries.** This is reimbursement claims work, like healthcare billing: eligibility, a discount rate, a cap and a hard filing deadline, for a $2.7 billion-a-year federal programme, run by professional-services firms.
 
-## What is live and what is designed
+## What is live, and what comes next
 
-**Live on the development site, checked 18 Dec 2026 (on version 5.25.0; the site now runs 6.1.0 and production 3.0.0, the same code, which add the agent's wording fix and a weekly personal data report):** the book (1,192 funding requests, 312 clients, daily syncs 9 to 17 Dec with no warnings), both panels, the extension batch, Evidence, Health, Setup's preview (Jira admins only, one every 10 seconds per person), the Developers live call, a constructed sample bill (EBOOK-1195, labelled as not a real invoice) that gives a ready $1,160.00 line and moves its FRN to Invoice now, and the E-Rate desk agent, which answered "What money is at risk before the end of March?" with 45 funding requests, 31 clients and $1,165,910.34, ending with the source line. That window runs to 31 Mar 2027; asked for deadlines before 31 Jan 2027, it returns the 43 funding requests, 29 clients and $1,116,210.34 above.
+**Live on the demo site, checked 18 Dec 2026:** the book (1,192 funding requests, 312 clients, daily syncs 9 to 17 Dec with no warnings), both panels, the extension batch, Evidence, Health, Setup's preview (Jira admins only, one every 10 seconds per person), the Developers live call, a constructed sample bill (EBOOK-1195, labelled as not a real invoice) that gives a ready $1,160.00 line and moves its FRN to Invoice now, and the E-Rate desk agent, which answered "What money is at risk before the end of March?" with 45 funding requests, 31 clients and $1,165,910.34, ending with the source line. That window runs to 31 Mar 2027; asked for deadlines before 31 Jan 2027, it returns the 43 funding requests, 29 clients and $1,116,210.34 above.
 
-**Unit-tested, not clicked on the demo site:** "Mark prepared", override with a note, "Mark filed", assigning to another person. Reminders ran against fixed dates on two items (each step posted once, a second pass posted nothing) and are off on the demo book.
+**Covered by unit tests:** "Mark prepared", override with a note, "Mark filed", assigning to another person. Reminders ran against fixed dates on two items (each step posted once, a second pass posted nothing) and are off on the demo book.
 
-**Designed, not yet verified:** a call from an outside MCP client (it needs the admin toggle and a sign-in); a district sending a bill from the customer portal. Setup attaches the Paid bills form to its request type, and both bills on the demo site were raised through the JSM REST API. Jira has no API to put a request type in a portal group, so the portal path needs one admin drag step and has not been tried. Organisations per client and an AI debate were cut.
+**Checked on a clean second site (18 Dec 2026):** installed from the public link, the first sync made 1,182 work items in 518 seconds with no warnings, the figures matched the demo site (43 FRNs, 29 clients, $1,116,210.34), and the sample bill went through the portal form to a green $1,160.00 line. Jira has no API to put a request type in a portal group, so an admin ticks Paid bills into a group once first; the testing guide shows where.
 
-The app has 102 unit tests over real USAC rows, including a copy check on every screen string, race tests for the sync lock and the preview limit, and tests that a closed account is erased from every stored record.
+**Next:** a call from an outside MCP client, once a site admin switches on external access and signs in; and a bill sent through the portal by a customer account (so far an admin raised the bills: through the portal form on the clean second site, and through the JSM REST API on the demo site).
+
+The app has 105 unit tests over real USAC rows, including a copy check on every screen string, race tests for the sync lock and the preview limit, and tests that a closed account is erased from every stored record.
 
 ## Screenshots
 

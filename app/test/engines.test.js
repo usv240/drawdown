@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { addDays, daysBetween, rollForward, federalHolidays, formatDate, isoDate } from '../src/lib/dates.js';
 import { toCents, toBasisPoints, applyRate, formatCents, centsToDecimal } from '../src/lib/money.js';
-import { toSnapshot, parseConsultants, diffSnapshots, remainingCents } from '../src/lib/snapshot.js';
+import { toSnapshot, parseConsultants, consultantNameFor, diffSnapshots, remainingCents } from '../src/lib/snapshot.js';
 import { computeInvoiceDeadline, computeForm486Deadline, deadlineLadder, nextAction, explainDifference, lastDayToAsk } from '../src/lib/deadlines.js';
 import { computeBearLine, PREFILL_NOTICE } from '../src/lib/bear.js';
 import { laneFor, atRisk, compareRows } from '../src/lib/lanes.js';
@@ -101,6 +101,21 @@ test('snapshot: typed values from a real row, emails never kept', () => {
   const c = parseConsultants('{ESC Region 12 E-Rate Consulting|16062048|x@y.net},{Other|17011734}');
   assert.deepEqual(c.map((x) => x.crn), ['16062048', '17011734']);
   assert.ok(!JSON.stringify(c).includes('@'));
+});
+
+test('consultant name: the most common spelling for the typed number, never an email', () => {
+  const rows = [
+    { crn_data: '{ESC Region 12 E-Rate Consulting|16062048|a@esc12.net}' },
+    { crn_data: '{ESC Region 12 E-Rate Consulting|16062048|b@esc12.net},{Other Firm|17011734|c@x.org}' },
+    { crn_data: '{ESC 12 E-Rate|16062048|a@esc12.net}' },
+    { crn_data: null },
+  ];
+  assert.equal(consultantNameFor(rows, '16062048'), 'ESC Region 12 E-Rate Consulting');
+  assert.equal(consultantNameFor(rows, '17011734'), 'Other Firm');
+  assert.equal(consultantNameFor(rows, '99999999'), '');
+  assert.equal(consultantNameFor(rows, null), '');
+  // The real ESC Region 12 rows in the fixtures carry the firm name.
+  assert.equal(consultantNameFor(FRNS.esc12_fy2025, '16062048'), 'ESC Region 12 E-Rate Consulting');
 });
 
 test('snapshot: missing paid-out amount reads as zero', () => {
