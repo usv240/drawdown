@@ -307,7 +307,7 @@
         <caption>The tools, each a GET that returns finished strings</caption>
         <thead><tr><th scope="col">Tool</th><th scope="col">What it returns</th><th scope="col">Input</th></tr></thead>
         <tbody>
-          <tr><td><code>at-risk</code></td><td>Funded FRNs with nothing paid out, no extension asked and a deadline up to a date: count, clients, total and up to 25 rows</td><td><code>before</code>, optional</td></tr>
+          <tr><td><code>at-risk</code></td><td>Funded FRNs with nothing paid out, no extension asked, a deadline on or before a date and still time to ask for the extension: count, clients, total and up to 25 rows</td><td><code>before</code>, optional</td></tr>
           <tr><td><code>frn-deadlines</code></td><td>Every date for one FRN, whether USAC publishes it or Drawdown worked it out, with the 47 CFR 54.514 rule</td><td><code>frn</code></td></tr>
           <tr><td><code>bear-lines</code></td><td>The invoice line prepared from a Paid bills request, or every line for an FRN, with its EPC fields and checks</td><td><code>request</code> or <code>frn</code></td></tr>
           <tr><td><code>extension-batch</code></td><td>The FRN list for EPC's extension request, the same list per client and the last day to ask</td><td>The whole book</td></tr>
