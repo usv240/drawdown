@@ -79,7 +79,7 @@ Funds For Learning's E-rate Manager also alerts on Form 486 and invoice deadline
 - **Product event trigger** (`avi:jira:created:issue`): a new Paid bills request is read through the Forms API and turned into a line within seconds.
 - **Jira and JSM REST**: Setup creates the book project, Paid bills request type and form, and only changes projects it created.
 - **Rovo agent** "E-Rate desk", with four actions (`at-risk`, `frn-deadlines`, `bear-lines`, `extension-batch`). Its prompt forbids computing money or dates and asks it to end with the action's source line.
-- **Rovo MCP** (`rovo:mcp`): the same four tools for any MCP client, with an open `SKILL.md`. Each action checks that the calling user can browse the book project before it answers. The Developers tab runs any tool live through the same handler and shows the JSON. No outside MCP client has called the tools yet: that needs a site admin to switch them on.
+- **Rovo MCP** (`rovo:mcp`): the same four tools for any MCP client, with an open `SKILL.md`. Each action checks that the calling user can browse the book project before it answers. The Developers tab runs any tool live through the same handler and shows the JSON, so an answer can be checked before any client is connected. A site admin switches on external access once in Atlassian Administration.
 
 Rovo does all the language work; every amount and date comes from code.
 

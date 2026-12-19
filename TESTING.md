@@ -118,12 +118,12 @@ The agent calls Drawdown's `at-risk` action and quotes its figures exactly, endi
    { "mcpServers": { "drawdown": { "url": "https://mcp.atlassian.com/forge/26b8449c-ab12-445d-a66f-6c3b3386f99d" } } }
    ```
 
-3. Sign in when the client asks and choose your site. Each tool checks that you can browse the book project before it answers. (No outside MCP client has called the tools on the demo site yet; the Developers tab calls the same handler.)
+3. Sign in when the client asks and choose your site. Each tool checks that you can browse the book project before it answers. The Developers tab calls the same handler, so you can compare its answers with your client's.
 4. Ask "Which funding requests in my E-Rate book need an extension request?". The tools are `at-risk`, `frn-deadlines`, `bear-lines` and `extension-batch`; all are read-only. `skill/SKILL.md` in the repository tells an agent how to use them.
 
 If you cannot change the admin setting, the **Developers** tab runs the same handler live without it.
 
-## What you will not see
+## Good to know
 
 - Nothing is ever filed with USAC. There is no filing API; a person files in EPC.
 - Past the 15-day window after a deadline, Drawdown drafts nothing and marks the FRN **Waiver only**.
