@@ -5,7 +5,27 @@
 import { toCents, formatCents, formatRate } from './money.js';
 import { isoDate, formatDate } from './dates.js';
 import { BILL_QUESTIONS } from './billsForm.js';
-import { sameAsPublished } from './bear.js';
+import { sameAsPublished, pastDeadlineCheck } from './bear.js';
+
+// A bill's result is stored when the bill is read. If USAC's invoice deadline
+// has passed since then, a line that was ready is now late: add the red
+// "past-deadline" check and work out the status again, the way bear.js does
+// (an override note still lets a person file it). Returns a copy for display;
+// storage is unchanged until the bill is read again. Filed lines are left as
+// they are: they went in before.
+export function ageBill(b, deadline, today) {
+  if (!b?.result || !deadline || !today || today <= deadline) return b;
+  if (b.status !== 'ready' && b.status !== 'overridden') return b;
+  if (b.result.checks?.some((c) => c.code === 'past-deadline')) return b;
+  const checks = [...(b.result.checks || []), pastDeadlineCheck(deadline)];
+  const overridden = Boolean(b.override?.note) && b.result.discountCents !== null;
+  const status = overridden ? 'overridden' : 'blocked';
+  return {
+    ...b,
+    status,
+    result: { ...b.result, status, checks, override: overridden ? b.override : null, prefill: overridden ? b.result.prefill : null },
+  };
+}
 
 // Statuses a stored bill can have.
 //   ready       the line can be filed in EPC

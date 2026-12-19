@@ -9,10 +9,11 @@
 //   3. returns finished strings from lib/agentView.js, so the model copies
 //      figures instead of computing them.
 import api, { route } from '@forge/api';
-import { kvs } from '@forge/kvs';
+import { kvs, WhereConditions } from '@forge/kvs';
 import { getConfig, readIndex, getMany, KEYS } from '../lib/store.js';
 import { buildExtensionBatch } from '../lib/extension.js';
-import { atRiskAnswer, frnDeadlinesAnswer, billAnswer, extensionBatchAnswer, parseDateInput, parseFrnInput, parseKeyInput, defaultBefore, sourceLine } from '../lib/agentView.js';
+import { atRiskAnswer, frnDeadlinesAnswer, billAnswer, extensionBatchAnswer, parseDateInput, parseFrnInput, parseKeyInput, defaultBefore, checkBefore, sourceLine } from '../lib/agentView.js';
+import { ageBill } from '../lib/billView.js';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -43,7 +44,8 @@ export async function atRiskAction(payload) {
   const day = today();
   const before = parseDateInput(input(payload, 'before'), defaultBefore(day));
   if (before.error) return before;
-  if (before.date < day) return { error: `${before.date} is in the past. Give a date from today on.` };
+  const tooEarly = checkBefore(before.date, day);
+  if (tooEarly) return tooEarly;
   const { meta, rows } = await readIndex();
   return atRiskAnswer(rows, { today: day, before: before.date, meta });
 }
@@ -71,7 +73,8 @@ export async function bearLinesAction(payload) {
     if (k.error) return k;
     const b = await kvs.get(KEYS.bill(k.key));
     if (!b) return { error: `Drawdown has no invoice line for ${k.key}. It prepares one for each Paid bills request in the ${a.config.projectKey} project.` };
-    return billAnswer(b, { meta });
+    const st = b.bill?.frn ? await kvs.get(KEYS.frn(b.bill.frn)) : null;
+    return billAnswer(ageBill(b, st?.snap?.usacDeadline, today()), { meta });
   }
   if (frnIn) {
     const f = parseFrnInput(frnIn);
@@ -80,7 +83,8 @@ export async function bearLinesAction(payload) {
     const keys = Object.keys(st?.bills || {});
     if (!keys.length) return { frn: f.frn, lines: [], answer: `No Paid bills requests for FRN ${f.frn} yet.`, source: sourceLine(meta) };
     const bills = await getMany(keys.map(KEYS.bill));
-    return { frn: f.frn, lines: keys.map((k) => bills.get(KEYS.bill(k))).filter(Boolean).map((b) => billAnswer(b, { meta })), source: sourceLine(meta) };
+    const day = today();
+    return { frn: f.frn, lines: keys.map((k) => bills.get(KEYS.bill(k))).filter(Boolean).map((b) => billAnswer(ageBill(b, st?.snap?.usacDeadline, day), { meta })), source: sourceLine(meta) };
   }
   return { error: 'Give a Paid bills request key (for example EBOOK-1186) or a 10-digit FRN.' };
 }
@@ -99,4 +103,28 @@ export async function extensionBatchAction() {
   }
   const batch = buildExtensionBatch(rows, { consultantName: a.config.consultantName || '', crn: a.config.crn || '', prepared });
   return extensionBatchAnswer(batch, { meta });
+}
+
+/**
+ * The newest Paid bills request on this site, for the Developers tab's
+ * bear-lines example, so the live call works on any install, not only the
+ * demo site. Same access check as the tools; returns { key } or {}.
+ */
+export async function newestBillKey() {
+  const a = await access();
+  if (a.error) return {};
+  let newest = null;
+  let cursor;
+  let pages = 0;
+  do {
+    let q = kvs.query().where('key', WhereConditions.beginsWith('bill:')).limit(50);
+    if (cursor) q = q.cursor(cursor);
+    const page = await q.getMany();
+    for (const { value } of page.results) {
+      if (value?.issueKey && value.readAt && (!newest || value.readAt > newest.readAt)) newest = value;
+    }
+    cursor = page.nextCursor;
+    pages += 1;
+  } while (cursor && pages < 10);
+  return newest ? { key: newest.issueKey } : {};
 }

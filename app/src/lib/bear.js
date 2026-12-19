@@ -65,7 +65,8 @@ export function computeBearLine({ frn, bill, preparedOtherCents = 0, publishedLi
     add(RED, 'after-sdd', `The billed date ${formatDate(bill.billedDate)} is after the service delivery deadline ${formatDate(frn.sdd)}.`);
   }
   if (frn.usacDeadline && today > frn.usacDeadline) {
-    add(RED, 'past-deadline', `USAC's invoice deadline was ${formatDate(frn.usacDeadline)}. A line filed now would be late; see the extension and waiver options on the FRN.`);
+    const late = pastDeadlineCheck(frn.usacDeadline);
+    add(late.level, late.code, late.message);
   }
 
   // Checks that need a person's eye but do not block the line.
@@ -82,6 +83,17 @@ export function computeBearLine({ frn, bill, preparedOtherCents = 0, publishedLi
   }
 
   return finish({ frn, bill, checks, discount, line, excess, remaining, override });
+}
+
+// The red check for a line filed after USAC's invoice deadline. Shared with
+// billView.ageBill, which applies it to bills read before the deadline and
+// looked at after it, so a January line never stays green in February.
+export function pastDeadlineCheck(deadline) {
+  return {
+    level: RED,
+    code: 'past-deadline',
+    message: `USAC's invoice deadline was ${formatDate(deadline)}. A line filed now would be late; see the extension and waiver options on the FRN.`,
+  };
 }
 
 // A line already on USAC's record with the same billed date and amount is

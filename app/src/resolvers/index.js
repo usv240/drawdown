@@ -22,14 +22,14 @@ import { formatDate } from '../lib/dates.js';
 import { jira } from '../lib/jira.js';
 import { laneTotals, bookFinding, viewRow, filterOptions, viewRun, frnView, applyFilters, VIEW_LANES } from '../lib/bookView.js';
 import { processBill, setOverride, setFiled } from '../lib/bills.js';
-import { billView, clientBillView } from '../lib/billView.js';
+import { billView, clientBillView, ageBill } from '../lib/billView.js';
 import { buildExtensionBatch } from '../lib/extension.js';
 import { laneCsv, batchCsv, runsCsv, csvFileName } from '../lib/csv.js';
 import { LANES } from '../lib/lanes.js';
 import { STEP_LABEL } from '../lib/reminders.js';
 import { bookDeadlineCheck, rate, REASONS, MEASURED } from '../lib/evidence.js';
 import { viewReport } from '../lib/privacy.js';
-import { atRiskAction, frnDeadlinesAction, bearLinesAction, extensionBatchAction } from '../rovo/actions.js';
+import { atRiskAction, frnDeadlinesAction, bearLinesAction, extensionBatchAction, newestBillKey } from '../rovo/actions.js';
 import { claimPreviewSlot, benCapMessage } from '../lib/previewGate.js';
 
 const resolver = new Resolver();
@@ -448,13 +448,20 @@ resolver.define('getPortalBill', async ({ context }) => {
     const isBill = req.ok && String(req.json?.requestTypeId) === String(config.billsRequestTypeId);
     return isBill ? { show: true, ...clientBillView(null) } : { show: false };
   }
-  return { show: true, ...clientBillView(b) };
+  return { show: true, ...clientBillView(await aged(b)) };
 });
+
+// A stored bill as it stands today: a line read before USAC's deadline and
+// looked at after it gets the red "past-deadline" check (billView.ageBill).
+async function aged(b) {
+  const st = b?.bill?.frn ? await kvs.get(KEYS.frn(b.bill.frn)) : null;
+  return ageBill(b, st?.snap?.usacDeadline, today());
+}
 
 async function billPanel(issueKey, canAct) {
   const b = await kvs.get(KEYS.bill(issueKey));
   if (!b) return { kind: 'pending', issueKey, canAct };
-  return { ...billView(b, { frnKey: b.frnIssueKey, entity: b.entity }), canAct };
+  return { ...billView(await aged(b), { frnKey: b.frnIssueKey, entity: b.entity }), canAct };
 }
 
 resolver.define('getBillPanel', async ({ context }) => {
@@ -524,6 +531,13 @@ const TOOLS = {
   'bear-lines': bearLinesAction,
   'extension-batch': extensionBatchAction,
 };
+// The Developers tab's example inputs that depend on this site: the newest
+// Paid bills request, so the bear-lines call has a real key to run on.
+resolver.define('getDevDefaults', async () => {
+  const newest = await newestBillKey();
+  return { billKey: newest.key || null };
+});
+
 resolver.define('liveCall', async ({ payload }) => {
   const tool = String(payload?.tool || '');
   const fn = TOOLS[tool];

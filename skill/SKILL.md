@@ -32,7 +32,7 @@ All four tools read the last daily sync. None of them writes to Jira, and none c
 
 | Tool | Inputs | Returns |
 |---|---|---|
-| `at-risk` | `before` (optional, `YYYY-MM-DD`; defaults to the next 31 March) | FRNs with nothing paid out, no extension asked, and USAC's invoice deadline from today to `before`: `frnCount`, `clientCount`, `notInvoicedYet`, up to 25 `rows` (FRN, client, BEN, funding year, service, committed, USAC deadline, days left, last day to ask for the extension, lane, work item), `moreRows`, `source` |
+| `at-risk` | `before` (optional, `YYYY-MM-DD`; defaults to the next 31 March) | FRNs with nothing paid out, no extension asked, USAC's invoice deadline on or before `before`, and still time to ask for the extension (deadlines that passed less than 15 days ago stay in, so a `before` up to 15 days back still answers): `frnCount`, `clientCount`, `notInvoicedYet`, up to 25 `rows` (FRN, client, BEN, funding year, service, committed, USAC deadline, days left, last day to ask for the extension, lane, work item), `moreRows`, `source` |
 | `frn-deadlines` | `frn` (required, 10 digits) | Every date for one FRN: Form 486, invoice deadline, last day to ask for the extension, each with USAC's date, Drawdown's own calculation, the 47 CFR 54.514 rule and the status; the lane and why; amounts; the work item; a link to USAC's record; `source` |
 | `bear-lines` | `request` (a Paid bills request key such as `EBOOK-1186`) or `frn` (10 digits) | The BEAR invoice line Drawdown prepared from that bill, or every prepared line for the FRN: status, line amount, discount rate, the fields as EPC's "Add New Invoice Line" screen asks for them, the checks (red or amber, with reasons), the workings, whether USAC already has a line for the same bill, `source` |
 | `extension-batch` | none | The comma-separated FRN list for EPC's Invoice Deadline Date Extension Request, the same list per client, the last day to ask, any Customer Service case draft for deadlines that passed less than 15 days ago, the FRNs that need an FCC waiver instead, `source` |
@@ -52,9 +52,9 @@ Every money amount and date comes back as a finished string, for example `"$1,11
 
 ## Example
 
-Question: "What money is at risk before the end of January?"
+Question: "What money is at risk before the end of March?"
 
-Call `at-risk` with `{ "before": "2027-01-31" }`. On ESC Region 12's public book, synced 17 Dec 2026, the tool returned 43 funding requests for 29 clients and `"$1,116,210.34"` not invoiced yet, every one with USAC's deadline of 28 Jan 2027, and 18 more rows beyond the 25 shown. A good answer gives those figures as returned, lists the largest rows, says the last day to ask for the extension, and ends with the source line: "Drawdown sync of USAC FRN Status (qdmp-ygft), 17 Dec 2026 15:28 UTC".
+Call `at-risk` with `{}` (the next 31 March) or `{ "before": "2027-03-31" }`. On ESC Region 12's public book, synced 19 Dec 2026, the tool returned 45 funding requests for 31 clients and `"$1,165,910.34"` not invoiced yet, with 20 more rows beyond the 25 shown; the 25 rows shown are all due on 28 Jan 2027, last day to ask for the extension 12 Feb 2027. A good answer gives those figures as returned, lists the largest rows, says the last day to ask for the extension, and ends with the source line: "Drawdown sync of USAC FRN Status (qdmp-ygft), 19 Dec 2026 11:21 UTC".
 
 ## Worked flow: from money at risk to the EPC paste list
 

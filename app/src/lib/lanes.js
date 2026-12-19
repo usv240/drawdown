@@ -40,7 +40,10 @@ export function laneFor(s, { today, windowDays = DEFAULT_WINDOW_DAYS, preparedCe
   const base = { tags, remainingCents: remaining, deadline, daysLeft: deadline ? daysBetween(today, deadline) : null };
 
   if (s.committedCents - s.paidCents <= 0) return { ...base, lane: 'closed', reason: 'Fully paid out.' };
-  if (readyLineCents > 0) return { ...base, lane: 'invoiceNow', reason: 'Bills are in and lines are ready to file in EPC.' };
+  // A ready line counts only up to USAC's deadline. Bill results are stored
+  // when the bill is read, so a line read in January is still "ready" in
+  // February; past the deadline the FRN goes through the checks below instead.
+  if (readyLineCents > 0 && (!deadline || today <= deadline)) return { ...base, lane: 'invoiceNow', reason: 'Bills are in and lines are ready to file in EPC.' };
   if (!deadline) return { ...base, lane: 'waitingOnBills', reason: 'USAC has not published an invoice deadline yet.' };
 
   const ask = lastDayToAsk(deadline);
@@ -71,10 +74,21 @@ export function compareRows(a, b) {
   return b.remainingCents - a.remainingCents;
 }
 
-// The header figure: money with nothing paid out and no extension asked, due
-// on or before a date (from today). Counts entities by entity number.
+// True while the extension can still be asked for: the deadline is today or
+// later, or it passed less than 15 days ago (47 CFR 54.514(b): a Customer
+// Service case). Deadlines before the window rule had to be asked before.
+export function stillAskable(r, today) {
+  if (!r.deadline) return false;
+  if (r.deadline >= today) return true;
+  const ask = lastDayToAsk(r.deadline);
+  return ask.windowAfter && today <= ask.date;
+}
+
+// Money at risk: nothing paid out, no extension asked, a deadline on or
+// before `before`, and still time to ask. Requests just past their deadline
+// stay in: they are the most at risk. Counts entities by entity number.
 export function atRisk(rows, { today, before }) {
-  const hit = rows.filter((r) => r.paidCents === 0 && !r.extension && r.deadline && r.deadline >= today && r.deadline <= before && r.committedCents > 0);
+  const hit = rows.filter((r) => r.paidCents === 0 && !r.extension && r.committedCents > 0 && r.deadline && r.deadline <= before && stillAskable(r, today));
   return {
     frnCount: hit.length,
     entityCount: new Set(hit.map((r) => r.ben)).size,

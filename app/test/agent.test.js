@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { toSnapshot } from '../src/lib/snapshot.js';
-import { laneFor } from '../src/lib/lanes.js';
+import { laneFor, stillAskable } from '../src/lib/lanes.js';
 import { computeBearLine } from '../src/lib/bear.js';
 import { parseFormAnswers, publishedFromRows } from '../src/lib/billView.js';
 import { BILL_QUESTIONS } from '../src/lib/billsForm.js';
@@ -48,7 +48,7 @@ test('inputs: dates, FRNs and keys are checked, with a sentence when wrong', () 
 
 test('at-risk: count, clients and total come from the same rows, as strings', () => {
   const a = atRiskAnswer(ROWS, { today: TODAY, before: '2027-03-31', meta: META });
-  const hit = ROWS.filter((r) => r.paidCents === 0 && !r.extension && r.deadline >= TODAY && r.deadline <= '2027-03-31' && r.committedCents > 0);
+  const hit = ROWS.filter((r) => r.paidCents === 0 && !r.extension && stillAskable(r, TODAY) && r.deadline <= '2027-03-31' && r.committedCents > 0);
   assert.ok(hit.length > 0, 'fixtures include at-risk FRNs');
   assert.equal(a.frnCount, hit.length);
   assert.equal(a.clientCount, new Set(hit.map((r) => r.ben)).size);

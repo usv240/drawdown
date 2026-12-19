@@ -158,7 +158,7 @@ modules:
       name: Money at risk
       function: at-risk-fn
       actionVerb: GET
-      description: "Funded E-Rate FRNs with nothing paid out, no extension asked, and USAC's invoice deadline from today up to a date. Returns count, clients, total not invoiced yet and up to 25 rows, all as finished strings."
+      description: "Funded E-Rate FRNs with nothing paid out, no extension asked, a deadline on or before a date, and still time to ask for the extension. Returns count, clients, total not invoiced yet and up to 25 rows, as finished strings."
       inputs:
         before:
           title: Deadline on or before

@@ -5,7 +5,7 @@
 // "28 Jan 2027" string, worked out here by the same engines the screens use.
 // Nothing here reads storage or a network, so the tests can check each answer.
 import { formatCents } from './money.js';
-import { formatDate, daysBetween } from './dates.js';
+import { formatDate, daysBetween, addDays } from './dates.js';
 import { atRisk, LANES } from './lanes.js';
 import { frnView, daysText } from './bookView.js';
 import { billView } from './billView.js';
@@ -45,12 +45,20 @@ export function defaultBefore(today) {
   return today <= march ? march : `${y + 1}-03-31`;
 }
 
+// Requests stay at risk for 15 days after their deadline (the window to ask
+// for the extension), so a `before` date up to 15 days back can still match.
+// Older dates are refused with a sentence the agent can show.
+export function checkBefore(before, today) {
+  const earliest = addDays(today, -15);
+  return before < earliest ? { error: `Nothing due on or before ${formatDate(before)} can still get an extension. Give a date from ${formatDate(earliest)} on.` } : null;
+}
+
 /** at-risk: nothing paid out, no extension asked, USAC deadline from today to `before`. */
 export function atRiskAnswer(rows, { today, before, meta }) {
   const hit = atRisk(rows, { today, before });
   const sorted = [...hit.rows].sort((a, b) => (a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : b.committedCents - a.committedCents));
   return {
-    question: `Funding requests with nothing paid out, no extension asked, and USAC's invoice deadline from ${formatDate(today)} to ${formatDate(before)}`,
+    question: `Funding requests with nothing paid out, no extension asked, USAC's invoice deadline on or before ${formatDate(before)}, and still time to ask for the extension on ${formatDate(today)}`,
     frnCount: hit.frnCount,
     clientCount: hit.entityCount,
     notInvoicedYet: formatCents(hit.committedCents),

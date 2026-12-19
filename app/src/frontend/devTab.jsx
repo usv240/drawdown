@@ -1,7 +1,7 @@
 // The Developers tab: connect your own agent to the book through Atlassian's
 // MCP server, and run any of the four tools live, as yourself, through the
 // handler an MCP client or the Rovo agent calls.
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, CodeBlock, DynamicTable, Heading, Inline, Label, List, ListItem, LoadingButton, Select, SectionMessage, Stack, Text, Textfield, xcss } from '@forge/react';
 import { invoke } from '@forge/bridge';
 import { Muted, WithInfo } from './ui.jsx';
@@ -10,14 +10,16 @@ const APP_ID = '26b8449c-ab12-445d-a66f-6c3b3386f99d';
 export const MCP_ENDPOINT = `https://mcp.atlassian.com/forge/${APP_ID}`;
 const CLIENT_CONFIG = JSON.stringify({ mcpServers: { drawdown: { url: MCP_ENDPOINT } } }, null, 2);
 
-// The four tools, with inputs filled from ESC Region 12's public book.
+// The four tools, with inputs filled from ESC Region 12's public book. The
+// at-risk date is left empty (the tool takes the next 31 March), so the
+// example never goes stale; the bill key is filled from this site on load.
 export const TOOLS = [
-  { name: 'at-risk', title: 'Money at risk', what: 'Funding requests with nothing paid out and no extension asked, due by a date: count, clients, total and up to 25 rows.',
-    fields: [{ name: 'before', label: 'Deadline on or before', hint: 'YYYY-MM-DD, empty for the next 31 March', value: '2027-01-31' }] },
+  { name: 'at-risk', title: 'Money at risk', what: 'Funding requests with nothing paid out and no extension asked, due by a date and still in time to ask: count, clients, total and up to 25 rows.',
+    fields: [{ name: 'before', label: 'Deadline on or before', hint: 'YYYY-MM-DD, empty for the next 31 March', value: '' }] },
   { name: 'frn-deadlines', title: 'FRN deadlines', what: 'Every date for one FRN, USAC\'s beside ours, with the rule, the lane and the amounts.',
     fields: [{ name: 'frn', label: 'FRN', hint: '10 digits', value: '2599004987' }] },
   { name: 'bear-lines', title: 'Invoice line for a bill', what: 'The BEAR line Drawdown prepared from a Paid bills request, or every line for an FRN.',
-    fields: [{ name: 'request', label: 'Paid bills request', hint: 'A key such as EBOOK-1186', value: 'EBOOK-1186' }, { name: 'frn', label: 'or FRN', hint: '10 digits', value: '' }] },
+    fields: [{ name: 'request', label: 'Paid bills request', hint: 'A work item key, such as EBOOK-12', value: '' }, { name: 'frn', label: 'or FRN', hint: '10 digits', value: '' }] },
   { name: 'extension-batch', title: 'Extension request batch', what: 'The FRN list for EPC\'s extension request, per client, the last day to ask, and any Customer Service case draft.',
     fields: [] },
 ];
@@ -32,6 +34,19 @@ export function Developers() {
   const [values, setValues] = useState(() => Object.fromEntries(TOOLS.map((t) => [t.name, Object.fromEntries(t.fields.map((f) => [f.name, f.value]))])));
   const [busy, setBusy] = useState(false);
   const [out, setOut] = useState(null);
+  // The newest Paid bills request on this site, so the bear-lines example runs
+  // on a real bill wherever Drawdown is installed. Filled only while the field
+  // is still empty; `filled` remounts the uncontrolled field to show it.
+  const [filled, setFilled] = useState(0);
+  useEffect(() => {
+    let live = true;
+    invoke('getDevDefaults').then((d) => {
+      if (!live || !d?.billKey) return;
+      setValues((all) => (all['bear-lines'].request ? all : { ...all, 'bear-lines': { ...all['bear-lines'], request: d.billKey } }));
+      setFilled((n) => n + 1);
+    }).catch(() => {});
+    return () => { live = false; };
+  }, []);
 
   const run = async () => {
     setBusy(true);
@@ -98,7 +113,7 @@ export function Developers() {
             </Stack>
           </Box>
           {tool.fields.map((f) => (
-            <Box key={`${pick}-${f.name}`} xcss={xcss({ width: '220px' })}>
+            <Box key={`${pick}-${f.name}-${filled}`} xcss={xcss({ width: '220px' })}>
               <Stack space="space.050">
                 <Label labelFor={`dev-${f.name}`}>{f.label}</Label>
                 <Textfield id={`dev-${f.name}`} defaultValue={values[pick][f.name]} placeholder={f.hint}
