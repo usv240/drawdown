@@ -8,19 +8,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="styles.css">
+<script>
+  // Light is the default. A visitor's own choice of dark is kept in this browser only.
+  try { if (localStorage.getItem('drawdown-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="wordmark" href="#top">Drawdown</a>
   <nav aria-label="Sections">
-    <a href="#bills">Bills</a>
+    <a href="#about">In 30 seconds</a>
     <a href="#book">The book</a>
-    <a href="#deadline">Your deadline</a>
     <a href="#measured">Measured</a>
+    <a href="#service">Developers</a>
+    <a href="#stack">Built on</a>
   </nav>
-  <a class="btn btn-small" href="#try">Try a book</a>
+  <div class="bar-actions">
+    <span class="with-info">
+      <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+        <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+        <span class="theme-label">Dark mode</span>
+      </button>
+      <button class="info" type="button" aria-label="About dark mode" data-info="Switches the page between light and dark. Light is the default; your choice is kept in this browser only, so it is there next time.">i</button>
+    </span>
+    <span class="with-info">
+      <a class="btn btn-small" href="#try">Try a book</a>
+      <button class="info" type="button" aria-label="About Try a book" data-info="Jumps to the live preview. Type any consultant or entity number, or pick a public one, and your browser reads that book from USAC's public data in a few seconds.">i</button>
+    </span>
+  </div>
 </header>
 
 <main id="main">
@@ -49,20 +68,49 @@
     </div>
     <div class="hero-foot">
       <p class="lede">Drawdown pulls an E-Rate consultant's whole book of funded requests from USAC every day, makes each one Jira work, and turns district bills into invoice lines for USAC's EPC portal.</p>
-      <a class="btn" href="#try">Preview any book</a>
+      <span class="with-info">
+        <a class="btn" href="#try">Preview any book</a>
+        <button class="info" type="button" aria-label="About Preview any book" data-info="Opens the live preview at the foot of this page. It shows how many funding requests and clients a book holds, straight from USAC's public data, before anything is set up in Jira.">i</button>
+      </span>
     </div>
   </div>
 </section>
 
-<section class="strip" aria-labelledby="built-title">
-  <h2 id="built-title" class="strip-title">Built on</h2>
-  <ul class="strip-names">
-    <li>Atlassian Forge</li>
-    <li>Jira Service Management</li>
-    <li>Rovo</li>
-    <li>Rovo MCP</li>
-    <li>USAC Open Data</li>
-  </ul>
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="about-head">
+    <h2 id="about-title" class="h2">Drawdown in 30 seconds</h2>
+    <p class="about-what">Drawdown is a Jira app that keeps an E-Rate consultant firm's whole book of school funding as Jira work, shows the last day each dollar can still be claimed, and turns paid bills into invoice lines ready to file.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-col">
+      <h3 class="h3">Who it is for</h3>
+      <p>E-Rate consultant firms. In funding year 2025, 80% of funded requests named a consultant, and 48 firms each serve 100 or more schools and libraries. A firm's book runs to thousands of funding requests, each with its own deadline.</p>
+    </div>
+    <div class="about-col">
+      <h3 class="h3">Why it matters</h3>
+      <p>The federal money for a school is committed first and paid only when someone invoices USAC before a hard deadline. After it comes one 120-day extension, asked for within 15 days, and then only an FCC waiver. From 2021 to 2024, $178.5 million passed that deadline with no invoice line on USAC's public record.</p>
+    </div>
+  </div>
+  <h3 class="h3 about-how-title">How it works</h3>
+  <ol class="about-steps">
+    <li><strong>Type your consultant number.</strong> Every day Drawdown reads your clients' funded requests from USAC's public data and keeps each one as a Jira work item, sorted by what expires first.</li>
+    <li><strong>Districts send their paid bills.</strong> A Jira Service Management form brings each bill in, and Drawdown works out the invoice line, capped and checked.</li>
+    <li><strong>A person files in USAC's portal.</strong> The line arrives laid out like the portal's own screen, and one button lists every request that needs an extension, ready to paste.</li>
+  </ol>
+  <dl class="glossary">
+    <div><dt>E-Rate</dt><dd>The US federal programme that pays most of the cost of internet and network equipment for schools and libraries: about $2.7 billion committed a year.</dd></div>
+    <div><dt>USAC</dt><dd>The Universal Service Administrative Company, which runs E-Rate, pays the invoices and publishes the open data Drawdown reads.</dd></div>
+    <div><dt>FRN</dt><dd>Funding request number: one funded request, with its own amount and its own deadline.</dd></div>
+    <div><dt>CRN and BEN</dt><dd>A consultant registration number names one consultant firm; a billed entity number names one school, library or consortium.</dd></div>
+  </dl>
+  <p class="about-stack">Runs on Atlassian Forge, Jira, Jira Service Management, Rovo and Rovo MCP. <a href="#stack">See the full stack</a>.</p>
+  <!-- Video slot. When the demo video is published, uncomment this figure and set the video ID.
+       If it is a YouTube embed, add a line to the Privacy section ("The demo video loads from YouTube").
+  <figure class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Drawdown demo video" loading="lazy"
+      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </figure>
+  -->
 </section>
 
 <section class="problem" aria-labelledby="problem-title">
@@ -79,7 +127,10 @@
 
 <section class="how" id="bills" aria-labelledby="how-title">
   <div class="how-text">
-    <h2 id="how-title" class="h2">From bill to invoice line</h2>
+    <div class="head-info">
+      <h2 id="how-title" class="h2">From bill to invoice line</h2>
+      <button class="info" type="button" aria-label="About the invoice line" data-info="Drawdown reads a district's paid bill and works out the BEAR invoice line USAC's EPC portal asks for. It exists so the consultant files a checked line instead of retyping the bill and redoing the maths by hand.">i</button>
+    </div>
     <div class="step" data-step="0">
       <p class="step-line">A district sends the paid bill.</p>
       <p class="step-sub">Its business office fills in the Paid bills form on the firm's Jira Service Management request type: the FRN, the billed date, the amounts. The portal form needs one admin tick first, shown in the testing guide. On a clean second site the sample bill then went through the portal.</p>
@@ -90,7 +141,7 @@
     </div>
     <div class="step" data-step="2">
       <p class="step-line">A person files it in EPC.</p>
-      <p class="step-sub">The line is laid out like EPC's Add New Invoice Line screen. Drawdown never files with USAC; there is no filing API, and a person certifies.</p>
+      <p class="step-sub">The line is laid out like EPC's Add New Invoice Line screen, ready to copy. Drawdown prepares; a person certifies and files, and USAC's EPC stays the record.</p>
     </div>
   </div>
   <div class="how-stage">
@@ -140,7 +191,10 @@
 
 <section class="board-field" id="book" aria-labelledby="board-title">
   <div class="board-head">
-    <h2 id="board-title" class="h2 on-dark">Due 28 January 2027</h2>
+    <div class="head-info">
+      <h2 id="board-title" class="h2 on-dark">Due 28 January 2027</h2>
+      <button class="info" type="button" aria-label="About the book board" data-info="Nine of the 43 funding requests in this book due 28 Jan 2027, largest first, from USAC's public record on 18 Dec 2026. Pick a row to read its detail. In Drawdown each one is a Jira work item with an owner.">i</button>
+    </div>
     <p class="on-dark-sub">One Texas service centre's public book on 18 Dec 2026: 43 funding requests for 29 clients, $1,116,210.34 committed, nothing invoiced yet and no extension asked. Pick a row.</p>
   </div>
   <div class="board" data-ui role="list" aria-label="Funding requests due 28 Jan 2027 in ESC Region 12's book, largest first">
@@ -178,18 +232,24 @@
 
 <section class="deadline" id="deadline" aria-labelledby="deadline-title">
   <h2 id="deadline-title" class="h2 deadline-q">When is your deadline?</h2>
-  <div class="control" data-ui>
-    <label for="dl-input">USAC's invoice deadline</label>
-    <input id="dl-input" type="date" value="2027-01-28" min="2020-01-01" max="2032-12-31">
+  <div class="control-row">
+    <div class="control" data-ui>
+      <label for="dl-input">USAC's invoice deadline</label>
+      <input id="dl-input" type="date" value="2027-01-28" min="2020-01-01" max="2032-12-31">
+    </div>
+    <button class="info" type="button" aria-label="About the deadline calculator" data-info="Type any invoice deadline to see the last day to ask for the one 120-day extension, worked out by the same date code the app runs. USAC publishes the deadline itself; this second date is the one a firm has to work out, so Drawdown shows it with its rule.">i</button>
   </div>
   <div class="deadline-out">
     <p class="figure" aria-live="polite"><span data-out="day">12 Feb</span><span class="unit" data-out="year">2027</span></p>
-    <p class="working" data-out="why">The last day to ask for the one 120-day extension: the deadline plus 15 days, under 47 CFR 54.514(b) since 18 Jun 2026. USAC does not publish this date. If granted, the deadline moves to 28 May 2027.</p>
+    <p class="working" data-out="why">The last day to ask for the one 120-day extension: the deadline plus 15 days, under 47 CFR 54.514(b) since 18 Jun 2026. Drawdown works this date out from USAC's deadline. If granted, the deadline moves to 28 May 2027.</p>
   </div>
 </section>
 
 <section class="measured" id="measured" aria-labelledby="measured-title">
-  <h2 id="measured-title" class="h2">Measured against USAC</h2>
+  <div class="head-info">
+    <h2 id="measured-title" class="h2">Measured against USAC</h2>
+    <button class="info" type="button" aria-label="About these measurements" data-info="Each row compares Drawdown's answer with USAC's own published figure across USAC's full public data. They exist so you can trust a date or an amount before acting on it; scripts in the repository re-run every row.">i</button>
+  </div>
   <div class="measured-grid">
     <table class="results">
       <caption>Scripts in the repository re-run the first four rows against USAC's full public data; a unit test re-runs the replay row.</caption>
@@ -199,7 +259,7 @@
         <tr><td>Invoice deadline, FY2025</td><td class="num">51,902 of 52,608<br>98.7%</td><td>Every Funded FY2025 FRN, pulled 18 Dec 2026. Same rule</td></tr>
         <tr><td>Form 486 deadline</td><td class="num">201,780 of 207,637<br>97.2%</td><td>Later of service start and decision letter, + 120 days</td></tr>
         <tr><td>Invoice line maths</td><td class="num">41,371 of 41,565<br>99.5% to the cent</td><td>FY2024 school-filed lines. Every line that is not an exact half cent matches; half cents are flagged for a person</td></tr>
-        <tr><td>A real invoice replayed</td><td class="num">$13,099.17<br>equal to USAC</td><td>BEAR202612354 through the Paid bills form; all 116 uncut FY2025 lines in the book match</td></tr>
+        <tr><td>A real invoice replayed</td><td class="num">$13,099.17<br>equal to USAC</td><td>BEAR202612354 through the Paid bills form. Across all 122 FY2025 BEAR lines in the book, every requested amount and all 116 uncut approved amounts match</td></tr>
       </tbody>
     </table>
     <figure class="shot shot-evidence">
@@ -209,41 +269,197 @@
   </div>
 </section>
 
-<section class="ask" aria-labelledby="ask-title">
+<section class="ask" id="ask" aria-labelledby="ask-title">
   <figure class="shot shot-rovo">
     <div class="shot-crop" style="--w:400%;--x:-308%;--y:-8%"><img src="img/8-rovo-agent.jpg" width="1568" height="744" alt="Rovo chat with the E-Rate desk agent: 45 funding requests for 31 clients with $1,165,910.34 not invoiced yet before 31 Mar 2027, as a table of FRNs." loading="lazy"></div>
     <figcaption>The E-Rate desk agent in Rovo, answering from Drawdown's action. Its window runs to 31 Mar 2027, so it counts 45 funding requests; the 43 above are the ones due by 28 Jan 2027.</figcaption>
   </figure>
   <div class="ask-text">
-    <h2 id="ask-title" class="h2">Ask the book</h2>
-    <p>The E-Rate desk agent in Rovo, and Claude, Cursor or any MCP client, ask the same four read-only tools: money at risk, every date for one FRN, the line for a bill, the extension batch. The tools return finished figures. The agent is told never to work out money or dates, so every figure it quotes comes from a tool, and each tool checks that the caller can browse the book's project.</p>
-    <pre><code>{ "mcpServers": { "drawdown": {
+    <div class="head-info">
+      <h2 id="ask-title" class="h2">Ask the book</h2>
+      <button class="info" type="button" aria-label="About the E-Rate desk agent" data-info="E-Rate desk is a Rovo agent inside Jira. It answers plain-language questions about the book by calling Drawdown's four actions, so a consultant gets a figure without building a filter, and every figure comes from code.">i</button>
+    </div>
+    <p>The E-Rate desk agent in Rovo, and Claude, Cursor or any MCP client, ask the same four read-only tools: money at risk, every date for one FRN, the line for a bill, the extension batch. The tools return finished figures. The agent quotes every amount and date exactly as a tool returns it, and each tool checks that the caller can browse the book's project.</p>
+    <div class="starters">
+      <p class="starters-title">Questions it starts with</p>
+      <ul>
+        <li>What money is at risk before the end of March?</li>
+        <li>What are the deadlines for FRN 2599013994?</li>
+        <li>Which FRNs should go in an extension request this week?</li>
+        <li>Show the invoice line for EBOOK-1186</li>
+      </ul>
+    </div>
+    <p>Building your own agent? The same four tools are open to any MCP client: see <a href="#service">use it as a service</a>.</p>
+  </div>
+</section>
+
+<section class="service" id="service" aria-labelledby="service-title">
+  <div class="service-head">
+    <h2 id="service-title" class="h2">Use it as a service</h2>
+    <p class="service-lede">No key needed: the data is public. Developers reach Drawdown three ways, all read-only: its MCP tools from any client, the in-app Developers tab, and the USAC query below, live from this page.</p>
+  </div>
+
+  <div class="service-grid">
+    <div class="service-mcp">
+      <h3 class="h3">Four MCP tools for any client</h3>
+      <p>Claude, Cursor or any client that takes a remote MCP server can call Drawdown's tools through Atlassian's MCP endpoint. A site or organization admin allows Drawdown's tools once in Atlassian Administration (Apps, Sites, your site, Connected apps, Drawdown); then you sign in when your client asks and choose your site.</p>
+      <table class="tools">
+        <caption>The tools, each a GET that returns finished strings</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col">What it returns</th><th scope="col">Input</th></tr></thead>
+        <tbody>
+          <tr><td><code>at-risk</code></td><td>Funded FRNs with nothing paid out, no extension asked and a deadline up to a date: count, clients, total and up to 25 rows</td><td><code>before</code>, optional</td></tr>
+          <tr><td><code>frn-deadlines</code></td><td>Every date for one FRN, whether USAC publishes it or Drawdown worked it out, with the 47 CFR 54.514 rule</td><td><code>frn</code></td></tr>
+          <tr><td><code>bear-lines</code></td><td>The invoice line prepared from a Paid bills request, or every line for an FRN, with its EPC fields and checks</td><td><code>request</code> or <code>frn</code></td></tr>
+          <tr><td><code>extension-batch</code></td><td>The FRN list for EPC's extension request, the same list per client and the last day to ask</td><td>The whole book</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="service-side">
+      <div class="code-block">
+        <div class="code-bar">
+          <span class="code-name">MCP client config</span>
+          <span class="with-info">
+            <button class="ghost-btn" type="button" data-copy="#mcp-config">Copy</button>
+            <button class="info" type="button" aria-label="About the MCP config" data-info="Paste this into your MCP client's settings to add Drawdown as a remote server. It exists so an agent you already use can ask the book the same questions the Rovo agent answers.">i</button>
+          </span>
+        </div>
+        <pre class="wrap"><code id="mcp-config">{ "mcpServers": { "drawdown": {
   "url": "https://mcp.atlassian.com/forge/26b8449c-ab12-445d-a66f-6c3b3386f99d"
 } } }</code></pre>
-    <figure class="shot shot-dev">
-      <div class="shot-crop" style="--w:210%;--x:-36%;--y:-40%"><img src="img/6-developers-live-call.jpg" width="1568" height="744" alt="The Developers tab: a live at-risk call with its request and response JSON." loading="lazy"></div>
-      <figcaption>The Developers tab runs any tool live and shows the JSON.</figcaption>
-    </figure>
+      </div>
+      <p class="service-skill"><a href="https://github.com/usv240/drawdown/blob/main/skill/SKILL.md">Read the open SKILL.md</a>: it tells an agent which tool answers which question and how to quote the results.</p>
+      <figure class="shot shot-dev">
+        <div class="shot-crop" style="--w:210%;--x:-36%;--y:-40%"><img src="img/6-developers-live-call.jpg" width="1568" height="744" alt="The Developers tab: a live at-risk call with its request and response JSON." loading="lazy"></div>
+        <figcaption class="with-info">
+          <span>The Developers tab in the app runs any tool live through the same handler and shows its JSON.</span>
+          <button class="info" type="button" aria-label="About the Developers tab" data-info="A tab inside Drawdown in Jira. Pick a tool, run it against your own book and read the exact JSON an MCP client would get, before you wire up a client.">i</button>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="console" id="live">
+    <div class="console-controls">
+      <h3 class="h3">Run one live call here</h3>
+      <p>This is the exact public query Drawdown makes when it reads a book: USAC Open Data's FRN Status dataset (<code>qdmp-ygft</code>) on Socrata, called straight from your browser.</p>
+      <form class="console-form" id="live-form" novalidate>
+        <div class="console-fields">
+          <div class="console-field">
+            <label for="live-kind">Number type</label>
+            <select id="live-kind" name="kind">
+              <option value="crn">Consultant (CRN)</option>
+              <option value="ben">Entity (BEN)</option>
+            </select>
+          </div>
+          <div class="console-field">
+            <label for="live-num">Number</label>
+            <input id="live-num" name="num" inputmode="numeric" autocomplete="off" value="16062048">
+          </div>
+        </div>
+        <div class="presets" role="group" aria-labelledby="live-presets-label">
+          <span class="presets-label" id="live-presets-label">Public numbers</span>
+          <button type="button" class="chip" data-preset="crn:16062048">CRN 16062048</button>
+          <button type="button" class="chip" data-preset="ben:123321">BEN 123321</button>
+          <button type="button" class="chip" data-preset="ben:145200">BEN 145200</button>
+          <button type="button" class="chip" data-preset="ben:123602">BEN 123602</button>
+          <button class="info" type="button" aria-label="About the public numbers" data-info="One click runs the call for a public book: ESC Region 12 E-Rate Consulting (CRN 16062048), Camden City School District (BEN 123321), Everett School District 2 (BEN 145200) or New York Public Library (BEN 123602). Any other CRN or BEN works too.">i</button>
+        </div>
+        <span class="with-info">
+          <button class="run-btn" type="submit">Run live call</button>
+          <button class="info" type="button" aria-label="About Run live call" data-info="Sends the request shown below to USAC Open Data and prints the JSON it returns. Only the number you typed leaves your browser, and it is a public identifier.">i</button>
+        </span>
+      </form>
+    </div>
+    <div class="console-out">
+      <div class="code-block">
+        <div class="code-bar">
+          <span class="code-name">Request, GET</span>
+          <span class="with-info">
+            <button class="ghost-btn" type="button" data-copy="#live-url">Copy</button>
+            <button class="info" type="button" aria-label="About copying the request" data-info="Copies the full request URL, ready for curl, a script or your browser's address bar. It updates as you change the number.">i</button>
+          </span>
+        </div>
+        <pre class="url-pre"><code id="live-url"></code></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-bar">
+          <span class="code-name" id="live-status" aria-live="polite">Response, JSON: run the call to see it</span>
+          <span class="with-info code-actions">
+            <button class="ghost-btn" type="button" data-copy-json disabled>Copy</button>
+            <button class="ghost-btn" type="button" data-download-raw disabled>Download</button>
+            <button class="info" type="button" aria-label="About the response" data-info="The rows exactly as USAC returns them. Copy and Download give every row as a JSON file; the panel shows the first 25. Drawdown then keeps the rows with money left and a deadline within the past year or still ahead.">i</button>
+          </span>
+        </div>
+        <pre class="json-pre" tabindex="0" aria-label="Response JSON"><code id="live-json">[ ]</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stack" id="stack" aria-labelledby="stack-title">
+  <div class="stack-head">
+    <h2 id="stack-title" class="h2">Built on Atlassian</h2>
+    <p>Every piece Drawdown uses, and the job it does. All of it runs on Atlassian's Forge platform inside your own Jira site.</p>
+  </div>
+  <div class="stack-cols">
+    <dl class="stack-list">
+      <div><dt>Forge UI Kit global page</dt><dd>The Drawdown page in Jira, with the Book, Evidence, Health, Developers and Setup tabs.</dd></div>
+      <div><dt>Forge UI Kit issue panels</dt><dd>Drawdown deadlines on each FRN work item, and Drawdown invoice line on each Paid bills request.</dd></div>
+      <div><dt>Forge custom fields</dt><dd>FRN, Invoice deadline, Remaining balance and Drawdown lane, set by the sync, so JQL and service queues sort by deadline.</dd></div>
+      <div><dt>Scheduled trigger</dt><dd>Starts the daily sync from USAC, and a weekly personal data report.</dd></div>
+      <div><dt>Forge queues</dt><dd>Run the sync as chained, checkpointed jobs, and read each new bill in the background.</dd></div>
+      <div><dt>Product event trigger</dt><dd>Picks up each new Paid bills request within seconds.</dd></div>
+      <div><dt>Forge storage</dt><dd>Holds the book index, FRN snapshots, bills and sync runs, plus the lock that keeps to one sync at a time.</dd></div>
+      <div><dt>Personal data reporting</dt><dd>Each week, erases the IDs and names of closed Atlassian accounts and refreshes changed names.</dd></div>
+    </dl>
+    <dl class="stack-list">
+      <div><dt>Jira</dt><dd>Each funding request is a work item with an owner, history and comments, searchable with JQL.</dd></div>
+      <div><dt>Jira Service Management</dt><dd>The book is a service project. The Paid bills request type and its form, read through the Forms API, bring bills in from district business offices.</dd></div>
+      <div><dt>Rovo agent</dt><dd>E-Rate desk answers plain-language questions through four actions: at-risk, frn-deadlines, bear-lines and extension-batch.</dd></div>
+      <div><dt>Rovo MCP server</dt><dd>The same four tools for Claude, Cursor or any MCP client, with an <a href="https://github.com/usv240/drawdown/blob/main/skill/SKILL.md">open SKILL.md</a>.</dd></div>
+      <div><dt>Node.js runtime</dt><dd>Node.js 24 on Forge runs Drawdown's functions: the sync, the bill reader and the four actions.</dd></div>
+      <div><dt>USAC Open Data on Socrata</dt><dd>The public FRN Status dataset (qdmp-ygft) and invoice lines (jpiu-tj8h), read with GET requests to opendata.usac.org.</dd></div>
+      <div><dt>GitHub Pages</dt><dd>Hosts this page, next to the open source and the testing guide on GitHub.</dd></div>
+    </dl>
   </div>
 </section>
 
 <section class="try" id="try" aria-labelledby="try-title">
   <div class="try-text">
     <h2 id="try-title" class="h2 try-title">Try your own book.</h2>
-    <p>Any consultant or entity number on USAC's record works. This preview runs in your browser against USAC Open Data; in Jira, Create the book turns it into work. <a href="https://developer.atlassian.com/console/install/26b8449c-ab12-445d-a66f-6c3b3386f99d?signature=AYABeHIiU8Ucco7qnKo4U33wp2MAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJs0xSE%2BhhCBfD7f8GYvQyQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDNg7FkLMl8nuxVN3WAIBEIA7xTBkkLbDbg3jJJerzX7FQPP5acWl7yb8yfQuzjyci9oX1Il%2F3Glw7RaPCqCmdnRdRr7woxXBK5oTgXEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHV7UpStoG8777W3EIdO25sAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMwl61nntj5bz1Bv1vAgEQgDsIcvgcW77vxE4V0uTOi8tlo7wEteyUuaHxwIwTXOVXqnKJ6NlsHtojAPkBBOhkAGEcXLfJwOC7zaiJpgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZsdPUc3NKu6%2FF2cfSLZkx4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzidYqZyPlubvqHriICARCAO3%2Fs9kA37FPiglP2acfWPzQXUtc%2FqUGFOYFlzVsKHHItIUgX8g6tea3US7Gm6JF%2B6EAxLsE9ujVep6gPAgAAAAAMAAAQAAAAAAAAAAAAAAAAAHNLeuEZe59J6MHG5JBZ0MH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL5mQcSBxA44AJ9WvoCF7RboYVpCte8yT%2Fk0h5nW%2BfC%2BVq8tfUf%2BYsq5yLOyVMPmwhl%2FgFZlT4Smu0ddWabZXjMZk8%3D&amp;product=jira">Install Drawdown on your Jira site</a>, or <a href="https://github.com/usv240/drawdown/blob/main/TESTING.md">read the testing guide</a>.</p>
+    <p>Bring your own number: any consultant or entity number on USAC's record works, or start from a public one. This preview runs in your browser against USAC Open Data, and you can download what it counted. In Jira, Create the book turns it into work. <a href="https://developer.atlassian.com/console/install/26b8449c-ab12-445d-a66f-6c3b3386f99d?signature=AYABeHIiU8Ucco7qnKo4U33wp2MAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJs0xSE%2BhhCBfD7f8GYvQyQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDNg7FkLMl8nuxVN3WAIBEIA7xTBkkLbDbg3jJJerzX7FQPP5acWl7yb8yfQuzjyci9oX1Il%2F3Glw7RaPCqCmdnRdRr7woxXBK5oTgXEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHV7UpStoG8777W3EIdO25sAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMwl61nntj5bz1Bv1vAgEQgDsIcvgcW77vxE4V0uTOi8tlo7wEteyUuaHxwIwTXOVXqnKJ6NlsHtojAPkBBOhkAGEcXLfJwOC7zaiJpgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZsdPUc3NKu6%2FF2cfSLZkx4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzidYqZyPlubvqHriICARCAO3%2Fs9kA37FPiglP2acfWPzQXUtc%2FqUGFOYFlzVsKHHItIUgX8g6tea3US7Gm6JF%2B6EAxLsE9ujVep6gPAgAAAAAMAAAQAAAAAAAAAAAAAAAAAHNLeuEZe59J6MHG5JBZ0MH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL5mQcSBxA44AJ9WvoCF7RboYVpCte8yT%2Fk0h5nW%2BfC%2BVq8tfUf%2BYsq5yLOyVMPmwhl%2FgFZlT4Smu0ddWabZXjMZk8%3D&amp;product=jira">Install Drawdown on your Jira site</a>, or <a href="https://github.com/usv240/drawdown/blob/main/TESTING.md">read the testing guide</a>.</p>
   </div>
   <form class="dialog" data-ui id="preview" novalidate>
     <p class="dialog-title" id="dialog-title">Preview any book from USAC</p>
-    <fieldset class="seg">
-      <legend>Number type</legend>
-      <label><input type="radio" name="kind" value="crn" checked> Consultant (CRN)</label>
-      <label><input type="radio" name="kind" value="ben"> Entity (BEN)</label>
-    </fieldset>
+    <div class="with-info seg-row">
+      <fieldset class="seg">
+        <legend>Number type</legend>
+        <label><input type="radio" name="kind" value="crn" checked> Consultant (CRN)</label>
+        <label><input type="radio" name="kind" value="ben"> Entity (BEN)</label>
+      </fieldset>
+      <button class="info" type="button" aria-label="About the number type" data-info="A consultant number (CRN) reads the book of every client that firm serves. An entity number (BEN) reads the book of one school, library or consortium.">i</button>
+    </div>
     <label class="field-label" for="num">Number</label>
     <input class="field" id="num" name="num" inputmode="numeric" autocomplete="off" value="16062048" aria-describedby="num-hint">
-    <p class="hint" id="num-hint">For example 16062048 (ESC Region 12) or 123602 (New York Public Library).</p>
-    <button class="ui-btn" type="submit">Preview from USAC</button>
+    <p class="hint" id="num-hint">Any CRN or BEN on USAC's record works.</p>
+    <div class="presets presets-ui" role="group" aria-labelledby="try-presets-label">
+      <span class="presets-label" id="try-presets-label">Try a public book</span>
+      <button type="button" class="chip" data-preset="crn:16062048">ESC Region 12</button>
+      <button type="button" class="chip" data-preset="ben:123321">Camden City SD</button>
+      <button type="button" class="chip" data-preset="ben:145200">Everett SD 2</button>
+      <button type="button" class="chip" data-preset="ben:123602">New York Public Library</button>
+      <button class="info" type="button" aria-label="About the public books" data-info="One click previews a public book: ESC Region 12 E-Rate Consulting in Texas (CRN 16062048, about 310 clients), Camden City School District (BEN 123321), Everett School District 2 (BEN 145200) or New York Public Library (BEN 123602).">i</button>
+    </div>
+    <span class="with-info">
+      <button class="ui-btn" type="submit">Preview from USAC</button>
+      <button class="info" type="button" aria-label="About Preview from USAC" data-info="Counts the funding requests and clients this book holds, the way Drawdown's Setup preview counts them, and how many have a deadline ahead with nothing paid out yet. Nothing is created anywhere.">i</button>
+    </span>
     <div class="result" aria-live="polite"></div>
+    <div class="downloads" hidden>
+      <button class="ghost-btn ui-ghost" type="button" data-download="csv">Download CSV</button>
+      <button class="ghost-btn ui-ghost" type="button" data-download="json">Download JSON</button>
+      <button class="info" type="button" aria-label="About the downloads" data-info="Saves the funding requests this preview counted as a file built in your browser: CSV for a spreadsheet, JSON for code. Each row is one FRN with its entity, amounts, extension flag and USAC's invoice deadline.">i</button>
+    </div>
   </form>
 </section>
 
@@ -252,11 +468,11 @@
   <dl class="privacy-list">
     <div>
       <dt>What Drawdown stores</dt>
-      <dd>Your book, built from USAC's public data: funding request numbers, entity names, amounts and dates. For each Paid bills request, the bill's date and amounts and the invoice line worked out from them. A record of each sync run. All of it sits in Atlassian's Forge storage for your own Jira site. Drawdown has no server of its own.</dd>
+      <dd>Your book, built from USAC's public data: funding request numbers, entity names, amounts and dates. For each Paid bills request, the bill's date and amounts and the invoice line worked out from them. A record of each sync run. All of it sits in Atlassian's Forge storage for your own Jira site. Drawdown runs on Atlassian Forge, and the one outside address it reads is USAC's public Open Data.</dd>
     </div>
     <div>
       <dt>What it stores about people</dt>
-      <dd>The Jira account ID and display name of the person who owns a funding request, who marked an invoice line overridden or filed, who marked an extension batch prepared, who started a sync and who switched reminders on or off. No email addresses and no activity tracking.</dd>
+      <dd>The Jira account ID and display name of the person who owns a funding request, who marked an invoice line overridden or filed, who marked an extension batch prepared, who started a sync and who switched reminders on or off. Account IDs and display names only; email addresses and browsing activity stay out of its records.</dd>
     </div>
     <div>
       <dt>Closed accounts</dt>
@@ -264,7 +480,7 @@
     </div>
     <div>
       <dt>What leaves your site</dt>
-      <dd>Read requests to USAC Open Data (opendata.usac.org), carrying your consultant number or your clients' entity numbers, which are public identifiers. Nothing about people is sent. Drawdown calls no AI model and runs no analytics. The E-Rate desk agent is Atlassian's Rovo reading Drawdown's answers.</dd>
+      <dd>Read requests to USAC Open Data (opendata.usac.org), carrying your consultant number or your clients' entity numbers, which are public identifiers. Only these public numbers leave your site, and nothing about people. Every amount and date comes from Drawdown's own code; the E-Rate desk agent is Atlassian's Rovo reading Drawdown's answers.</dd>
     </div>
     <div>
       <dt>Removing it</dt>
@@ -272,7 +488,7 @@
     </div>
     <div>
       <dt>This page</dt>
-      <dd>It sets no cookies and runs no analytics. The preview form sends the number you type from your browser straight to USAC Open Data. Fonts load from Google Fonts.</dd>
+      <dd>It works without cookies or analytics. The preview form and the live call send the number you type from your browser straight to USAC Open Data, and downloads are built in your browser. Your light or dark choice is kept in your browser's local storage. Fonts load from Google Fonts.</dd>
     </div>
     <div>
       <dt>Questions</dt>
@@ -287,6 +503,7 @@
   <p class="foot-what">Drawdown, an E-Rate desk for Jira</p>
   <p class="foot-links"><a href="https://github.com/usv240/drawdown/blob/main/TESTING.md">Testing guide</a><a href="https://github.com/usv240/drawdown/blob/main/skill/SKILL.md">Skill for agents</a><a href="https://github.com/usv240/drawdown">Source</a><a href="#privacy">Privacy</a></p>
   <p class="foot-legal">2026. Reads public USAC data; a person files in EPC.</p>
+  <p class="foot-stack">Built with Atlassian Forge (UI Kit global page and issue panels, custom fields, scheduled trigger, queues, product event trigger, storage), Jira, Jira Service Management, Rovo agent, Rovo MCP server, Node.js and USAC Open Data on Socrata. Hosted on GitHub Pages. <a href="#stack">What each one does</a>.</p>
 </footer>
 
 <script src="js/dates.js"></script>
