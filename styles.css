@@ -242,6 +242,7 @@ p { max-width: 64ch; }
 .board-head .head-info { grid-column: 1 / 7; }
 .on-dark { color: var(--field-1-ink); }
 .on-dark-sub { color: #c9cedb; max-width: 52ch; }
+.h2 .as-of { display: block; font-size: 0.42em; font-weight: 400; letter-spacing: 0; color: #c9cedb; margin-top: 0.4em; }
 .board-head .on-dark-sub { grid-column: 8 / 13; }
 .board { display: grid; gap: 4px; padding: 0 12px; margin: 0 -1px; }
 .row {
