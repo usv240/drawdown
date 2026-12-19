@@ -8,7 +8,7 @@ On 18 Dec 2026, a public Texas service centre that runs E-Rate for 312 clients h
 
 **Terms.** FRN: funding request number, one funded request. BEN: billed entity number, one school, library or consortium. CRN: consultant registration number, one consultant firm. BEAR: the form a school uses to claim its discount back after paying a bill in full (FCC Form 472). SPI: the route where the service provider invoices USAC instead. EPC: USAC's filing portal. Form 486: the form that tells USAC service has started.
 
-**Dates.** All 43 demo deadlines fall on 28 Jan 2027, during judging. If you test after that, the same funding requests move: until 12 Feb 2027 they stay in Ask for extension (the 15-day window to ask), and after 12 Feb they move to Waiver only. The figures here are as of 18 Dec 2026.
+**Dates.** All 43 demo deadlines fall on 28 Jan 2027, during judging. If you test after that, the same funding requests move: until 12 Feb 2027 they stay in Ask for extension (the 15-day window to ask), and after 12 Feb they move to Waiver only. From 29 Jan, **Prepare the extension request** drafts them as a USAC Customer Service case, the route for deadlines that have passed. The lane counts deadlines within 60 days, so it also gains an FRN due 1 Mar from 30 Dec and one due 18 Mar from 17 Jan. The figures here are as of 18 Dec 2026.
 
 ## The problem
 
@@ -74,7 +74,7 @@ Funds For Learning's E-rate Manager also alerts on Form 486 and invoice deadline
 ## How we used Forge and Rovo
 
 - **Forge UI Kit**: a `jira:globalPage` (Book, Evidence, Health, Developers, Setup) and two `jira:issueContext` panels, "Drawdown deadlines" on FRN items and "Drawdown invoice line" on Paid bills requests; and a `jiraServiceManagement:portalRequestDetail` panel, "Your bill", that shows the district on its own portal request whether the bill was read, the E-Rate share it became, whether the consultant has filed it, and the title of any check that holds it.
-- **Forge custom fields**: FRN, Invoice deadline, Remaining balance and Drawdown lane, read-only, set by the sync, so JQL like `"Invoice deadline" < "2027-02-01"` and JSM queues work natively.
+- **Forge custom fields**: FRN, Invoice deadline, Remaining balance and Drawdown lane, read-only, set by the sync, so JQL like `"Invoice deadline" < "2027-03-31"` and JSM queues work natively.
 - **Scheduled trigger and Forge queues**: the daily sync runs as chained, checkpointed jobs with a lock, so a double-fired trigger never runs two syncs. The first sync of ESC Region 12 created 1,185 work items in 642 seconds; daily runs on 9 to 17 Dec took 19 to 53 seconds (the Health tab's run records, `evidence/screenshots/7-health.jpg`). The lock is an atomic create-if-absent in Forge storage, tested with racing runs.
 - **Product event trigger** (`avi:jira:created:issue`): a new Paid bills request is read through the Forms API and turned into a line within seconds.
 - **Jira and JSM REST**: Setup creates the book project, Paid bills request type and form, and only changes projects it created.
