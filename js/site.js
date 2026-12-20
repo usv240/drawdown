@@ -201,7 +201,7 @@
     outDay.textContent = parts[0] + ' ' + parts[1];
     outYear.textContent = parts[2];
     outWhy.textContent = after
-      ? 'The last day to ask for the one 120-day extension: the deadline plus 15 days, under 47 CFR 54.514(b) since 18 Jun 2026. Drawdown works this date out from USAC\'s deadline. If granted, the deadline moves to ' + formatDate(extended) + '.'
+      ? 'The last day to ask for the one 120-day extension: in EPC up to the deadline, then through a USAC Customer Service case until the deadline plus 15 days, under 47 CFR 54.514(b) since 18 Jun 2026. Drawdown works this date out from USAC\'s deadline. If granted, the deadline moves to ' + formatDate(extended) + '.'
       : 'Before 18 Jun 2026 the extension had to be asked before the deadline, so the last day was the day before it. If granted, the deadline moved to ' + formatDate(extended) + '.';
   }
   if (input) { input.addEventListener('input', work); work(); }
