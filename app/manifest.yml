@@ -255,3 +255,11 @@ app:
     memoryMB: 512
     architecture: arm64
   id: ari:cloud:ecosystem::app/26b8449c-ab12-445d-a66f-6c3b3386f99d
+  rovo:
+    tag: drawdown
+    description: E-Rate funding deadlines, money at risk, invoice lines for paid bills and extension requests.
+    keywords:
+      - e-rate
+      - fcc deadlines
+      - invoicing
+      - extensions
