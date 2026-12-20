@@ -4,9 +4,11 @@
 
 **Category:** Apps for Specialized Industries. **Bonus:** Best app with Atlassian MCP.
 
-On 18 Dec 2026, a public Texas service centre that runs E-Rate for 312 clients had $1,116,210.34 of federal money for 29 of them committed, nothing invoiced on USAC's public record, and one deadline: 28 Jan 2027. After that date the money can be claimed only if someone asks for an extension within 15 days. Drawdown puts that whole book in Jira, shows the last day each dollar can still be claimed, and turns the district's paid bills into the invoice lines that claim it.
+On 18 Dec 2026, a public Texas service centre that runs E-Rate for 312 clients had $1,116,210.34 of federal money for 29 of them committed, nothing invoiced on USAC's public record, and one deadline: 28 Jan 2027. After that date the money can be claimed only if someone asks for an extension within 15 days, and after that only through an FCC waiver. Drawdown puts that whole book in Jira, shows the last day each dollar can still be claimed, and turns the district's paid bills into the invoice lines that claim it.
 
 In plain words: schools get federal discounts on internet service, but the money only arrives once an invoice reaches USAC before a deadline, and most schools leave that work to a consultant. Drawdown is the consultant's to-do list for that, built from public data, with the invoice worked out for them.
+
+**Try it (about 20 minutes, most of it the first sync):** install from the link at the end, type consultant number `16062048` in Setup, press **Preview from USAC**, then **Create the book**. Read the banner, press **Prepare the extension request** for the list across every client, then send the sample bill in the testing guide and watch it become a ready $1,160.00 invoice line. Full steps: https://github.com/usv240/drawdown/blob/main/TESTING.md
 
 ## The problem
 
@@ -77,7 +79,7 @@ Funds For Learning's E-rate Manager also alerts on Form 486 and invoice deadline
 
 - **Forge UI Kit**: a `jira:globalPage` (Book, Evidence, Health, Developers, Setup) and two `jira:issueContext` panels, "Drawdown deadlines" on FRN items and "Drawdown invoice line" on Paid bills requests; and a `jiraServiceManagement:portalRequestDetail` panel, "Your bill", that shows the district on its own portal request whether the bill was read, the E-Rate share it became, whether the consultant has filed it, and the title of any check that holds it.
 - **Forge custom fields**: FRN, Invoice deadline, Remaining balance and Drawdown lane, read-only, set by the sync, so JQL like `"Invoice deadline" < "2027-03-31"` and JSM queues work natively.
-- **Scheduled trigger and Forge queues**: the daily sync runs as chained, checkpointed jobs with a lock, so a double-fired trigger never runs two syncs. The first sync of ESC Region 12 created 1,185 work items in 642 seconds (the count moves by a few as USAC's list changes: 1,192 on the demo book on 18 Dec, which keeps every FRN it already tracks, and 1,182 on a fresh install that day); daily runs on 9 to 17 Dec took 19 to 53 seconds (the Health tab's run records, `evidence/screenshots/7-health.jpg`). The lock is an atomic create-if-absent in Forge storage, tested with racing runs.
+- **Scheduled trigger and Forge queues**: the daily sync runs as chained, checkpointed jobs with a lock, so a double-fired trigger never runs two syncs. The first sync of ESC Region 12 created 1,185 work items in 642 seconds (USAC's list changes daily, so a fresh install can differ by a few); daily runs on 9 to 17 Dec took 19 to 53 seconds (the Health tab's run records, `evidence/screenshots/7-health.jpg`). The lock is an atomic create-if-absent in Forge storage, tested with racing runs.
 - **Product event trigger** (`avi:jira:created:issue`): a new Paid bills request is read through the Forms API and turned into a line within seconds.
 - **Jira and JSM REST**: Setup creates the book project, Paid bills request type and form, and only changes projects it created.
 - **Rovo agent** "E-Rate desk", with four actions (`at-risk`, `frn-deadlines`, `bear-lines`, `extension-batch`). Its prompt forbids computing money or dates and asks it to end with the action's source line.
@@ -101,7 +103,7 @@ Rovo does all the language work; every amount and date comes from code.
 
 **Next:** a call from an outside MCP client, once a site admin switches on external access and signs in; and a bill sent through the portal by a customer account (so far an admin raised the bills: through the portal form on the clean second site, and through the JSM REST API on the demo site).
 
-The app has 111 unit tests over real USAC rows, including six that run at dates inside the judging window, including a copy check on every screen string, race tests for the sync lock and the preview limit, and tests that a closed account is erased from every stored record.
+The app has 111 unit tests over real USAC rows: six run at dates inside the judging window, and others cover a copy check on every screen string, race tests for the sync lock and the preview limit, and tests that a closed account is erased from every stored record.
 
 ## Screenshots
 
