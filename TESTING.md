@@ -52,7 +52,7 @@ Any consultant number (CRN) or entity number (BEN) on USAC's record works. These
 
 The **Try a public book** buttons on the setup screen fill in the first, second and fourth. **Preview from USAC** works for any number and creates nothing, so you can try several. One site holds one book.
 
-## Install and Setup
+## Install and setup
 
 **Install.** Use the install link above, choose your site and approve the scopes. Then open **Apps, Drawdown**.
 
@@ -107,7 +107,7 @@ Open any FRN work item in the book project and expand **Drawdown deadlines**. It
 1. Click **Ask Rovo**, open the agent list, search `E-Rate` and choose **E-Rate desk**.
 2. Click a starter, for example **What money is at risk before the end of March?**
 
-The agent calls Drawdown's `at-risk` action and quotes its figures exactly, ending with the source line ("Drawdown sync of USAC FRN Status (qdmp-ygft), <date and time> UTC"). The agent is told never to compute money or dates, and every figure it quotes comes from an action. Other starters: the deadlines for FRN 2599013994, which FRNs go in an extension request, and the invoice line for a Paid bills request (use your own request's key).
+The agent calls Drawdown's `at-risk` action and quotes its figures exactly, ending with the source line ("Drawdown sync of USAC FRN Status (qdmp-ygft), <date and time> UTC"). The agent is told never to compute money or dates, and every figure it quotes comes from an action. Other starters: the deadlines for FRN 2599013994, which FRNs go in an extension request, and the invoice line for a Paid bills request (use your own request's key). To see it weigh a choice, ask "For FRN 2599040739, should we ask for the extension now or wait for the bills?": it answers in three parts (the case for asking now, the case for waiting, where the data points) and ends "A person decides."
 
 ## MCP from your own agent
 

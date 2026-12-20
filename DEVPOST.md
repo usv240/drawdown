@@ -6,9 +6,9 @@
 
 On 18 Dec 2026, a public Texas service centre that runs E-Rate for 312 clients had 29 of them with $1,116,210.34 of federal money committed, nothing invoiced on USAC's public record, and one deadline: 28 Jan 2027. After that date the money can be claimed only if someone asks for an extension within 15 days, and after that only through an FCC waiver. Drawdown puts that whole book in Jira, shows the last day each dollar can still be claimed, and turns the district's paid bills into the invoice lines that claim it.
 
-In plain words: schools get federal discounts on internet service, but the money only arrives once an invoice reaches USAC before a deadline, and most schools leave that work to a consultant. Drawdown is the consultant's to-do list for that, built from public data, with the invoice worked out for them.
+In plain words: schools get federal discounts on internet service, but the money only arrives once an invoice reaches USAC before a deadline, and most schools leave that work to a consultant. Drawdown is the consultant's to-do list for that, built from public data, with the invoice worked out for them. Beyond the dates, Drawdown adds two steps: a paid bill becomes the invoice line ready to file, and one extension request covers all of a firm's clients at once.
 
-**Try it (about 20 minutes, most of it the first sync):** install from the link at the end, type consultant number `16062048` in Setup, press **Preview from USAC**, then **Create the book**. Read the banner, press **Prepare the extension request** for the list across every client, then send the sample bill in the testing guide and watch it become a ready $1,160.00 invoice line. Full steps: https://github.com/usv240/drawdown/blob/main/TESTING.md
+**Try it (about 20 minutes, most of it the first sync):** install from the link at the end, type consultant number `16062048` in Setup, press **Preview from USAC**, then **Create the book**. Read the banner, press **Prepare the extension request** for the list across every client, then send the sample bill in the testing guide and watch it become a ready $1,160.00 invoice line (from 28 Jan to 25 Feb 2027 the guide uses its second sample FRN, `2599018125`). Full steps: https://github.com/usv240/drawdown/blob/main/TESTING.md
 
 ## The problem
 
@@ -82,7 +82,7 @@ Funds For Learning's E-rate Manager also alerts on Form 486 and invoice deadline
 - **Scheduled trigger and Forge queues**: the daily sync runs as chained, checkpointed jobs with a lock, so a double-fired trigger never runs two syncs. The first sync of ESC Region 12 created 1,185 work items in 642 seconds (USAC's list changes daily, so a fresh install can differ by a few); daily runs on 9 to 17 Dec took 19 to 53 seconds (the Health tab's run records, `evidence/screenshots/7-health.jpg`). The lock is an atomic create-if-absent in Forge storage, tested with racing runs.
 - **Product event trigger** (`avi:jira:created:issue`): a new Paid bills request is read through the Forms API and turned into a line within seconds.
 - **Jira and JSM REST**: Setup creates the book project, Paid bills request type and form, and only changes projects it created.
-- **Rovo agent** "E-Rate desk", with four actions (`at-risk`, `frn-deadlines`, `bear-lines`, `extension-batch`). Its prompt forbids computing money or dates and asks it to end with the action's source line.
+- **Rovo agent** "E-Rate desk", with four actions (`at-risk`, `frn-deadlines`, `bear-lines`, `extension-batch`). Its prompt forbids computing money or dates and asks it to end with the action's source line. On the development site on 20 Dec 2026, asked to weigh two choices ("should we ask for the extension now or wait for the bills?"), it answered in three parts, the case for each choice and then where the data points, ending "A person decides."
 - **Rovo MCP** (`rovo:mcp`): the same four tools for any MCP client, with an open `SKILL.md`. Each action checks that the calling user can browse the book project before it answers. The Developers tab runs any tool live through the same handler and shows the JSON, so an answer can be checked before any client is connected. A site admin switches on external access once in Atlassian Administration.
 
 Rovo does all the language work; every amount and date comes from code.
@@ -99,7 +99,7 @@ Rovo does all the language work; every amount and date comes from code.
 
 **Covered by unit tests:** "Mark prepared", override with a note, "Mark filed", assigning to another person. Reminders ran against fixed dates on two items (each step posted once, a second pass posted nothing) and are off on the demo book.
 
-**Checked on a clean second site (18 Dec 2026):** installed from the public link, the first sync made 1,182 work items in 518 seconds with no warnings, the figures matched the demo site (43 FRNs, 29 clients, $1,116,210.34), and the sample bill went through the portal form to a green $1,160.00 line. Jira has no API to put a request type in a portal group, so an admin ticks Paid bills into a group once first; the testing guide shows where.
+**Checked on a clean second site (18 Dec 2026):** installed from the public link (production 3.0.0; 3.2.0 adds the judging-window date fixes, covered by the six date tests), the first sync made 1,182 work items in 518 seconds with no warnings, the figures matched the demo site (43 FRNs, 29 clients, $1,116,210.34), and the sample bill went through the portal form to a green $1,160.00 line. Jira has no API to put a request type in a portal group, so an admin ticks Paid bills into a group once first; the testing guide shows where.
 
 **Next:** a call from an outside MCP client, once a site admin switches on external access and signs in; and a bill sent through the portal by a customer account (so far an admin raised the bills: through the portal form on the clean second site, and through the JSM REST API on the demo site).
 
