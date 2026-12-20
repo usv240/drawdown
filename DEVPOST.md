@@ -1,10 +1,10 @@
 # Drawdown
 
-**Tagline:** E-Rate consultants run hundreds of schools' federal funding. Drawdown turns every commitment into Jira work, and finishes the invoice.
+**Tagline:** E-Rate consultants run hundreds of schools' federal funding. Drawdown turns every commitment into Jira work, and prepares the invoice line.
 
 **Category:** Apps for Specialized Industries. **Bonus:** Best app with Atlassian MCP.
 
-On 18 Dec 2026, a public Texas service centre that runs E-Rate for 312 clients had $1,116,210.34 of federal money for 29 of them committed, nothing invoiced on USAC's public record, and one deadline: 28 Jan 2027. After that date the money can be claimed only if someone asks for an extension within 15 days, and after that only through an FCC waiver. Drawdown puts that whole book in Jira, shows the last day each dollar can still be claimed, and turns the district's paid bills into the invoice lines that claim it.
+On 18 Dec 2026, a public Texas service centre that runs E-Rate for 312 clients had 29 of them with $1,116,210.34 of federal money committed, nothing invoiced on USAC's public record, and one deadline: 28 Jan 2027. After that date the money can be claimed only if someone asks for an extension within 15 days, and after that only through an FCC waiver. Drawdown puts that whole book in Jira, shows the last day each dollar can still be claimed, and turns the district's paid bills into the invoice lines that claim it.
 
 In plain words: schools get federal discounts on internet service, but the money only arrives once an invoice reaches USAC before a deadline, and most schools leave that work to a consultant. Drawdown is the consultant's to-do list for that, built from public data, with the invoice worked out for them.
 
@@ -40,7 +40,7 @@ Drawdown prefills and reminds. USAC's EPC is the record, and a person files.
 
 **Terms.** FRN: funding request number, one funded request. BEN: billed entity number, one school, library or consortium. CRN: consultant registration number, one consultant firm. BEAR: the form a school uses to claim its discount back after paying a bill in full (FCC Form 472). SPI: the route where the service provider invoices USAC instead. EPC: USAC's filing portal. Form 486: the form that tells USAC service has started.
 
-**Dates.** All 43 demo deadlines fall on 28 Jan 2027, during judging. If you test after that, the same funding requests move: until 12 Feb 2027 they stay in Ask for extension (the 15-day window to ask), and after 12 Feb they move to Waiver only. From 29 Jan, **Prepare the extension request** drafts them as a USAC Customer Service case, the route for deadlines that have passed. The lane counts deadlines within 60 days, so it also gains an FRN due 1 Mar from 30 Dec and one due 18 Mar from 17 Jan. The figures here are as of 18 Dec 2026.
+**Dates.** All 43 demo deadlines fall on 28 Jan 2027, during judging. If you test after that, the same funding requests move: until 12 Feb 2027 they stay in Ask for extension (the 15-day window to ask), and after 12 Feb they move to Waiver only. From 29 Jan, **Prepare the extension request** drafts them as a USAC Customer Service case, the route for deadlines that have passed. The lane counts deadlines within 60 days, so it also gains an FRN due 1 Mar from 31 Dec and one due 18 Mar from 17 Jan. The figures here are as of 18 Dec 2026.
 
 ## Measured results
 
