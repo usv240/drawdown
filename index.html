@@ -22,9 +22,11 @@
   <nav aria-label="Sections">
     <a href="#about">In 30 seconds</a>
     <a href="#book">The book</a>
-    <a href="#measured">Measured</a>
+    <a href="#video" data-video-link hidden>Video</a>
+    <a href="#measured">Evidence</a>
     <a href="#service">Developers</a>
-    <a href="#stack">Built on</a>
+    <a href="https://github.com/usv240/drawdown/blob/main/TESTING.md">Testing guide</a>
+    <a href="https://github.com/usv240/drawdown">Source</a>
   </nav>
   <div class="bar-actions">
     <span class="with-info">
@@ -35,9 +37,13 @@
       </button>
       <button class="info" type="button" aria-label="About dark mode" data-info="Switches the page between light and dark. Light is the default; your choice is kept in this browser only, so it is there next time.">i</button>
     </span>
-    <span class="with-info">
-      <a class="btn btn-small" href="#try">Try a book</a>
+    <span class="with-info bar-try">
+      <a class="btn btn-small btn-quiet" href="#try">Try a book</a>
       <button class="info" type="button" aria-label="About Try a book" data-info="Jumps to the live preview. Type any consultant or entity number, or pick a public one, and your browser reads that book from USAC's public data in a few seconds.">i</button>
+    </span>
+    <span class="with-info">
+      <a class="btn btn-small" href="https://developer.atlassian.com/console/install/26b8449c-ab12-445d-a66f-6c3b3386f99d?signature=AYABeHIiU8Ucco7qnKo4U33wp2MAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJs0xSE%2BhhCBfD7f8GYvQyQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDNg7FkLMl8nuxVN3WAIBEIA7xTBkkLbDbg3jJJerzX7FQPP5acWl7yb8yfQuzjyci9oX1Il%2F3Glw7RaPCqCmdnRdRr7woxXBK5oTgXEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHV7UpStoG8777W3EIdO25sAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMwl61nntj5bz1Bv1vAgEQgDsIcvgcW77vxE4V0uTOi8tlo7wEteyUuaHxwIwTXOVXqnKJ6NlsHtojAPkBBOhkAGEcXLfJwOC7zaiJpgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZsdPUc3NKu6%2FF2cfSLZkx4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzidYqZyPlubvqHriICARCAO3%2Fs9kA37FPiglP2acfWPzQXUtc%2FqUGFOYFlzVsKHHItIUgX8g6tea3US7Gm6JF%2B6EAxLsE9ujVep6gPAgAAAAAMAAAQAAAAAAAAAAAAAAAAAHNLeuEZe59J6MHG5JBZ0MH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL5mQcSBxA44AJ9WvoCF7RboYVpCte8yT%2Fk0h5nW%2BfC%2BVq8tfUf%2BYsq5yLOyVMPmwhl%2FgFZlT4Smu0ddWabZXjMZk8%3D&amp;product=jira">Install</a>
+      <button class="info" type="button" aria-label="About Install" data-info="Opens Atlassian's install page for Drawdown, production version 3.5.0. A Jira site admin picks the site; Setup then builds the book from one consultant number.">i</button>
     </span>
   </div>
 </header>
@@ -52,11 +58,8 @@
     </h1>
     <div class="reel-window">
       <div class="reel" data-reel>
-        <figure class="frame" style="--w:200%;--x:-36%;--y:-16%">
-          <img src="img/1-book.jpg" width="1568" height="744" alt="The book in Drawdown: a banner reading Ask for extensions on $1,116,210.34 by 28 Jan 2027, above the lanes Invoice now, Ask for extension, Waiting on bills, Waiver only and Closed.">
-        </figure>
         <figure class="frame" style="--w:190%;--x:-49%;--y:-9%">
-          <img src="img/2-extension-batch.jpg" width="1568" height="744" alt="The extension request batch: 42 funding requests for 29 clients as the comma-separated FRN list for EPC, ask by 28 Jan 2027, with the same list per client." loading="lazy">
+          <img src="img/2-extension-batch.jpg" width="1568" height="744" alt="The extension request batch in Drawdown: 42 funding requests for 29 clients as the comma-separated FRN list for EPC, ask by 28 Jan 2027, with the same list per client.">
         </figure>
         <figure class="frame" style="--w:250%;--x:-176%;--y:-12%">
           <img src="img/3-frn-deadlines.jpg" width="1568" height="744" alt="The FRN panel on a Jira work item: Form 486, invoice deadline, last day to ask for the extension and the extended deadline, each with its rule." loading="lazy">
@@ -67,11 +70,20 @@
       </div>
     </div>
     <div class="hero-foot">
-      <p class="lede">Drawdown pulls an E-Rate consultant's whole book of funded requests from USAC every day, makes each one Jira work, and turns district bills into invoice lines for USAC's EPC portal.</p>
-      <span class="with-info">
-        <a class="btn" href="#try">Preview any book</a>
-        <button class="info" type="button" aria-label="About Preview any book" data-info="Opens the live preview at the foot of this page. It shows how many funding requests and clients a book holds, straight from USAC's public data, before anything is set up in Jira.">i</button>
-      </span>
+      <div class="hero-words">
+        <p class="plain">Schools get federal money for internet once someone files an invoice before a deadline. Drawdown gives the consultants who file them every deadline and a ready invoice line, inside Jira.</p>
+        <p class="lede">Drawdown pulls an E-Rate consultant's whole book of funded requests from USAC every day, makes each one Jira work, and turns district bills into invoice lines for USAC's EPC portal.</p>
+      </div>
+      <div class="hero-act">
+        <div class="countdown" data-countdown>
+          <p class="cd-visual" aria-hidden="true"><span class="cd-num" data-cd-num>28 Jan</span> <span class="cd-unit" data-cd-unit>2027</span></p>
+          <p class="cd-line" data-cd-line>$1,116,210.34 of school internet money for 29 Texas clients is due 28 Jan 2027, the last day to ask for its extension in EPC (USAC's record, 18 Dec 2026).</p>
+        </div>
+        <span class="with-info">
+          <a class="btn" href="#try">Preview any book</a>
+          <button class="info" type="button" aria-label="About Preview any book" data-info="Opens the live preview at the foot of this page. It shows how many funding requests and clients a book holds, straight from USAC's public data, before anything is set up in Jira.">i</button>
+        </span>
+      </div>
     </div>
   </div>
 </section>
@@ -88,7 +100,7 @@
     </div>
     <div class="about-col">
       <h3 class="h3">Why it matters</h3>
-      <p>The federal money for a school is committed first and paid only when someone invoices USAC before a hard deadline. Before it, a school can ask once for a 120-day extension in USAC's portal, or through a USAC Customer Service case for 15 days after it; after that, only an FCC waiver. From 2021 to 2024, $178.5 million passed that deadline with no invoice line on USAC's public record.</p>
+      <p>The federal money for a school is committed first and paid only when someone invoices USAC before a hard deadline. Before it, a school can ask once for a 120-day extension in USAC's portal, or through a USAC Customer Service case for 15 days after it; after that, the route is an FCC waiver. From 2021 to 2024, $178.5 million passed that deadline before any invoice line reached USAC's public record.</p>
     </div>
   </div>
   <h3 class="h3 about-how-title">How it works</h3>
@@ -98,29 +110,40 @@
     <li><strong>A person files in USAC's portal.</strong> The line arrives laid out like the portal's own screen, and one button lists every request that needs an extension, ready to paste.</li>
   </ol>
   <dl class="glossary">
-    <div><dt>E-Rate</dt><dd>The US federal programme that pays most of the cost of internet and network equipment for schools and libraries: about $2.7 billion committed a year.</dd></div>
+    <div><dt>E-Rate</dt><dd>The US federal program that pays most of the cost of internet and network equipment for schools and libraries: about $2.7 billion committed a year.</dd></div>
     <div><dt>USAC</dt><dd>The Universal Service Administrative Company, which runs E-Rate, pays the invoices and publishes the open data Drawdown reads.</dd></div>
     <div><dt>FRN</dt><dd>Funding request number: one funded request, with its own amount and its own deadline.</dd></div>
     <div><dt>CRN and BEN</dt><dd>A consultant registration number names one consultant firm; a billed entity number names one school, library or consortium.</dd></div>
+    <div><dt>EPC</dt><dd>USAC's online filing portal, where the invoice line and the extension request are filed.</dd></div>
+    <div><dt>BEAR</dt><dd>The form a school uses to claim its E-Rate discount back after paying a bill in full (FCC Form 472).</dd></div>
+    <div><dt>Form 486</dt><dd>The form that tells USAC a school's service has started.</dd></div>
+    <div><dt>MCP</dt><dd>Model Context Protocol, an open standard that lets AI assistants use an app's tools. Here it lets the assistant you already use ask Drawdown about your book, with your Atlassian sign-in and your Jira permissions.</dd></div>
   </dl>
+  <div class="doors">
+    <a class="door" href="#try">
+      <span class="door-who">For consultant firms</span>
+      <span class="door-what">Install, type your consultant number, and get every deadline and the extension list for all your clients.</span>
+      <span class="door-go">Try your own book</span>
+    </a>
+    <a class="door" href="#service">
+      <span class="door-who">For developers</span>
+      <span class="door-what">Four MCP tools, the live USAC query, an open SKILL.md and a terminal client you can run.</span>
+      <span class="door-go">Use it as a service</span>
+    </a>
+  </div>
   <p class="about-stack">Built on Atlassian Forge, Jira, Jira Service Management, Rovo and Rovo MCP. <a href="#stack">See the full stack</a>.</p>
-  <!-- Video slot. When the demo video is published, uncomment this figure and set the video ID.
-       If it is a YouTube embed, add a line to the Privacy section ("The demo video loads from YouTube").
-  <figure class="video">
-    <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Drawdown demo video" loading="lazy"
-      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
-  </figure>
-  -->
+  <!-- Video slot: set VIDEO_ID in js/site.js and the figure, the nav link and its privacy line appear. -->
+  <figure class="video" id="video" data-video hidden aria-label="Drawdown demo video"></figure>
 </section>
 
 <section class="problem" aria-labelledby="problem-title">
-  <h2 id="problem-title" class="h2">Committed, then never invoiced</h2>
+  <h2 id="problem-title" class="h2">$178.5 million committed, then left unclaimed</h2>
   <div class="problem-grid">
-    <p class="statement">From 2021 to 2024, 9,332 E-Rate requests worth $178.5 million passed their invoice deadline with service started and not one invoice line on USAC's record.</p>
+    <p class="statement with-info-block">From 2021 to 2024, 9,332 E-Rate requests worth $178.5 million passed their invoice deadline with service started and their invoice still to reach USAC's record. <button class="info" type="button" aria-label="About this figure" data-info="Counted by measure/headline.mjs from USAC's public FRN Status and invoice-line data; the method note beside it lists what the figure covers.">i</button></p>
     <div class="problem-notes">
-      <p>E-Rate pays for school and library internet: about $2.7 billion committed a year (funding year 2025: $2.74 billion over 52,699 funded requests, from USAC Open Data, <a href="https://github.com/usv240/drawdown/blob/main/measure/commitments.mjs">measure/commitments.mjs</a>). The money arrives only when someone invoices USAC before a deadline set by 47 CFR 54.514. Up to it, or through a USAC Customer Service case for 15 days after it, there is one 120-day extension to ask for, and then only an FCC waiver.</p>
+      <p>E-Rate pays for school and library internet: about $2.7 billion committed a year (funding year 2025: $2.74 billion, from USAC Open Data, pulled 20 Dec 2026, <a href="https://github.com/usv240/drawdown/blob/main/measure/commitments.mjs">measure/commitments.mjs</a>). The money arrives only when someone invoices USAC before a deadline set by 47 CFR 54.514. Up to it, or through a USAC Customer Service case for 15 days after it, there is one 120-day extension to ask for, and after that, an FCC waiver.</p>
       <p>In funding year 2025, 80% of funded requests named a consultant, and 48 consultant firms each serve 100 or more schools and libraries. Drawdown is built for them.</p>
-      <p class="note"><strong>Method.</strong> USAC FRN Status (qdmp-ygft): Funded, Form 486 approved, deadline and the 15-day window passed by 8 Dec 2026, $0 paid out, no line in USAC's invoice data (jpiu-tj8h). <strong>Caveats.</strong> Some projects ended on purpose, and in-process lines are not public. The median is $4,840.25. It is about one in 22 of the 202,512 Form-486-approved requests past their deadline. About half had already asked for the extension: the bills never reached an invoice. measure/headline.mjs re-runs these figures.</p>
+      <p class="note"><strong>Method.</strong> USAC FRN Status (qdmp-ygft): Funded, Form 486 approved, deadline and the 15-day window passed by 8 Dec 2026, $0 paid out, no line in USAC's invoice data (jpiu-tj8h). <strong>Caveats.</strong> Some projects ended on purpose, and in-process lines stay private to USAC. The median is $4,840.25. It is about one in 22 of the 202,512 Form-486-approved requests past their deadline. About half had already asked for the extension: the bills were still to reach an invoice. measure/headline.mjs re-runs these figures.</p>
     </div>
   </div>
 </section>
@@ -195,39 +218,52 @@
       <h2 id="board-title" class="h2 on-dark">Due 28 January 2027 <span class="as-of">(as of 18 Dec 2026)</span></h2>
       <button class="info" type="button" aria-label="About the book board" data-info="Nine of the 43 funding requests in this book due 28 Jan 2027, largest first, from USAC's public record on 18 Dec 2026. Pick a row to read its detail. In Drawdown each one is a Jira work item with an owner.">i</button>
     </div>
-    <p class="on-dark-sub">One Texas service centre's public book on 18 Dec 2026: 43 funding requests for 29 clients, $1,116,210.34 committed, nothing invoiced yet and no extension asked. Pick a row. Shown to make the deadline concrete; it implies no criticism of the centre or any district. This deadline falls during judging: the extension is asked in EPC until then, and through a USAC Customer Service case until 12 Feb 2027.</p>
+    <p class="on-dark-sub">One Texas service center's public book on 18 Dec 2026: 43 funding requests for 29 clients, $1,116,210.34 committed, every dollar still to invoice, and the extension still open to ask. Pick a row. Shown to make the deadline concrete, with respect for the center and every district. This deadline falls during judging: the extension is asked in EPC until then, and through a USAC Customer Service case until 12 Feb 2027.</p>
+  </div>
+  <div class="lanes">
+    <div class="head-info">
+      <h3 class="h3 on-dark">The five lanes</h3>
+      <button class="info" type="button" aria-label="About the lanes" data-info="Drawdown sorts each funding request into one lane, every day, from USAC's record and the bills that came in. The banner above the lanes says the one thing to do first.">i</button>
+    </div>
+    <dl class="lane-list">
+      <div><dt>Invoice now</dt><dd>Bills are in and their lines are ready to file in EPC.</dd></div>
+      <div><dt>Ask for extension</dt><dd>$0 paid out, and the invoice deadline is within 60 days or passed less than 15 days ago.</dd></div>
+      <div><dt>Waiting on bills</dt><dd>Money left, with the bills still to come.</dd></div>
+      <div><dt>Waiver only</dt><dd>Past every extension window; the FCC waiver route.</dd></div>
+      <div><dt>Closed</dt><dd>Fully paid out, or past the deadline after some money was paid out.</dd></div>
+    </dl>
   </div>
   <div class="board" data-ui role="list" aria-label="Funding requests due 28 Jan 2027 in ESC Region 12's book, largest first">
-    <button class="row" role="listitem" aria-expanded="false" data-frn="2599035050" data-detail="Cleburne Independent School District, BEN 140850. Internal Connections, FY2025. Nothing paid out on USAC's record. Ask for the extension in EPC by 28 Jan 2027.">
+    <button class="row" role="listitem" aria-expanded="false" data-frn="2599035050" data-detail="Cleburne Independent School District, BEN 140850. Internal Connections, FY2025. $0 paid out so far on USAC's record. Ask for the extension in EPC by 28 Jan 2027.">
       <span class="r-name">Cleburne ISD</span><span class="r-frn">2599035050</span><span class="r-amt">$602,744.02</span><span class="r-status">Ask by 28 Jan</span>
     </button>
-    <button class="row" role="listitem" aria-expanded="false" data-frn="2599032997" data-detail="La Vernia Independent School District, BEN 141515. Internal Connections, FY2025. Nothing paid out. Ask for the extension in EPC by 28 Jan 2027.">
+    <button class="row" role="listitem" aria-expanded="false" data-frn="2599032997" data-detail="La Vernia Independent School District, BEN 141515. Internal Connections, FY2025. $0 paid out so far. Ask for the extension in EPC by 28 Jan 2027.">
       <span class="r-name">La Vernia ISD</span><span class="r-frn">2599032997</span><span class="r-amt">$88,255.80</span><span class="r-status">Ask by 28 Jan</span>
     </button>
     <button class="row" role="listitem" aria-expanded="false" data-frn="2599034974" data-detail="Cleburne Independent School District, BEN 140850. Internal Connections, FY2025. One of five Cleburne requests in the same EPC extension request.">
       <span class="r-name">Cleburne ISD</span><span class="r-frn">2599034974</span><span class="r-amt">$81,121.60</span><span class="r-status">Ask by 28 Jan</span>
     </button>
-    <button class="row is-open" role="listitem" aria-expanded="true" data-frn="2599040246" data-detail="Cleburne Independent School District, BEN 140850. Internal Connections, FY2025. Nothing paid out, no extension asked. USAC's invoice deadline is 28 Jan 2027; ask for the extension in EPC by 28 Jan 2027.">
+    <button class="row is-open" role="listitem" aria-expanded="true" data-frn="2599040246" data-detail="Cleburne Independent School District, BEN 140850. Internal Connections, FY2025. $0 paid out so far, extension still open to ask. USAC's invoice deadline is 28 Jan 2027; ask for the extension in EPC by 28 Jan 2027.">
       <span class="r-name">Cleburne ISD</span><span class="r-frn">2599040246</span><span class="r-amt">$58,126.88</span><span class="r-status">Ask by 28 Jan</span>
     </button>
-    <button class="row" role="listitem" aria-expanded="false" data-frn="2599046047" data-detail="Cleburne Independent School District, BEN 140850. Managed Internal Broadband Services, FY2025. Nothing paid out. Ask for the extension in EPC by 28 Jan 2027.">
+    <button class="row" role="listitem" aria-expanded="false" data-frn="2599046047" data-detail="Cleburne Independent School District, BEN 140850. Managed Internal Broadband Services, FY2025. $0 paid out so far. Ask for the extension in EPC by 28 Jan 2027.">
       <span class="r-name">Cleburne ISD</span><span class="r-frn">2599046047</span><span class="r-amt">$35,455.52</span><span class="r-status">Ask by 28 Jan</span>
     </button>
-    <button class="row" role="listitem" aria-expanded="false" data-frn="2599021789" data-detail="Coupland Independent School District, BEN 141697. Internal Connections, FY2025. Nothing paid out. Ask for the extension in EPC by 28 Jan 2027.">
+    <button class="row" role="listitem" aria-expanded="false" data-frn="2599021789" data-detail="Coupland Independent School District, BEN 141697. Internal Connections, FY2025. $0 paid out so far. Ask for the extension in EPC by 28 Jan 2027.">
       <span class="r-name">Coupland ISD</span><span class="r-frn">2599021789</span><span class="r-amt">$34,204.35</span><span class="r-status">Ask by 28 Jan</span>
     </button>
-    <button class="row" role="listitem" aria-expanded="false" data-frn="2599026932" data-detail="Abbott Independent School District, BEN 141086. Internal Connections, FY2025. Nothing paid out. Ask for the extension in EPC by 28 Jan 2027.">
+    <button class="row" role="listitem" aria-expanded="false" data-frn="2599026932" data-detail="Abbott Independent School District, BEN 141086. Internal Connections, FY2025. $0 paid out so far. Ask for the extension in EPC by 28 Jan 2027.">
       <span class="r-name">Abbott ISD</span><span class="r-frn">2599026932</span><span class="r-amt">$28,794.00</span><span class="r-status">Ask by 28 Jan</span>
     </button>
-    <button class="row" role="listitem" aria-expanded="false" data-frn="2599054126" data-detail="Wellman Union School, BEN 92509. Internal Connections, FY2025. Nothing paid out. Ask for the extension in EPC by 28 Jan 2027.">
+    <button class="row" role="listitem" aria-expanded="false" data-frn="2599054126" data-detail="Wellman Union School, BEN 92509. Internal Connections, FY2025. $0 paid out so far. Ask for the extension in EPC by 28 Jan 2027.">
       <span class="r-name">Wellman Union</span><span class="r-frn">2599054126</span><span class="r-amt">$23,853.42</span><span class="r-status">Ask by 28 Jan</span>
     </button>
-    <button class="row" role="listitem" aria-expanded="false" data-frn="2599017418" data-detail="Clarksville Independent School District, BEN 140573. Internal Connections, FY2025. Nothing paid out. Ask for the extension in EPC by 28 Jan 2027.">
+    <button class="row" role="listitem" aria-expanded="false" data-frn="2599017418" data-detail="Clarksville Independent School District, BEN 140573. Internal Connections, FY2025. $0 paid out so far. Ask for the extension in EPC by 28 Jan 2027.">
       <span class="r-name">Clarksville ISD</span><span class="r-frn">2599017418</span><span class="r-amt">$20,493.16</span><span class="r-status">Ask by 28 Jan</span>
     </button>
     <p class="row-detail" aria-live="polite"></p>
   </div>
-  <p class="board-foot on-dark-sub">One button in Drawdown turns all 43 into the comma-separated list EPC's extension request takes, grouped per client to check. Invoices in process are not public, so some of these will be paid.</p>
+  <p class="board-foot on-dark-sub">One button in Drawdown turns all 43 into the comma-separated list EPC's extension request takes, grouped per client to check. In-process invoices stay private to USAC, so some of these may already be on their way.</p>
 </section>
 
 <section class="deadline" id="deadline" aria-labelledby="deadline-title">
@@ -247,7 +283,7 @@
 
 <section class="measured" id="measured" aria-labelledby="measured-title">
   <div class="head-info">
-    <h2 id="measured-title" class="h2">Measured against USAC</h2>
+    <h2 id="measured-title" class="h2">Evidence: measured against USAC</h2>
     <button class="info" type="button" aria-label="About these measurements" data-info="Each row compares Drawdown's answer with USAC's own published figure across USAC's full public data. They exist so you can trust a date or an amount before acting on it; scripts in the repository re-run every row.">i</button>
   </div>
   <div class="measured-grid">
@@ -258,7 +294,7 @@
         <tr><td>Invoice deadline, FY2021 to 2024</td><td class="num">193,224 of 208,557<br>92.6%</td><td>Every Funded FRN. Latest of service deadline + 120 days and decision letter + 120 days, moved past weekends and federal holidays</td></tr>
         <tr><td>Invoice deadline, FY2025</td><td class="num">51,902 of 52,608<br>98.7%</td><td>Every Funded FY2025 FRN, pulled 18 Dec 2026. Same rule</td></tr>
         <tr><td>Form 486 deadline</td><td class="num">201,780 of 207,637<br>97.2%</td><td>Later of service start and decision letter, + 120 days</td></tr>
-        <tr><td>Invoice line maths</td><td class="num">41,371 of 41,565<br>99.5% to the cent</td><td>FY2024 school-filed lines. Every line that is not an exact half cent matches; half cents are flagged for a person</td></tr>
+        <tr><td>Invoice line maths</td><td class="num">41,371 of 41,565<br>99.5% to the cent</td><td>FY2024 school-filed lines. Every whole-cent line matches; exact half cents, which USAC rounds both ways, go to a person</td></tr>
         <tr><td>A real invoice replayed</td><td class="num">$13,099.17<br>equal to USAC</td><td>BEAR202612354 through the Paid bills form. Across all 122 FY2025 BEAR lines in the book, every requested amount and all 116 uncut approved amounts match</td></tr>
       </tbody>
     </table>
@@ -286,7 +322,7 @@
         <li>What money is at risk before the end of March?</li>
         <li>What are the deadlines for FRN 2599013994?</li>
         <li>Which FRNs should go in an extension request this week?</li>
-        <li>Show the invoice line for EBOOK-1186</li>
+        <li>Show the invoice lines for FRN 2599040739</li>
       </ul>
     </div>
     <p>Building your own agent? The same four tools are open to any MCP client: see <a href="#service">use it as a service</a>. On 20 Dec 2026 a terminal client outside Atlassian called <code>extension-batch</code> on our clean test site and got the same 42 funding requests and $1,111,568.61 as the Book (<a href="https://github.com/usv240/drawdown/blob/main/evidence/screenshots/12-mcp-client.txt">transcript</a>).</p>
@@ -296,21 +332,28 @@
 <section class="service" id="service" aria-labelledby="service-title">
   <div class="service-head">
     <h2 id="service-title" class="h2">Use it as a service</h2>
-    <p class="service-lede">No key needed: the data is public. Developers reach Drawdown three ways, all read-only: its MCP tools from any client, the in-app Developers tab, and the USAC query below, live from this page.</p>
+    <p class="service-lede">Open to everyone: the data is public, so you can start with one click. Developers reach Drawdown three ways, all read-only: its MCP tools from any client, the in-app Developers tab, and the USAC query below, live from this page.</p>
+    <p class="service-team">For your firm: ask the assistant you already use what is due this month, and it answers from your own book, with your Jira permissions.</p>
   </div>
 
   <div class="service-grid">
     <div class="service-mcp">
       <h3 class="h3">Four MCP tools for any client</h3>
-      <p>Any client that takes a remote MCP server can call Drawdown's tools through Atlassian's MCP endpoint. A site or organization admin allows Drawdown's tools once in Atlassian Administration (Apps, Sites, your site, Connected apps, Drawdown); then you sign in when your client asks and choose your site.</p>
+      <p>Any client that takes a remote MCP server can call Drawdown's tools through Atlassian's MCP endpoint. Four steps:</p>
+      <ol class="connect">
+        <li>A site admin installs Drawdown and allows its tools in Atlassian Administration: Apps, Sites, your site, Connected apps, Drawdown, then Enable tools.</li>
+        <li>Paste the config on this page into any MCP client that takes a remote server.</li>
+        <li>Sign in with your Atlassian account and choose your site.</li>
+        <li>Ask: "What money is at risk before the end of March?"</li>
+      </ol>
       <table class="tools">
         <caption>The tools, each a GET that returns finished strings</caption>
         <thead><tr><th scope="col">Tool</th><th scope="col">What it returns</th><th scope="col">Input</th></tr></thead>
         <tbody>
-          <tr><td><code>at-risk</code></td><td>Funded FRNs with nothing paid out, no extension asked, a deadline on or before a date and still time to ask for the extension: count, clients, total and up to 25 rows</td><td><code>before</code>, optional</td></tr>
-          <tr><td><code>frn-deadlines</code></td><td>Every date for one FRN, whether USAC publishes it or Drawdown worked it out, with the 47 CFR 54.514 rule</td><td><code>frn</code></td></tr>
-          <tr><td><code>bear-lines</code></td><td>The invoice line prepared from a Paid bills request, or every line for an FRN, with its EPC fields and checks</td><td><code>request</code> or <code>frn</code></td></tr>
-          <tr><td><code>extension-batch</code></td><td>The FRN list for EPC's extension request, the same list per client and the last day to ask</td><td>The whole book</td></tr>
+          <tr><td><span class="with-info"><code>at-risk</code><button class="info" type="button" aria-label="About at-risk" data-info="The money still to claim before a date, with the clients and funding requests behind it.">i</button></span></td><td>Funded FRNs with $0 paid out and the extension still open to ask, a deadline on or before a date: count, clients, total and up to 25 rows</td><td><code>before</code>, optional</td></tr>
+          <tr><td><span class="with-info"><code>frn-deadlines</code><button class="info" type="button" aria-label="About frn-deadlines" data-info="Every date for one funding request, from Form 486 to the extended deadline, each with where it comes from.">i</button></span></td><td>Every date for one FRN, whether USAC publishes it or Drawdown worked it out, with the 47 CFR 54.514 rule</td><td><code>frn</code></td></tr>
+          <tr><td><span class="with-info"><code>bear-lines</code><button class="info" type="button" aria-label="About bear-lines" data-info="The invoice line a paid bill became, with the fields to type into EPC and any check that holds it.">i</button></span></td><td>The invoice line prepared from a Paid bills request, or every line for an FRN, with its EPC fields and checks</td><td><code>request</code> or <code>frn</code></td></tr>
+          <tr><td><span class="with-info"><code>extension-batch</code><button class="info" type="button" aria-label="About extension-batch" data-info="The list to paste into EPC's extension request, the same list per client, and the last day for each route.">i</button></span></td><td>The FRN list for EPC's extension request, the same list per client and the last day to ask</td><td>The whole book</td></tr>
         </tbody>
       </table>
     </div>
@@ -326,6 +369,16 @@
         <pre class="wrap"><code id="mcp-config">{ "mcpServers": { "drawdown": {
   "url": "https://mcp.atlassian.com/forge/26b8449c-ab12-445d-a66f-6c3b3386f99d"
 } } }</code></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-bar">
+          <span class="code-name">Run the same call from a terminal</span>
+          <span class="with-info">
+            <button class="ghost-btn" type="button" data-copy="#mcp-run">Copy</button>
+            <button class="info" type="button" aria-label="About the terminal client" data-info="measure/mcp-client.mjs in the repository is a plain client built on the official MCP TypeScript SDK. Run npm i @modelcontextprotocol/sdk in its folder first; the first run writes Atlassian's sign-in link to auth-url-drawdown.txt for you to open and accept.">i</button>
+          </span>
+        </div>
+        <pre class="wrap"><code id="mcp-run">node mcp-client.mjs drawdown 26b8449c-ab12-445d-a66f-6c3b3386f99d extension-batch '{}'</code></pre>
       </div>
       <p class="service-skill"><a href="https://github.com/usv240/drawdown/blob/main/skill/SKILL.md">Read the open SKILL.md</a>: it tells an agent which tool answers which question and how to quote the results.</p>
       <figure class="shot shot-dev">
@@ -398,7 +451,10 @@
 
 <section class="stack" id="stack" aria-labelledby="stack-title">
   <div class="stack-head">
-    <h2 id="stack-title" class="h2">Built on Atlassian</h2>
+    <div class="head-info">
+      <h2 id="stack-title" class="h2">Built on Atlassian</h2>
+      <button class="info" type="button" aria-label="About the stack" data-info="Every Atlassian part Drawdown uses, read from its manifest, with the job each one does.">i</button>
+    </div>
     <p>Every piece Drawdown uses, and the job it does. All of it is built on Atlassian's Forge platform inside your own Jira site; the one outside address it reads is USAC's public Open Data.</p>
   </div>
   <div class="stack-cols">
@@ -453,7 +509,7 @@
     </div>
     <span class="with-info">
       <button class="ui-btn" type="submit">Preview from USAC</button>
-      <button class="info" type="button" aria-label="About Preview from USAC" data-info="Counts the funding requests and clients this book holds, the way Drawdown's Setup preview counts them, and how many have a deadline ahead with nothing paid out yet. Nothing is created anywhere.">i</button>
+      <button class="info" type="button" aria-label="About Preview from USAC" data-info="Counts the funding requests and clients this book holds, the way Drawdown's Setup preview counts them, and how many have a deadline ahead with $0 paid out so far. It reads and counts; your Jira stays as it is.">i</button>
     </span>
     <div class="result" aria-live="polite"></div>
     <div class="downloads" hidden>
@@ -481,7 +537,7 @@
     </div>
     <div>
       <dt>What leaves your site</dt>
-      <dd>Read requests to USAC Open Data (opendata.usac.org), carrying your consultant number or your clients' entity numbers, which are public identifiers. Only these public numbers leave your site, and nothing about people. Every amount and date comes from Drawdown's own code; the E-Rate desk agent is Atlassian's Rovo reading Drawdown's answers.</dd>
+      <dd>Read requests to USAC Open Data (opendata.usac.org), carrying your consultant number or your clients' entity numbers, which are public identifiers. These public numbers are the one thing that leaves your site; data about people stays in Jira. Every amount and date comes from Drawdown's own code; the E-Rate desk agent is Atlassian's Rovo reading Drawdown's answers.</dd>
     </div>
     <div>
       <dt>Removing it</dt>
@@ -489,7 +545,7 @@
     </div>
     <div>
       <dt>This page</dt>
-      <dd>It works without cookies or analytics. The preview form and the live call send the number you type from your browser straight to USAC Open Data, and downloads are built in your browser. Your light or dark choice is kept in your browser's local storage. Fonts load from Google Fonts.</dd>
+      <dd>It works without cookies or analytics. The preview form and the live call send the number you type from your browser straight to USAC Open Data, and downloads are built in your browser. Your light or dark choice is kept in your browser's local storage. Fonts load from Google Fonts.<span data-video-privacy hidden> The demo video loads from YouTube's privacy-enhanced domain, youtube-nocookie.com, once you press play.</span></dd>
     </div>
     <div>
       <dt>Questions</dt>
@@ -502,7 +558,7 @@
 
 <footer class="foot">
   <p class="foot-what">Drawdown, an E-Rate desk for Jira</p>
-  <p class="foot-links"><a href="https://github.com/usv240/drawdown/blob/main/TESTING.md">Testing guide</a><a href="https://github.com/usv240/drawdown/blob/main/skill/SKILL.md">Skill for agents</a><a href="https://github.com/usv240/drawdown">Source</a><a href="#privacy">Privacy</a></p>
+  <p class="foot-links"><a href="https://developer.atlassian.com/console/install/26b8449c-ab12-445d-a66f-6c3b3386f99d?signature=AYABeHIiU8Ucco7qnKo4U33wp2MAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJs0xSE%2BhhCBfD7f8GYvQyQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDNg7FkLMl8nuxVN3WAIBEIA7xTBkkLbDbg3jJJerzX7FQPP5acWl7yb8yfQuzjyci9oX1Il%2F3Glw7RaPCqCmdnRdRr7woxXBK5oTgXEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHV7UpStoG8777W3EIdO25sAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMwl61nntj5bz1Bv1vAgEQgDsIcvgcW77vxE4V0uTOi8tlo7wEteyUuaHxwIwTXOVXqnKJ6NlsHtojAPkBBOhkAGEcXLfJwOC7zaiJpgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZsdPUc3NKu6%2FF2cfSLZkx4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzidYqZyPlubvqHriICARCAO3%2Fs9kA37FPiglP2acfWPzQXUtc%2FqUGFOYFlzVsKHHItIUgX8g6tea3US7Gm6JF%2B6EAxLsE9ujVep6gPAgAAAAAMAAAQAAAAAAAAAAAAAAAAAHNLeuEZe59J6MHG5JBZ0MH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL5mQcSBxA44AJ9WvoCF7RboYVpCte8yT%2Fk0h5nW%2BfC%2BVq8tfUf%2BYsq5yLOyVMPmwhl%2FgFZlT4Smu0ddWabZXjMZk8%3D&amp;product=jira">Install</a><a href="https://github.com/usv240/drawdown/blob/main/TESTING.md">Testing guide</a><a href="https://github.com/usv240/drawdown/blob/main/skill/SKILL.md">Skill for agents</a><a href="https://github.com/usv240/drawdown">Source</a><a href="#privacy">Privacy</a></p>
   <p class="foot-legal">2026. Reads public USAC data; a person files in EPC.</p>
   <p class="foot-stack">Built with Atlassian Forge (UI Kit global page and issue panels, custom fields, scheduled trigger, queues, product event trigger, storage), Jira, Jira Service Management, Rovo agent, Rovo MCP server, Node.js and USAC Open Data on Socrata. Hosted on GitHub Pages. <a href="#stack">What each one does</a>.</p>
 </footer>

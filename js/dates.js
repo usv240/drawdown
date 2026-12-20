@@ -108,7 +108,7 @@ function rollForward(iso) {
 // "2027-01-28" -> "28 Jan 2027", the format every screen and action uses.
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function formatDate(iso) {
-  if (!iso) return 'not set';
+  if (!iso) return 'to come';
   const [y, m, d] = iso.split('-').map(Number);
   return `${d} ${MONTHS[m - 1]} ${y}`;
 }
