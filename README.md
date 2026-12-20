@@ -15,8 +15,8 @@ Built for Codegeist 2026.
 | Folder | What it holds |
 |---|---|
 | `app/` | The Forge app: source, tests and manifest. See [app/README.md](app/README.md). |
-| `measure/` | Scripts that re-run the published figures against USAC's public data. |
-| `evidence/` | Screenshots from the development site, the scripts that pulled the data, and one small data file. |
+| `measure/` | Scripts that re-run the published figures against USAC's public data, and `mcp-client.mjs`, the plain MCP client (official MCP TypeScript SDK) used for the outside call. |
+| `evidence/` | Screenshots from the development site and the clean second site, the outside MCP client transcript, the scripts that pulled the data, and one small data file. |
 | `skill/` | [SKILL.md](skill/SKILL.md), which tells an agent how to use Drawdown's four tools. |
 | `site/` | The public one-page site. |
 
@@ -39,4 +39,4 @@ npm run measure
 
 ## Data
 
-Everything Drawdown reads is public USAC Open Data. The demo book is one public Texas service centre's public record, shown as upcoming deadlines. The sample bill in the screenshots is constructed for testing and labelled as such.
+Everything Drawdown reads is public USAC Open Data. The demo book is one public Texas service center's public record, shown as upcoming deadlines. The sample bill in the screenshots is constructed for testing and labelled as such.

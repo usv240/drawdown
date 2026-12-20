@@ -126,7 +126,7 @@ export function deadlineLadder(s, today) {
     const ask = lastDayToAsk(deadline);
     ladder.push({
       step: 'askExtension',
-      label: 'Last day to ask for the extension',
+      label: ask.windowAfter ? 'Last day to ask, by USAC Customer Service case' : 'Last day to ask for the extension',
       usacDate: null,
       ourDate: ask.date,
       rule: RULES[ask.rule],

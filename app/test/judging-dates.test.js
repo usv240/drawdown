@@ -10,6 +10,8 @@ import { laneFor, atRisk, stillAskable } from '../src/lib/lanes.js';
 import { computeBearLine } from '../src/lib/bear.js';
 import { ageBill, billView, clientBillView, frnBillTotals } from '../src/lib/billView.js';
 import { atRiskAnswer, checkBefore, defaultBefore, billAnswer } from '../src/lib/agentView.js';
+import { toSnapshot } from '../src/lib/snapshot.js';
+import { deadlineLadder } from '../src/lib/deadlines.js';
 
 const JUDGING = ['2027-01-05', '2027-01-20', '2027-01-28', '2027-01-29', '2027-01-31', '2027-02-01', '2027-02-03', '2027-02-12', '2027-02-13', '2027-02-26'];
 
@@ -108,6 +110,36 @@ test('a bill read in January shows the past-deadline check in February', () => {
   assert.equal(ageBill(filed, s.usacDeadline, '2027-02-03'), filed);
   // Stored totals still count the line; the lane rule above keeps it out of Invoice now.
   assert.equal(frnBillTotals({ 'EBOOK-12': stored }).readyLineCents, result.lineCents);
+});
+
+// The second sample FRN in TESTING.md and VIDEO.md (Coupland ISD), for testers
+// after 28 Jan 2027: the real fixture row, not a constructed one.
+test('FRN 2599018125 gives a green $1,160.00 line until 25 Feb 2027', () => {
+  const FRNS = JSON.parse(readFileSync(new URL('./fixtures/frns.json', import.meta.url), 'utf8'));
+  const s = toSnapshot(Object.values(FRNS).flat().find((r) => r.funding_request_number === '2599018125'));
+  assert.equal(s.usacDeadline, '2027-02-25');
+  assert.equal(s.extension, true);
+  // $1,450.00 billed on 31 Mar 2026, inside the 30 Jun 2026 service window, paid in full.
+  const bill = { frn: s.frn, billedDate: '2026-03-31', undiscountedCents: 145000, paidCents: 145000 };
+  const result = computeBearLine({ frn: s, bill, today: '2027-02-03' });
+  assert.equal(result.status, 'ready');
+  assert.equal(result.lineCents, 116000); // 1,450.00 x 80%
+  // With no line ready it waits on bills; with the line it is Invoice now up to the deadline.
+  assert.equal(laneFor(s, { today: '2027-02-03' }).lane, 'waitingOnBills');
+  for (const today of ['2027-01-29', '2027-02-03', '2027-02-12', '2027-02-25']) {
+    assert.equal(laneFor(s, { today, readyLineCents: result.lineCents }).lane, 'invoiceNow', today);
+  }
+  assert.notEqual(laneFor(s, { today: '2027-02-26', readyLineCents: result.lineCents }).lane, 'invoiceNow');
+});
+
+test('the 15-day row says which route it is for', () => {
+  // 28 Jan 2027 deadline: EPC until then, a Customer Service case until 12 Feb.
+  const ask = deadlineLadder(frn(), '2027-01-05').find((r) => r.step === 'askExtension');
+  assert.equal(ask.label, 'Last day to ask, by USAC Customer Service case');
+  assert.equal(ask.ourDate, '2027-02-12');
+  // Before the 15-day rule (deadlines before 18 Jun 2026) the old label stays.
+  const old = deadlineLadder(frn({ usacDeadline: '2026-03-02' }), '2026-01-05').find((r) => r.step === 'askExtension');
+  assert.equal(old.label, 'Last day to ask for the extension');
 });
 
 test('the at-risk date: empty means the next 31 March, and past dates up to 15 days back still work', () => {

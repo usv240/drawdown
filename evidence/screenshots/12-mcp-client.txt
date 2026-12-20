@@ -1,6 +1,7 @@
-Run on 20 Dec 2026 from a terminal outside Atlassian, with the official MCP TypeScript SDK (call.mjs, published in the repository as mcp-client.mjs). Output trimmed for length; full answer unchanged.
+Run on 20 Dec 2026 at 14:58 EST from a terminal outside Atlassian, with measure/mcp-client.mjs (official MCP TypeScript SDK) and BRIEF=1, against production 3.5.0 on the clean test site.
+Printed exactly as the script prints it. BRIEF=1 shortens strings over 90 characters and lists the first three items of long arrays. The full answer is in 12-mcp-client-full.json.
+Command: BRIEF=1 node mcp-client.mjs drawdown 26b8449c-ab12-445d-a66f-6c3b3386f99d extension-batch '{}'
 
-$ node call.mjs drawdown 26b8449c-ab12-445d-a66f-6c3b3386f99d extension-batch '{}'
 Server: https://mcp.atlassian.com/forge/26b8449c-ab12-445d-a66f-6c3b3386f99d
 Tools:
   at-risk
@@ -10,13 +11,51 @@ Tools:
 
 Calling extension-batch with {}
 {
-  "frnCount": 42,
-  "clientCount": 29,
-  "committed": "$1,111,568.61",
-  "askBy": "28 Jan 2027"
+  "epcRequest": {
+    "frnCount": 42,
+    "clientCount": 29,
+    "committed": "$1,111,568.61",
+    "askBy": "28 Jan 2027",
+    "frnListForEpc": "2399017838, 2399039716, 2399039728, 2399039762, 2399039816, 2399039832, 2499041671, 259900...",
+    "byClient": [
+      {
+        "client": "Abbott Indep School District",
+        "ben": "141086",
+        "frns": "2599026932",
+        "count": 1,
+        "committed": "$28,794.00",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Adrian Indep School District",
+        "ben": "141803",
+        "frns": "2599026297",
+        "count": 1,
+        "committed": "$785.16",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Big Sandy Indep School Dist",
+        "ben": "140721",
+        "frns": "2599053358",
+        "count": 1,
+        "committed": "$1,328.10",
+        "askBy": "28 Jan 2027"
+      },
+      "... 22 more"
+    ],
+    "moreClients": 4,
+    "where": "In EPC, consultants open the Actions tab and choose Invoice Deadline Date Extension Reques..."
+  },
+  "customerServiceCase": {
+    "frnCount": 0,
+    "byClient": [],
+    "where": "In EPC, open a Customer Service Case and list the FRNs. USAC calls this an interim process..."
+  },
+  "waiverOnly": {
+    "frnCount": 14,
+    "note": "14 funding requests are past every window and left out. Past the 15-day window only the FC..."
+  },
+  "source": "Drawdown sync of USAC FRN Status (qdmp-ygft), 20 Dec 2026 11:36 UTC",
+  "note": "Figures come from Drawdown code over USAC Open Data. Quote them exactly as given; do not a..."
 }
-first clients:
-  Abbott Indep School District: FRN 2599026932, $28,794.00, ask by 28 Jan 2027
-  Adrian Indep School District: FRN 2599026297, $785.16, ask by 28 Jan 2027
-  Big Sandy Indep School Dist: FRN 2599053358, $1,328.10, ask by 28 Jan 2027
-  ... 26 more clients

@@ -133,7 +133,7 @@
   });
 
   // 3. Hero reel: the frame between the two halves of the sentence passes
-  //    through four of Drawdown's screens as the page scrolls.
+  //    through three of Drawdown's screens as the page scrolls.
   var hero = document.querySelector('.hero');
   var reel = document.querySelector('[data-reel]');
   var frames = reel ? reel.querySelectorAll('.frame') : [];
@@ -150,6 +150,79 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(moveReel); } }, { passive: true });
   window.addEventListener('resize', moveReel);
   moveReel();
+
+  // 3b. The countdown under the hero: days left to ask for the extension on
+  //     the public book's 28 Jan 2027 deadline, worked out in this browser
+  //     with the app's own date code (js/dates.js). The wording follows the
+  //     route: EPC up to the deadline, a USAC Customer Service case for the
+  //     15 days after it (47 CFR 54.514(b)), then the extended deadline.
+  var cd = document.querySelector('[data-countdown]');
+  if (cd) {
+    var DUE = '2027-01-28';
+    var CASE_LAST = addDays(DUE, 15);              // 12 Feb 2027
+    var EXTENDED = rollForward(addDays(DUE, 120)); // 28 May 2027
+    var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    var now = new Date();
+    var todayIso = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+    var BOOK = '$1,116,210.34 of school internet money for 29 Texas clients';
+    var cdNum = cd.querySelector('[data-cd-num]');
+    var cdUnit = cd.querySelector('[data-cd-unit]');
+    var cdLine = cd.querySelector('[data-cd-line]');
+    var days, unit, line;
+    if (todayIso <= DUE) {
+      days = daysBetween(todayIso, DUE);
+      unit = days === 0 ? 'today is the day' : (days === 1 ? 'day left' : 'days left');
+      line = BOOK + ' is due ' + formatDate(DUE) + (days === 0 ? ', and today is the last day to ask for its extension in EPC.' : ': ' + days + ' ' + unit + ' to ask for its extension in EPC.') + ' (USAC\'s record, 18 Dec 2026.)';
+    } else if (todayIso <= CASE_LAST) {
+      days = daysBetween(todayIso, CASE_LAST);
+      unit = days === 0 ? 'today is the day' : (days === 1 ? 'day left' : 'days left');
+      line = 'The EPC date for ' + BOOK + ' was ' + formatDate(DUE) + '. A USAC Customer Service case can still ask for the extension until ' + formatDate(CASE_LAST) + (days === 0 ? ', today.' : ': ' + days + ' ' + unit + '.') + ' (USAC\'s record, 18 Dec 2026.)';
+    } else {
+      days = null;
+      line = 'The extension window for this public book ran to ' + formatDate(CASE_LAST) + '. Where USAC granted it, the new invoice deadline is ' + formatDate(EXTENDED) + '; Drawdown tracks both dates for any book.';
+    }
+    cdLine.textContent = line;
+    if (days === null) {
+      cdNum.textContent = formatDate(EXTENDED).split(' ').slice(0, 2).join(' ');
+      cdUnit.textContent = 'extended deadline';
+    } else if (days === 0) {
+      cdNum.textContent = formatDate(todayIso).split(' ').slice(0, 2).join(' ');
+      cdUnit.textContent = unit;
+    } else {
+      cdUnit.textContent = unit;
+      // Count up once on first view; with reduced motion the number is set at once.
+      if (reduce || !window.requestAnimationFrame) { cdNum.textContent = String(days); }
+      else {
+        var t0 = null, DUR = 700;
+        var tick = function (t) {
+          if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / DUR);
+          var eased = 1 - Math.pow(1 - k, 3);
+          cdNum.textContent = String(Math.round(eased * days));
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        cdNum.textContent = '0';
+        requestAnimationFrame(tick);
+      }
+    }
+    cd.classList.add('is-live');
+  }
+
+  // 3c. The demo video. Set VIDEO_ID once the video is public; until then
+  //     the slot, its nav link and its privacy line stay hidden.
+  var VIDEO_ID = '';
+  var videoSlot = document.querySelector('[data-video]');
+  if (videoSlot && /^[A-Za-z0-9_-]{6,20}$/.test(VIDEO_ID)) {
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO_ID;
+    frame.title = 'Drawdown demo video';
+    frame.loading = 'lazy';
+    frame.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    videoSlot.appendChild(frame);
+    videoSlot.hidden = false;
+    document.querySelectorAll('[data-video-link], [data-video-privacy]').forEach(function (el) { el.hidden = false; });
+  }
 
   // 4. Bill to line: the statement nearest the middle of the screen sets the panel.
   var panel = document.querySelector('.panel');
@@ -329,7 +402,7 @@
       getRows(q.url).then(function (rows) {
         var live = liveRows(rows, q);
         if (!live.length) {
-          say('<p class="r-big">USAC lists no funded request with money left for ' + (kind === 'crn' ? 'consultant ' : 'entity ') + esc(n) + ' right now.</p><p class="r-note">Check the number, or pick a public book above.</p>');
+          say('<p class="r-big">' + (kind === 'crn' ? 'Consultant ' : 'Entity ') + esc(n) + ' has zero funded requests with money left on USAC\'s record today.</p><p class="r-note">Check the number, or pick a public book above.</p>');
           return;
         }
         var clients = new Set(live.map(function (r) { return r.ben; }));
@@ -340,14 +413,14 @@
         var secs = ((performance.now() - started) / 1000).toFixed(1);
         var html = '<p class="r-big">' + live.length.toLocaleString('en-US') + ' funding requests to track for ' + clients.size.toLocaleString('en-US') + (clients.size === 1 ? ' client' : ' clients') + ', counted as Drawdown\'s Setup preview counts them.</p>';
         html += idle.length
-          ? '<p class="r-note">' + idle.length + ' of them, ' + money(idleCents) + ' committed, have a deadline ahead, nothing paid out yet and no extension asked. The first is due ' + formatDate(firstDue) + ' (' + onFirst + ' on that day).</p>'
+          ? '<p class="r-note">' + idle.length + ' of them, ' + money(idleCents) + ' committed, have a deadline ahead, $0 paid out so far and the extension still open to ask. The first is due ' + formatDate(firstDue) + ' (' + onFirst + ' on that day).</p>'
           : '<p class="r-note">Every one of them has money paid out or an extension asked.</p>';
-        html += '<p class="r-note">USAC FRN Status, read in ' + secs + ' s. Invoices in process are not public.</p>';
+        html += '<p class="r-note">USAC FRN Status, read in ' + secs + ' s. In-process invoices stay private to USAC.</p>';
         say(html);
         lastPreview = { kind: kind, n: n, rows: live };
         downloads.hidden = false;
       }).catch(function () {
-        say('<p class="r-warn">USAC Open Data is busy just now. Try again in a minute; only the number you typed was sent.</p>');
+        say('<p class="r-warn">USAC Open Data is busy just now. Try again in a minute; the number you typed is the one thing sent.</p>');
       }).then(function () { button.disabled = false; button.textContent = 'Preview from USAC'; });
     };
 

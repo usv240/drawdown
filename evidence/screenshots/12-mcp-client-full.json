@@ -1,0 +1,224 @@
+{
+  "epcRequest": {
+    "frnCount": 42,
+    "clientCount": 29,
+    "committed": "$1,111,568.61",
+    "askBy": "28 Jan 2027",
+    "frnListForEpc": "2399017838, 2399039716, 2399039728, 2399039762, 2399039816, 2399039832, 2499041671, 2599007296, 2599013994, 2599015493, 2599017418, 2599021779, 2599021789, 2599022548, 2599022560, 2599022651, 2599024816, 2599026297, 2599026932, 2599029693, 2599031979, 2599031986, 2599032997, 2599034303, 2599034499, 2599034974, 2599035050, 2599037636, 2599037869, 2599037897, 2599037910, 2599038881, 2599039991, 2599040246, 2599042781, 2599044949, 2599046047, 2599053358, 2599054099, 2599054126, 2599058236, 2599061876",
+    "byClient": [
+      {
+        "client": "Abbott Indep School District",
+        "ben": "141086",
+        "frns": "2599026932",
+        "count": 1,
+        "committed": "$28,794.00",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Adrian Indep School District",
+        "ben": "141803",
+        "frns": "2599026297",
+        "count": 1,
+        "committed": "$785.16",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Big Sandy Indep School Dist",
+        "ben": "140721",
+        "frns": "2599053358",
+        "count": 1,
+        "committed": "$1,328.10",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Blooming Grove Indep Sch Dist",
+        "ben": "141090",
+        "frns": "2399039716, 2399039728, 2399039762, 2399039816, 2399039832",
+        "count": 5,
+        "committed": "$24,190.99",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Clarksville Indep School Dist",
+        "ben": "140573",
+        "frns": "2599017418",
+        "count": 1,
+        "committed": "$20,493.16",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Cleburne Independent School District",
+        "ben": "140850",
+        "frns": "2599034974, 2599035050, 2599040246, 2599046047",
+        "count": 4,
+        "committed": "$777,448.02",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Copperas Cove School District",
+        "ben": "141051",
+        "frns": "2599013994",
+        "count": 1,
+        "committed": "$17,429.85",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Coupland Indep School District",
+        "ben": "141697",
+        "frns": "2599021779, 2599021789",
+        "count": 2,
+        "committed": "$39,888.78",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Crane Indep School District",
+        "ben": "142056",
+        "frns": "2599054099",
+        "count": 1,
+        "committed": "$618.80",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Cranfills Gap Indep Sch Dist",
+        "ben": "141099",
+        "frns": "2599037636",
+        "count": 1,
+        "committed": "$4,581.46",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Crowell Indep School District",
+        "ben": "141902",
+        "frns": "2399017838",
+        "count": 1,
+        "committed": "$10,082.40",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Education Center International Academy",
+        "ben": "17018725",
+        "frns": "2599034303, 2599034499",
+        "count": 2,
+        "committed": "$2,838.08",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Grandview-Hopkins Ind Sch Dist",
+        "ben": "141833",
+        "frns": "2499041671",
+        "count": 1,
+        "committed": "$2,587.61",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Henrietta Indep School Dist",
+        "ben": "140970",
+        "frns": "2599061876",
+        "count": 1,
+        "committed": "$482.81",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Huntsville Indep School Dist",
+        "ben": "141249",
+        "frns": "2599037869, 2599037897, 2599037910",
+        "count": 3,
+        "committed": "$12,318.24",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "La Vernia Indep School Dist",
+        "ben": "141515",
+        "frns": "2599032997",
+        "count": 1,
+        "committed": "$88,255.80",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Leakey Indep School District",
+        "ben": "141778",
+        "frns": "2599042781",
+        "count": 1,
+        "committed": "$5,320.00",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Lefors Indep School District",
+        "ben": "141848",
+        "frns": "2599029693",
+        "count": 1,
+        "committed": "$308.50",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Mart Indep School District",
+        "ben": "141120",
+        "frns": "2599022651",
+        "count": 1,
+        "committed": "$800.90",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Motley County Indep Sch Dist",
+        "ben": "141912",
+        "frns": "2599044949",
+        "count": 1,
+        "committed": "$3,043.26",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Natalia Indep School District",
+        "ben": "141492",
+        "frns": "2599015493",
+        "count": 1,
+        "committed": "$1,355.75",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Prairie Lea Indep Sch District",
+        "ben": "141730",
+        "frns": "2599031979, 2599031986",
+        "count": 2,
+        "committed": "$6,154.25",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Rosebud-Lott Indep School Dist",
+        "ben": "141078",
+        "frns": "2599007296",
+        "count": 1,
+        "committed": "$4,359.31",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Shiner Indep School District",
+        "ben": "141453",
+        "frns": "2599024816",
+        "count": 1,
+        "committed": "$17,687.92",
+        "askBy": "28 Jan 2027"
+      },
+      {
+        "client": "Southside Indep School Dist",
+        "ben": "141547",
+        "frns": "2599039991",
+        "count": 1,
+        "committed": "$6,117.45",
+        "askBy": "28 Jan 2027"
+      }
+    ],
+    "moreClients": 4,
+    "where": "In EPC, consultants open the Actions tab and choose Invoice Deadline Date Extension Request. Paste the FRN list, click Check Eligibility, remove any FRN you do not want, then a person submits."
+  },
+  "customerServiceCase": {
+    "frnCount": 0,
+    "byClient": [],
+    "where": "In EPC, open a Customer Service Case and list the FRNs. USAC calls this an interim process until EPC handles late requests directly."
+  },
+  "waiverOnly": {
+    "frnCount": 14,
+    "note": "14 funding requests are past every window and left out. Past the 15-day window only the FCC can waive the invoice deadline (47 CFR 54.514(b))."
+  },
+  "source": "Drawdown sync of USAC FRN Status (qdmp-ygft), 20 Dec 2026 11:36 UTC",
+  "note": "Figures come from Drawdown code over USAC Open Data. Quote them exactly as given; do not add, round or estimate. A person files invoices and extension requests in USAC's EPC portal; Drawdown only prepares them."
+}
