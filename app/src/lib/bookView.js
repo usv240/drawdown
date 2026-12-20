@@ -65,8 +65,11 @@ export function bookFinding(rows, { windowDays = 60, today = null } = {}) {
   const remainingCents = hit.reduce((s, r) => s + (r.remainingCents || 0), 0);
   const dated = hit.filter((r) => r.deadline).map((r) => r.deadline).sort();
   const pastCount = hit.filter((r) => r.daysLeft !== null && r.daysLeft < 0).length;
-  // The first last-day-to-ask still ahead (deadline + 15 days, 47 CFR 54.514(b)).
-  const asks = hit.map((r) => r.lastAsk).filter((d) => d && (!today || d >= today)).sort();
+  // The first date still ahead to ask: an EPC extension request closes on the
+  // deadline; after it, a USAC Customer Service case runs to deadline + 15 days
+  // (47 CFR 54.514(b)). Same rule as the extension batch.
+  const askDate = (r) => (r.route === 'customerServiceCase' ? r.lastAsk : r.deadline || r.lastAsk);
+  const asks = hit.map(askDate).filter((d) => d && (!today || d >= today)).sort();
   const n = hit.length;
   return {
     count: n,

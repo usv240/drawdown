@@ -54,7 +54,7 @@ Every money amount and date comes back as a finished string, for example `"$1,11
 
 Question: "What money is at risk before the end of March?"
 
-Call `at-risk` with `{}` (the next 31 March) or `{ "before": "2027-03-31" }`. On ESC Region 12's public book, synced 19 Dec 2026, the tool returned 45 funding requests for 31 clients and `"$1,165,910.34"` not invoiced yet, with 20 more rows beyond the 25 shown; the 25 rows shown are all due on 28 Jan 2027, last day to ask for the extension 12 Feb 2027. A good answer gives those figures as returned, lists the largest rows, says the last day to ask for the extension, and ends with the source line: "Drawdown sync of USAC FRN Status (qdmp-ygft), 19 Dec 2026 11:21 UTC".
+Call `at-risk` with `{}` (the next 31 March) or `{ "before": "2027-03-31" }`. On ESC Region 12's public book, synced 19 Dec 2026, the tool returned 45 funding requests for 31 clients and `"$1,165,910.34"` not invoiced yet, with 20 more rows beyond the 25 shown; the 25 rows shown are all due on 28 Jan 2027, last day to ask for the extension 12 Feb 2027 (in EPC up to 28 Jan, then through a USAC Customer Service case). A good answer gives those figures as returned, lists the largest rows, says the last day to ask for the extension, and ends with the source line: "Drawdown sync of USAC FRN Status (qdmp-ygft), 19 Dec 2026 11:21 UTC".
 
 ## Worked flow: from money at risk to the EPC paste list
 

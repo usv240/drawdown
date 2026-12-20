@@ -2,9 +2,13 @@
 
 **Tagline:** E-Rate consultants run hundreds of schools' federal funding. Drawdown turns every commitment into Jira work, and prepares the invoice line.
 
+**In one line:** schools only get their federal internet discount if an invoice reaches USAC before a deadline; Drawdown gives the consultant firms who do that work every deadline, the extension request for all clients, and the invoice line from each paid bill, inside Jira.
+
 **Category:** Apps for Specialized Industries. **Bonus:** Best app with Atlassian MCP.
 
-On 18 Dec 2026, a public Texas service centre that runs E-Rate for 312 clients had 29 of them with $1,116,210.34 of federal money committed, nothing invoiced on USAC's public record, and one deadline: 28 Jan 2027. After that date the money can be claimed only if someone asks for an extension within 15 days, and after that only through an FCC waiver. Drawdown puts that whole book in Jira, shows the last day each dollar can still be claimed, and turns the district's paid bills into the invoice lines that claim it.
+**Terms.** FRN: funding request number, one funded request. BEN: billed entity number, one school, library or consortium. CRN: consultant registration number, one consultant firm. BEAR: the form a school uses to claim its discount back after paying a bill in full (FCC Form 472). SPI: the route where the service provider invoices USAC instead. EPC: USAC's filing portal. Form 486: the form that tells USAC service has started.
+
+On 18 Dec 2026, a public Texas service centre that runs E-Rate for 312 clients had 29 of them with $1,116,210.34 of federal money committed, nothing invoiced on USAC's public record, and one deadline: 28 Jan 2027. Until that date the firm can ask for one 120-day extension in USAC's EPC portal; for 15 days after it, through a USAC Customer Service case; after that, only an FCC waiver. Drawdown puts that whole book in Jira, shows the last day each dollar can still be claimed, and turns the district's paid bills into the invoice lines that claim it.
 
 In plain words: schools get federal discounts on internet service, but the money only arrives once an invoice reaches USAC before a deadline, and most schools leave that work to a consultant. Drawdown is the consultant's to-do list for that, built from public data, with the invoice worked out for them. Beyond the dates, Drawdown adds two steps: a paid bill becomes the invoice line ready to file, and one extension request covers all of a firm's clients at once.
 
@@ -12,7 +16,7 @@ In plain words: schools get federal discounts on internet service, but the money
 
 ## The problem
 
-E-Rate is the US federal programme that pays for internet and network gear in schools and libraries: about $2.7 billion committed a year. Getting a commitment is only half the job. The money arrives only when someone files an invoice with USAC, the programme administrator, before a hard deadline set by 47 CFR 54.514. Once that date passes, the one remaining route is a single 120-day extension, asked for within 15 days after it. After that, only an FCC waiver.
+E-Rate is the US federal programme that pays for internet and network gear in schools and libraries: about $2.7 billion committed a year (funding year 2025: $2.74 billion over 52,699 funded requests, `measure/commitments.mjs`, pulled 20 Dec 2026). Getting a commitment is only half the job. The money arrives only when someone files an invoice with USAC, the programme administrator, before a hard deadline set by 47 CFR 54.514. A single 120-day extension can be asked for in USAC's EPC portal up to that date, or through a USAC Customer Service case for 15 days after it. After that, only an FCC waiver.
 
 Most of this work is done by consultants, not schools. In funding year 2025, 42,080 of 52,608 funded requests (80.0%) named a consultant, and 48 consultant firms each serve 100 or more schools and libraries (`measure/consultants.py`, USAC data pulled 18 Dec 2026). USAC's August 2026 announcement names "large consulting groups managing hundreds of Billed Entity Numbers". A consultant's book is thousands of funding requests (FRNs), each with its own deadline and balance, and the bills that unlock the money sit in district business offices.
 
@@ -30,15 +34,13 @@ It is happening now. On 18 Dec 2026, one public Texas service centre, ESC Region
 
 A consultant firm types its public consultant number into Drawdown. No keys, no accounts. Two parts are new for this work: a paid bill becomes the exact invoice line USAC asks for (step 3), and one button builds the extension request for every client at once (step 4).
 
-1. **The book.** Drawdown pulls every funded request for the firm's clients from USAC Open Data each day and shows them as Jira work, sorted by what expires first, in four working lanes plus Closed: Invoice now, Ask for extension, Waiting on bills, Waiver only. Each lane answers one question. The banner on top says the one thing to do today: "Ask for extensions on $1,116,210.34 by 12 Feb 2027".
+1. **The book.** Drawdown pulls every funded request for the firm's clients from USAC Open Data each day and shows them as Jira work, sorted by what expires first, in four working lanes plus Closed: Invoice now, Ask for extension, Waiting on bills, Waiver only. Each lane answers one question. The banner on top says the one thing to do today: "Ask for extensions on $1,116,210.34 by 28 Jan 2027".
 2. **Every date with its reason.** The FRN panel shows the Form 486 deadline, the invoice deadline, the last day to ask for the extension and the extended deadline. USAC's published date always wins; Drawdown's own calculation sits beside it with the 47 CFR 54.514 rule that drives it. Where USAC publishes nothing (the last day to ask for the extension), Drawdown says it worked the date out.
 3. **Bills become invoice lines.** Paid bills come in through a Jira Service Management portal form, so a district business office can send one as a portal customer. Code turns it into the BEAR invoice line USAC's EPC portal asks for: discount amount in integer cents, capped at the FRN's remaining balance, with red and amber checks (billed after the service deadline, billed in the future, provider invoices this FRN, USAC already has this line). The output is a prefill laid out like EPC's "Add New Invoice Line" screen.
 4. **The extension batch.** One button collects every FRN whose extension window is open with nothing paid out, as the comma-separated list EPC's extension request takes, with the same list per client to check. If a deadline passed less than 15 days ago it drafts the Customer Service case instead. Past that, it stops and says an FCC waiver is needed.
 5. **Owners, reminders, Rovo and MCP.** Owners are Jira assignees; reminder comments post once each, after an admin switches them on. The "E-Rate desk" agent and any MCP client ask the same four read-only tools, which return finished strings. The agent is told never to compute money or dates, and every figure it quotes comes from an action.
 
 Drawdown prefills and reminds. USAC's EPC is the record, and a person files.
-
-**Terms.** FRN: funding request number, one funded request. BEN: billed entity number, one school, library or consortium. CRN: consultant registration number, one consultant firm. BEAR: the form a school uses to claim its discount back after paying a bill in full (FCC Form 472). SPI: the route where the service provider invoices USAC instead. EPC: USAC's filing portal. Form 486: the form that tells USAC service has started.
 
 **Dates.** All 43 demo deadlines fall on 28 Jan 2027, during judging. The testing guide says how the book changes after that date. The figures here are as of 18 Dec 2026.
 
@@ -101,13 +103,15 @@ Rovo does all the language work; every amount and date comes from code.
 
 **Checked on a clean second site (18 Dec 2026):** installed from the public link (production 3.0.0, since updated to 3.4.0, which includes the judging-window date fixes covered by the six date tests), the first sync made 1,182 work items in 518 seconds with no warnings, the figures matched the demo site (43 FRNs, 29 clients, $1,116,210.34), and the sample bill went through the portal form to a green $1,160.00 line. Jira has no API to put a request type in a portal group, so an admin ticks Paid bills into a group once first; the testing guide shows where.
 
-**Next:** a call from an outside MCP client, once a site admin switches on external access and signs in; and a bill sent through the portal by a customer account (so far an admin raised the bills: through the portal form on the clean second site, and through the JSM REST API on the demo site).
+**Outside MCP client (20 Dec 2026):** with the tools switched on in Atlassian Administration for the clean second site, a terminal script outside Atlassian (the official MCP TypeScript SDK, `measure/mcp-client.mjs`) signed in through Atlassian's consent screen, listed the four tools and called `extension-batch`: 42 funding requests for 29 clients, $1,111,568.61, ask in EPC by 28 Jan 2027, the same list as the Book (`12-mcp-client.png`).
+
+**Next:** a bill sent through the portal by a customer account (so far an admin raised the bills: through the portal form on the clean second site, and through the JSM REST API on the demo site).
 
 The app has 111 unit tests over real USAC rows: six run at dates inside the judging window, and others cover a copy check on every screen string, race tests for the sync lock and the preview limit, and tests that a closed account is erased from every stored record.
 
 ## Screenshots
 
-Files in `evidence/screenshots/`, cropped to the app. Shots 2 and 3 are from the clean second site on production 3.4.0 (20 Dec 2026), after its sample bill, so 42 FRNs remain in Ask for extension; the rest are from the development site on 17 and 18 Dec 2026, and shot 1 was taken before the sample bill, when 43 FRNs were in Ask for extension.
+Files in `evidence/screenshots/`, cropped to the app. Shots 2 and 3 are from the clean second site on production 3.4.0 (20 Dec 2026), after its sample bill, so 42 FRNs remain in Ask for extension; the rest are from the development site on 17 and 18 Dec 2026, and shot 1 was taken before the sample bill, when 43 FRNs were in Ask for extension. Shots 1, 8 and 10 are being retaken on the clean second site's production install, so shot 1 will show the banner's EPC date, 28 Jan 2027.
 
 1. `1-book.jpg`: The book: 1,192 funding requests in four lanes plus Closed, and what to do today.
 2. `2-extension-batch.jpg`: The extension batch: 42 FRNs for 29 clients, $1,111,568.61, ready for EPC, ask in EPC by 28 Jan 2027 (the deadline; after it, a Customer Service case until 12 Feb).
@@ -120,6 +124,7 @@ Files in `evidence/screenshots/`, cropped to the app. Shots 2 and 3 are from the
 9. `9-setup-preview.jpg`: Any book in seconds: New York Public Library (BEN 123602) previewed, nothing created.
 10. `10-constructed-bill.jpg`: A constructed sample bill (EBOOK-1195, not a real invoice) on a real FRN: ready line of $1,160.00 at 80%.
 11. `11-invoice-now.jpg`: After that bill, its FRN moves to Invoice now and the banner drops to 42 FRNs, $1,111,568.61.
+12. `12-mcp-client.png`: An outside MCP client calling `extension-batch` on the clean second site (20 Dec 2026): the same 42 FRNs, 29 clients and $1,111,568.61. Rendered from the saved terminal output, `12-mcp-client.txt`.
 
 ## Built with
 

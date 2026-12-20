@@ -37,9 +37,9 @@ test('lane totals add up to the whole book, to the cent', () => {
 
 test('the finding is the Ask for extension lane, counted from its rows', () => {
   const rows = [
-    { lane: 'askExtension', ben: '1', remainingCents: 100050, deadline: '2027-01-28', daysLeft: 51, lastAsk: '2027-02-12' },
-    { lane: 'askExtension', ben: '1', remainingCents: 50, deadline: '2027-01-15', daysLeft: 38, lastAsk: '2027-01-30' },
-    { lane: 'askExtension', ben: '2', remainingCents: 999900, deadline: '2026-12-01', daysLeft: -7, lastAsk: '2026-12-16' },
+    { lane: 'askExtension', ben: '1', remainingCents: 100050, deadline: '2027-01-28', daysLeft: 51, lastAsk: '2027-02-12', route: 'epcExtensionRequest' },
+    { lane: 'askExtension', ben: '1', remainingCents: 50, deadline: '2027-01-15', daysLeft: 38, lastAsk: '2027-01-30', route: 'epcExtensionRequest' },
+    { lane: 'askExtension', ben: '2', remainingCents: 999900, deadline: '2026-12-01', daysLeft: -7, lastAsk: '2026-12-16', route: 'customerServiceCase' },
     { lane: 'waitingOnBills', ben: '3', remainingCents: 5, deadline: '2027-06-01', daysLeft: 175 },
   ];
   const f = bookFinding(rows, { windowDays: 60, today: '2026-12-08' });
@@ -52,6 +52,8 @@ test('the finding is the Ask for extension lane, counted from its rows', () => {
   assert.equal(f.title, 'Ask for extensions on $11,000.00 by 16 Dec 2026');
   assert.equal(f.sentence, '3 funding requests for 2 clients have nothing paid out, no extension asked, and an invoice deadline within 60 days or just passed. The first deadline is 1 Dec 2026.');
   assert.equal(bookFinding(rows.filter((r) => r.lane !== 'askExtension')), null);
+  // An EPC request closes on the deadline, not 15 days after it.
+  assert.equal(bookFinding(rows, { today: '2026-12-20' }).askBy, '15 Jan 2027');
 });
 
 test('a row prints dates, days and money from the engines', () => {

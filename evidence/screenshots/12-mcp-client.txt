@@ -1,0 +1,22 @@
+Run on 20 Dec 2026 from a terminal outside Atlassian, with the official MCP TypeScript SDK (call.mjs, published in the repository as mcp-client.mjs). Output trimmed for length; full answer unchanged.
+
+$ node call.mjs drawdown 26b8449c-ab12-445d-a66f-6c3b3386f99d extension-batch '{}'
+Server: https://mcp.atlassian.com/forge/26b8449c-ab12-445d-a66f-6c3b3386f99d
+Tools:
+  at-risk
+  frn-deadlines
+  bear-lines
+  extension-batch
+
+Calling extension-batch with {}
+{
+  "frnCount": 42,
+  "clientCount": 29,
+  "committed": "$1,111,568.61",
+  "askBy": "28 Jan 2027"
+}
+first clients:
+  Abbott Indep School District: FRN 2599026932, $28,794.00, ask by 28 Jan 2027
+  Adrian Indep School District: FRN 2599026297, $785.16, ask by 28 Jan 2027
+  Big Sandy Indep School Dist: FRN 2599053358, $1,328.10, ask by 28 Jan 2027
+  ... 26 more clients
