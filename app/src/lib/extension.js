@@ -29,6 +29,9 @@ export function buildExtensionBatch(items, { consultantName = '', crn = '', prep
   const caseRows = inLane.filter((r) => r.route === 'customerServiceCase' && r.deadline && r.deadline >= WINDOW_RULE_EFFECTIVE);
   const waiver = items.filter((r) => r.lane === 'waiverOnly');
 
+  // EPC takes the request only up to the deadline; after it the same FRN
+  // moves to the Customer Service case route until the last day to ask.
+  const askDate = (r) => (r.route === 'epcExtensionRequest' ? r.deadline || r.lastAsk : r.lastAsk);
   const groupByClient = (rows) => {
     const groups = new Map();
     for (const r of rows) {
@@ -41,7 +44,7 @@ export function buildExtensionBatch(items, { consultantName = '', crn = '', prep
         rows: g.rows.sort((a, b) => (a.frn < b.frn ? -1 : 1)),
         frnList: g.rows.map((r) => r.frn).sort().join(', '),
         committed: formatCents(g.rows.reduce((s, r) => s + r.committedCents, 0)),
-        lastAsk: g.rows.map((r) => r.lastAsk).filter(Boolean).sort()[0] || null,
+        lastAsk: g.rows.map(askDate).filter(Boolean).sort()[0] || null,
         preparedCount: g.rows.filter((r) => prepared.has(r.frn)).length,
       }))
       .sort((a, b) => (a.entity < b.entity ? -1 : 1));
@@ -60,7 +63,7 @@ export function buildExtensionBatch(items, { consultantName = '', crn = '', prep
       groups: epcGroups,
       // The same list per client, one line each, to check before pasting.
       checkText: epcGroups.map((g) => `${g.entity.replace(/\s+/g, ' ').trim()} (BEN ${g.ben}): ${g.frnList}`).join('\n'),
-      askBy: epc.map((r) => r.lastAsk).filter(Boolean).sort()[0] || null,
+      askBy: epc.map(askDate).filter(Boolean).sort()[0] || null,
       // Path as given on USAC's extension page (checked 8 Dec 2026).
       where: 'In EPC, consultants open the Actions tab and choose Invoice Deadline Date Extension Request. Paste the FRN list, click Check Eligibility, remove any FRN you do not want, then a person submits.',
     },

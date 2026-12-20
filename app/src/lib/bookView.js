@@ -120,7 +120,9 @@ export function viewRow(r) {
 export function nextStepText(r) {
   if (r.lane === 'askExtension') {
     if (r.route === 'customerServiceCase') return r.lastAsk ? `Open a USAC Customer Service case by ${formatDate(r.lastAsk)}` : 'Open a USAC Customer Service case';
-    return r.lastAsk ? `Ask in EPC by ${formatDate(r.lastAsk)}` : 'Ask for the extension in EPC';
+    // EPC takes it up to the deadline; the 15 days after are the case route.
+    const by = r.deadline || r.lastAsk;
+    return by ? `Ask in EPC by ${formatDate(by)}` : 'Ask for the extension in EPC';
   }
   if (r.lane === 'invoiceNow') return 'File the ready invoice lines in EPC';
   if (r.lane === 'waiverOnly') return 'Only an FCC waiver can help';

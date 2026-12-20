@@ -136,7 +136,7 @@ modules:
         - What money is at risk before the end of March?
         - What are the deadlines for FRN 2599013994?
         - Which FRNs should go in an extension request this week?
-        - Show the invoice line for EBOOK-1186
+        - Show the invoice lines for FRN 2599040739
       actions:
         - at-risk
         - frn-deadlines

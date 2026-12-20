@@ -65,7 +65,8 @@ test('batch: one comma-separated FRN list for EPC, grouped per client to check',
   assert.deepEqual([b.epc.frnCount, b.epc.clientCount], [3, 2]);
   assert.deepEqual(b.epc.groups.map((g) => [g.ben, g.frnList]), [['100', '2599000001, 2599000002'], ['200', '2599000003']]);
   assert.equal(b.epc.checkText, 'Alpha ISD (BEN 100): 2599000001, 2599000002\nBeta ISD (BEN 200): 2599000003');
-  assert.equal(b.epc.askBy, '2027-02-12');
+  // EPC takes the request only up to the deadline (28 Jan); 12 Feb is the case route's last day.
+  assert.equal(b.epc.askBy, '2027-01-28');
   assert.equal(b.customerServiceCase.draft, null);
   assert.equal(b.notice, 'Prefill for EPC. A person files in EPC.');
 });

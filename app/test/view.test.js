@@ -80,6 +80,8 @@ test('filters: client, year, owner and FRN or name search', () => {
 
 test('next step names the action and its date', () => {
   assert.equal(viewRow({ lane: 'askExtension', route: 'epcExtensionRequest', lastAsk: '2027-02-12' }).step, 'Ask in EPC by 12 Feb 2027');
+  // EPC takes the request only up to the deadline; the 15 days after are the case route.
+  assert.equal(viewRow({ lane: 'askExtension', route: 'epcExtensionRequest', deadline: '2027-01-28', lastAsk: '2027-02-12' }).step, 'Ask in EPC by 28 Jan 2027');
   assert.equal(viewRow({ lane: 'askExtension', route: 'customerServiceCase', lastAsk: '2026-12-16' }).step, 'Open a USAC Customer Service case by 16 Dec 2026');
   assert.equal(viewRow({ lane: 'waiverOnly' }).step, 'Only an FCC waiver can help');
 });

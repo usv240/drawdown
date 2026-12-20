@@ -433,6 +433,7 @@ function FilterField({ id, label, k, width, children }) {
 // Health: the last sync runs.
 
 const STATE_APPEARANCE = { done: 'success', failed: 'removed', skipped: 'default', running: 'inprogress', continuing: 'inprogress', queued: 'new' };
+const STATE_LABEL = { done: 'Done', failed: 'Stopped', skipped: 'Skipped', running: 'Running', continuing: 'Running', queued: 'Queued' };
 
 function Health() {
   const [res, setRes] = useState(null);
@@ -477,7 +478,7 @@ function Health() {
           cells: [
             { content: <Text>{r.startedAt ? new Date(r.startedAt).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : ''}</Text> },
             { content: <Text>{{ scheduled: 'Daily schedule', manual: 'Sync now', setup: 'Setup' }[r.reason] || r.reason}</Text> },
-            { content: <Lozenge appearance={STATE_APPEARANCE[r.state] || 'default'}>{r.state}</Lozenge> },
+            { content: <Lozenge appearance={STATE_APPEARANCE[r.state] || 'default'}>{STATE_LABEL[r.state] || r.state}</Lozenge> },
             { content: <Text>{r.seconds !== null ? `${r.seconds} s` : '-'}</Text> },
             { content: <Text>{r.usacRows !== null ? r.usacRows.toLocaleString('en-US') : '-'}</Text> },
             { content: <Text>{r.created.toLocaleString('en-US')}</Text> },
@@ -785,7 +786,7 @@ function ExportButton({ payload, label }) {
       <ModalTransition>
         {res && (
           <Modal onClose={() => setRes(null)} width="x-large" label="CSV export">
-            <ModalHeader><ModalTitle>{res.error ? 'Export failed' : res.fileName}</ModalTitle></ModalHeader>
+            <ModalHeader><ModalTitle>{res.error ? 'Export not ready' : res.fileName}</ModalTitle></ModalHeader>
             <ModalBody>
               {res.error
                 ? <SectionMessage appearance="error"><Text>{res.error}</Text></SectionMessage>
