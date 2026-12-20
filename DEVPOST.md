@@ -18,7 +18,7 @@ E-Rate is the US federal program that pays for internet and network gear in scho
 
 Most of this work is done by consultants, not schools. In funding year 2025, 42,080 of 52,608 funded requests (80.0%) named a consultant, and 48 consultant firms each serve 100 or more schools and libraries (`measure/consultants.py`, USAC data pulled 18 Dec 2026). USAC's August 2026 announcement names "large consulting groups managing hundreds of Billed Entity Numbers". A consultant's book is thousands of funding requests (FRNs), each with its own deadline and balance, and the bills that unlock the money sit in district business offices.
 
-USAC built its own deadline tool "so applicants do not miss out on committed funding due to a missed deadline" (E-Rate News Brief, 20 Aug 2026).
+USAC itself built a deadline tool in 2026 to help applicants claim the funding committed to them before each deadline (E-Rate News Brief, 20 Aug 2026).
 
 Here is what that looks like in USAC's public record.
 
