@@ -107,10 +107,10 @@ The app has 111 unit tests over real USAC rows: six run at dates inside the judg
 
 ## Screenshots
 
-All from the development site on 17 and 18 Dec 2026, files in `evidence/screenshots/`, cropped to the app. Shots 1 and 2 were taken before the sample bill, when 43 FRNs were in Ask for extension.
+Files in `evidence/screenshots/`, cropped to the app. Shots 2 and 3 are from the clean second site on production 3.4.0 (20 Dec 2026), after its sample bill, so 42 FRNs remain in Ask for extension; the rest are from the development site on 17 and 18 Dec 2026, and shot 1 was taken before the sample bill, when 43 FRNs were in Ask for extension.
 
 1. `1-book.jpg`: The book: 1,192 funding requests in four lanes plus Closed, and what to do today.
-2. `2-extension-batch.jpg`: The extension batch: 43 FRNs for 29 clients, ready for EPC, ask in EPC by 28 Jan 2027 (the deadline; after it, a Customer Service case until 12 Feb).
+2. `2-extension-batch.jpg`: The extension batch: 42 FRNs for 29 clients, $1,111,568.61, ready for EPC, ask in EPC by 28 Jan 2027 (the deadline; after it, a Customer Service case until 12 Feb).
 3. `3-frn-deadlines.jpg`: The FRN panel: USAC's date beside ours, with the rule.
 4. `4-bill-line.jpg`: A real invoice replayed: $13,099.17, equal to USAC's approved line, flagged as already on record.
 5. `5-evidence.jpg`: Evidence: our date against USAC's on this book, and why 19 differ.
