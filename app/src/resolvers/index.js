@@ -12,7 +12,7 @@ import Resolver from '@forge/resolver';
 import api, { route } from '@forge/api';
 import { getConfig, setConfig, readIndex, getMany, setMany, patchIndex, KEYS } from '../lib/store.js';
 import { kvs } from '@forge/kvs';
-import { runSetup, validateBookInput, validateProjectKey, checkBillsPortalGroup, PORTAL_GROUP_STEPS } from '../lib/setup.js';
+import { runSetup, validateBookInput, validateProjectKey, checkBillsPortalGroup, PORTAL_GROUP_STEPS, NEEDS_JSM_CODE } from '../lib/setup.js';
 import { startSync, fundingYearsFor, isLive, frnFromSummary } from '../lib/sync.js';
 import { fetchBook } from '../lib/usac.js';
 import { toSnapshot, consultantNameFor } from '../lib/snapshot.js';
@@ -211,6 +211,9 @@ resolver.define('setupBook', async ({ payload, context }) => {
     const sync = await startSync({ reason: 'setup', by: context.accountId });
     return { log, runId: sync.runId || null };
   } catch (e) {
+    // A site without Jira Service Management gets its own code, so the
+    // screen can show a calm "add JSM first" note instead of a failure.
+    if (e?.code === NEEDS_JSM_CODE) return { error: e.message, code: NEEDS_JSM_CODE };
     return refuse(String(e.message || e).slice(0, 600));
   }
 });

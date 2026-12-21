@@ -60,7 +60,7 @@ test('customer copy never says wrong, error, mistake, lost or missed', () => {
 });
 
 // Words that keep their capital inside a sentence-case label.
-const PROPER = new Set(['USAC', 'EPC', 'FRN', 'FRNs', 'Jira', 'MCP', 'Rovo', 'ESC', 'Region', 'CRN', 'BEN', 'BENs', 'BEAR', 'Form', 'CSV', 'FCC', 'Drawdown', 'E-Rate', 'Customer', 'Service', 'Paid', 'I', 'Camden', 'City', 'School', 'District', 'New', 'York', 'Public', 'Library', 'JSON', 'Open', 'Data', 'Atlassian', 'Forge', 'Invoice', 'Deadline', 'Date', 'Extension', 'Request', 'SPI']);
+const PROPER = new Set(['USAC', 'EPC', 'FRN', 'FRNs', 'Jira', 'MCP', 'Rovo', 'ESC', 'Region', 'CRN', 'BEN', 'BENs', 'BEAR', 'Form', 'CSV', 'FCC', 'Drawdown', 'E-Rate', 'Customer', 'Service', 'Paid', 'I', 'Camden', 'City', 'School', 'District', 'New', 'York', 'Public', 'Library', 'JSON', 'Open', 'Data', 'Atlassian', 'Administration', 'Forge', 'Invoice', 'Deadline', 'Date', 'Extension', 'Request', 'SPI']);
 
 test('headings, tabs and buttons are in sentence case', () => {
   const labels = [];

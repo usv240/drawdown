@@ -2,7 +2,22 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fundingYearsFor, isLive, dueReminder, describeChange, fieldValues, itemSummary, frnFromSummary } from '../src/lib/sync.js';
-import { validateBookInput, validateProjectKey, PORTAL_GROUP_STEPS } from '../src/lib/setup.js';
+import { validateBookInput, validateProjectKey, PORTAL_GROUP_STEPS, serviceProjectsAvailable, NEEDS_JSM_MESSAGE } from '../src/lib/setup.js';
+
+test('setup stops on a site without Jira Service Management, and only then', () => {
+  const types = (...keys) => ({ ok: true, status: 200, json: keys.map((key) => ({ key })) });
+  assert.equal(serviceProjectsAvailable(types('software', 'business', 'service_desk')), true);
+  assert.equal(serviceProjectsAvailable(types('software', 'business')), false);
+  assert.equal(serviceProjectsAvailable(types()), false);
+  // Jira did not answer clearly: setup carries on rather than block a JSM site.
+  assert.equal(serviceProjectsAvailable({ ok: false, status: 503, json: null }), null);
+  assert.equal(serviceProjectsAvailable({ ok: true, status: 200, json: { raw: 'odd' } }), null);
+  assert.equal(serviceProjectsAvailable(undefined), null);
+  // The note a person reads: plain, no HTTP text, no dashes, none of the banned words.
+  assert.ok(NEEDS_JSM_MESSAGE.includes('Jira Service Management'));
+  assert.ok(NEEDS_JSM_MESSAGE.includes('Free plan'));
+  assert.ok(!/HTTP|[\u2013\u2014]|\b(wrong|error|mistake|lost|missed|gone)\b/i.test(NEEDS_JSM_MESSAGE));
+});
 
 test('portal group steps name the clicks a Jira admin makes, with no em dash and no "drag"', () => {
   for (const step of ['Space settings', 'Request types', 'Paid bills', 'Portal group', 'Save']) {

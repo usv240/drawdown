@@ -561,6 +561,25 @@ function usePreview() {
   return { value, setValue: (v) => { setValue(v); setP(null); }, p, busy, run, ready: Boolean(value.crn.trim() || value.bens.trim()) };
 }
 
+// What setup said when it stopped. A site without Jira Service Management is
+// not a failure of Drawdown: the resolver marks it with code "NEEDS_JSM", and
+// the screen shows a calm note with the way forward instead of Jira's text.
+function SetupStopped({ result, title }) {
+  if (!result?.error) return null;
+  if (result.code === 'NEEDS_JSM') {
+    return (
+      <SectionMessage
+        appearance="information"
+        title="Add Jira Service Management first"
+        actions={[<SectionMessageAction key="admin" href="https://admin.atlassian.com">Open Atlassian Administration</SectionMessageAction>]}
+      >
+        <Text>{result.error}</Text>
+      </SectionMessage>
+    );
+  }
+  return <SectionMessage appearance="error" title={title}><Text>{result.error}</Text></SectionMessage>;
+}
+
 function FirstRun({ canAdmin, onDone }) {
   const pv = usePreview();
   const [key, setKey] = useState('EBOOK');
@@ -620,7 +639,7 @@ function FirstRun({ canAdmin, onDone }) {
             </WithInfo>
           </Inline>
           {usacFirm && !firmTyped && <WithInfo k="firmFromUsac"><Muted>The firm's name is filled from USAC's record for this consultant number. Change it if you like.</Muted></WithInfo>}
-          {result?.error && <SectionMessage appearance="error" title="The book was not created"><Text>{result.error}</Text></SectionMessage>}
+          <SetupStopped result={result} title="The book was not created" />
         </Stack>
       )}
       <StackStrip />
@@ -661,7 +680,7 @@ function SetupTab({ data, onDone }) {
           </Inline>
         )}
         {result && (result.error
-          ? <SectionMessage appearance="error"><Text>{result.error}</Text></SectionMessage>
+          ? <SetupStopped result={result} />
           : <SectionMessage appearance="success" title="Setup checked"><Stack space="space.050">{result.log.map((l) => <Text key={l}>{l}</Text>)}</Stack></SectionMessage>)}
       </Stack>
       <RemindersSwitch reminders={b.reminders} canAdmin={data.canAdmin} onDone={onDone} />

@@ -42,6 +42,41 @@ export function validateProjectKey(key) {
   return k;
 }
 
+// Step 0: can this site host a service project at all? The book lives in a
+// Jira Service Management project, so a Jira site without JSM cannot have
+// one. Without this check, the project create call fails with Jira's raw
+// HTTP text, which says nothing useful to the person running setup.
+//
+// GET /rest/api/3/project/type/accessible lists the project types the site
+// holds a valid licence for (read:jira-work). It does not depend on who
+// asks, so the app's own account gets the same answer an admin would.
+export const NEEDS_JSM_CODE = 'NEEDS_JSM';
+export const NEEDS_JSM_MESSAGE = 'Drawdown keeps the book in a Jira Service Management project, so this site needs Jira Service Management first. The Free plan works. A site admin can add it in Atlassian Administration, under Apps. Then run setup here again.';
+
+/**
+ * Decide from Jira's answer whether the site can host service projects.
+ * Pure, so it is unit tested. Returns:
+ *   true  - the licensed list includes "service_desk";
+ *   false - Jira answered with a list and "service_desk" is not on it;
+ *   null  - Jira did not answer clearly (any non-200 or an odd body). Setup
+ *           then carries on as before, so a brief Jira hiccup never blocks
+ *           a site that does have JSM.
+ * @param {{ ok: boolean, json: any }} result what jira() returned
+ */
+export function serviceProjectsAvailable(result) {
+  if (!result?.ok || !Array.isArray(result.json)) return null;
+  return result.json.some((t) => t?.key === 'service_desk');
+}
+
+async function assertServiceProjectsAvailable() {
+  const available = serviceProjectsAvailable(await jira(route`/rest/api/3/project/type/accessible`));
+  if (available === false) {
+    const err = new Error(NEEDS_JSM_MESSAGE);
+    err.code = NEEDS_JSM_CODE;
+    throw err;
+  }
+}
+
 async function readMark(key) {
   const r = await jira(route`/rest/api/3/project/${key}/properties/${PROJECT_PROPERTY}`);
   return r.ok ? r.json.value : null;
@@ -213,6 +248,8 @@ export async function runSetup(input) {
   if (prior.projectKey && prior.projectKey !== key) {
     throw new Error(`This site's book already uses project ${prior.projectKey}. One book per site.`);
   }
+  // Before anything is created: stop with a plain message on a site without JSM.
+  await assertServiceProjectsAvailable();
 
   const project = await ensureProject({ key, name: input.projectName || `E-Rate book (${book.crn ? `CRN ${book.crn}` : `${book.bens.length} entities`})`, leadAccountId: input.leadAccountId }, log);
   const frnType = await chooseFrnIssueType(key, log);
