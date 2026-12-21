@@ -21,6 +21,21 @@ export const LANE_QUESTIONS = {
   closed: 'Which funding requests ended with some money paid out? Normal underspend, for the record.',
 };
 
+/**
+ * Recount each row's days left from today. The index keeps the counts from
+ * the last daily sync, so without this the book would read one day more than
+ * the issue panel (which counts from today) until the next sync ran.
+ * Lanes stay as the sync set them; only the day counts move.
+ */
+export function withFreshDays(rows, today) {
+  if (!today) return rows;
+  return rows.map((r) => ({
+    ...r,
+    daysLeft: r.deadline ? daysBetween(today, r.deadline) : (r.daysLeft ?? null),
+    next: r.next && r.next.date ? { ...r.next, daysLeft: daysBetween(today, r.next.date) } : r.next,
+  }));
+}
+
 /** "in 51 days", "today", "tomorrow", "3 days ago". */
 export function daysText(daysLeft) {
   if (daysLeft === null || daysLeft === undefined) return 'no date';

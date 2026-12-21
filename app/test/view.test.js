@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { toSnapshot } from '../src/lib/snapshot.js';
 import { laneFor } from '../src/lib/lanes.js';
-import { laneTotals, bookFinding, viewRow, filterOptions, applyFilters, viewRun, frnView, daysText } from '../src/lib/bookView.js';
+import { laneTotals, bookFinding, viewRow, filterOptions, applyFilters, viewRun, frnView, daysText, withFreshDays } from '../src/lib/bookView.js';
 import { INFO } from '../src/lib/info.js';
 
 const FRNS = JSON.parse(readFileSync(new URL('./fixtures/frns.json', import.meta.url), 'utf8'));
@@ -129,4 +129,16 @@ test('every "i" key used by a screen has an entry, and no copy has an em dash', 
   assert.ok(used.size > 10, 'screens use the registry');
   for (const k of used) assert.ok(INFO[k], `no "i" text for ${k}`);
   for (const [k, v] of Object.entries(INFO)) assert.ok(!v.includes('—'), `INFO.${k} has an em dash`);
+});
+
+test('book day counts are recounted from today, so they match the issue panel', () => {
+  // Synced on 20 Dec 2026 (39 days to 28 Jan 2027), read on 21 Dec 2026.
+  const stored = [{ frn: '2599035050', deadline: '2027-01-28', daysLeft: 39, next: { label: 'Invoice deadline', date: '2027-01-28', daysLeft: 39 } },
+    { frn: '1', deadline: null, daysLeft: null, next: null }];
+  const [row, empty] = withFreshDays(stored, '2026-12-21').map(viewRow);
+  assert.equal(row.daysText, 'in 38 days');
+  assert.equal(row.next.daysText, 'in 38 days');
+  assert.equal(empty.daysText, 'no date');
+  assert.equal(stored[0].daysLeft, 39, 'the stored index is not changed');
+  assert.equal(withFreshDays(stored, null), stored);
 });

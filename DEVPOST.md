@@ -107,7 +107,7 @@ Rovo does all the language work; every amount and date comes from code.
 
 **Next:** a bill sent through the portal by a customer account (so far an admin raised the bills: through the portal form on the clean second site, and through the JSM REST API on the demo site).
 
-The app has 113 unit tests over real USAC rows: eight run at dates inside the judging window, including the second sample FRN, `2599018125`, and others cover a copy check on every screen string, race tests for the sync lock and the preview limit, and tests that a closed account is erased from every stored record.
+The app has 114 unit tests over real USAC rows: eight run at dates inside the judging window, including the second sample FRN, `2599018125`, and others cover a copy check on every screen string, race tests for the sync lock and the preview limit, and tests that a closed account is erased from every stored record.
 
 ## Screenshots
 

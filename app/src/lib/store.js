@@ -1,6 +1,7 @@
 // Forge KVS layout for Drawdown. One place for every key, so the data model
 // and the code cannot drift apart.
 import { kvs } from '@forge/kvs';
+import { withFreshDays } from './bookView.js';
 
 export const KEYS = {
   config: 'config',
@@ -56,7 +57,9 @@ export async function readIndex() {
   const got = await getMany(Array.from({ length: meta.chunks }, (_, n) => KEYS.idxChunk(n)));
   const rows = [];
   for (let n = 0; n < meta.chunks; n += 1) rows.push(...(got.get(KEYS.idxChunk(n)) || []));
-  return { meta, rows };
+  // Day counts are recounted from today (UTC, like every other date in the
+  // app), so the book and the issue panel always agree.
+  return { meta, rows: withFreshDays(rows, new Date().toISOString().slice(0, 10)) };
 }
 
 // Change some rows of the book index in place (for example a new owner),
