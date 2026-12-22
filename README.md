@@ -157,4 +157,4 @@ Everything Drawdown reads is public USAC Open Data. The demo book is one public 
 
 ## License
 
-MIT, as declared in [app/package.json](app/package.json).
+MIT, see [LICENSE](LICENSE).
