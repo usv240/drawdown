@@ -93,7 +93,7 @@ test('snapshot: typed values from a real row, emails never kept', () => {
   const row = FRNS.camden.find((r) => r.funding_request_number === '2399041213');
   const s = toSnapshot(row);
   assert.equal(s.ben, '123321');
-  // BRIEF.md: $772,485 committed, nothing paid out.
+  // USAC's record: $772,485 committed, nothing paid out.
   assert.equal(Math.round(s.committedCents / 100), 772485);
   assert.equal(s.committedCents, toCents(row.funding_commitment_request));
   assert.equal(s.paidCents, 0);

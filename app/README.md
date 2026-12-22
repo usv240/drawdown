@@ -2,7 +2,7 @@
 
 A Forge app for Jira and Jira Service Management. It gives an E-Rate consultant firm its whole book of funded requests (FRNs) as Jira work, sorted by what expires first, and turns district bills into invoice lines laid out for USAC's EPC portal. A person files in EPC; Drawdown prepares and reminds.
 
-The write-up and its evidence: [../DEVPOST.md](../DEVPOST.md). Judges' guide: [../TESTING.md](../TESTING.md).
+Overview, research and measured results: [../README.md](../README.md). Judges' guide: [../TESTING.md](../TESTING.md).
 
 ## What is in the app
 

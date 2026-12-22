@@ -3,7 +3,6 @@
 !/.gitignore
 !/README.md
 !/TESTING.md
-!/DEVPOST.md
 !/app/
 !/measure/
 !/skill/
@@ -17,3 +16,8 @@
 !/evidence/pitch.py
 !/evidence/zero_inv.json
 node_modules/
+# Kept local, not published: the Devpost text and scratch files.
+/ABOUT.md
+/DEVPOST.md
+/app/AGENTS.md
+/measure/_a2share.mjs

@@ -60,7 +60,7 @@ console.log(`Form 486 deadline exact: ${f486.exact} of ${f486.n} (${pct(f486.exa
 console.log('Largest differences (USAC minus ours, days: count):',
   [...diffs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([d, c]) => `${d}:${c}`).join(', '));
 
-// Published figures (DEVPOST.md, Evidence). Fail loudly if the engine regressed.
+// Published figures (README.md, Evidence). Fail loudly if the engine regressed.
 const checks = [];
 if (input.endsWith('funded_21_24.json')) {
   // Counts, not rounded percentages: 193,224 / 208,557 is 92.65%.

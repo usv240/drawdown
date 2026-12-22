@@ -112,7 +112,7 @@ test('a bill read in January shows the past-deadline check in February', () => {
   assert.equal(frnBillTotals({ 'EBOOK-12': stored }).readyLineCents, result.lineCents);
 });
 
-// The second sample FRN in TESTING.md and VIDEO.md (Coupland ISD), for testers
+// The second sample FRN in TESTING.md and the video (Coupland ISD), for testers
 // after 28 Jan 2027: the real fixture row, not a constructed one.
 test('FRN 2599018125 gives a green $1,160.00 line until 25 Feb 2027', () => {
   const FRNS = JSON.parse(readFileSync(new URL('./fixtures/frns.json', import.meta.url), 'utf8'));
